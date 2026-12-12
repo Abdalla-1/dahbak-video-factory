@@ -11,6 +11,11 @@ A free-first production workspace for the Dahbak YouTube channel.
 ## Daily content plan
 Target: 5 Shorts per day (Egypt time): 10:00, 13:00, 16:00, 19:00, 22:00.
 
+## Production workflow
+The repository includes a GitHub Actions workflow named **Render YouTube Short**. It assembles a 9:16 MP4 from a timed Arabic caption script, an approved voice track, and an optional licensed background clip. The finished MP4 is stored as a workflow artifact for seven days.
+
+See content/shorts/README.md for the input format. Rendering requires a voice.mp3 file for the selected Short folder. The demo folder is a template only and is not a finished video.
+
 ## Editorial checklist
 For every Short, prepare:
 1. A strong first-two-seconds hook.
