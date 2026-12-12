@@ -103,7 +103,29 @@ async def main(short_id):
         spoken=str(seg["voice"]).strip(); caption=str(seg["caption"]).strip()
         if not spoken or not caption: raise SystemExit(f"Empty voice/caption in segment {i+1}")
         audio=work/f"voice_{i:02}.mp3"
-        await edge_tts.Communicate(spoken,voice,rate="+2%").save(str(audio))
+        # Edge TTS may close websocket sessions intermittently or rate-limit bursts.
+        # Retry with backoff, then try a second Egyptian Arabic voice before failing.
+        voices=[voice]
+        if voice != "ar-EG-SalmaNeural":
+            voices.append("ar-EG-SalmaNeural")
+        last_error=None
+        generated=False
+        for candidate in voices:
+            for attempt in range(4):
+                try:
+                    await edge_tts.Communicate(spoken,candidate,rate="+2%").save(str(audio))
+                    voice=candidate
+                    generated=True
+                    break
+                except Exception as exc:
+                    last_error=exc
+                    if audio.exists():
+                        audio.unlink()
+                    await asyncio.sleep(2*(attempt+1))
+            if generated:
+                break
+        if not generated:
+            raise RuntimeError(f"TTS failed for segment {i+1} after retries and voice fallback: {last_error}")
         dur=probe(audio)
         still=work/f"scene_{i:02}.png"
         draw_scene(still,seg.get("scene","bar"),caption,i)
