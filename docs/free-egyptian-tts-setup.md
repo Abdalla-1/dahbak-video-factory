@@ -1,26 +1,20 @@
-# Free Egyptian Arabic voice generation
+# Free Egyptian Arabic voice generation (best-effort)
 
-The workflow uses **Azure AI Speech F0** with the Egyptian neural voices:
+The GitHub Actions workflow currently uses the Python package `edge-tts` with the Egyptian voices:
 - `ar-EG-ShakirNeural` (male)
 - `ar-EG-SalmaNeural` (female)
 
-Microsoft currently lists 500,000 neural TTS characters/month in the F0 free tier. F0 also has a real-time synthesis limit of 20 transactions per 60 seconds and a 10-minute maximum audio length per request. Check the current Azure pricing and quotas before relying on the allowance.
+## Setup
 
-## One-time setup (no key is stored in this repository)
+No Azure account, API key, or GitHub secret is required. The workflow installs `edge-tts` automatically and generates `voice.mp3` before rendering the Short.
 
-1. Create an Azure account and an **Azure AI Speech** resource in the Azure portal.
-2. Select the **Free F0** pricing tier. Do not select Standard/S0 or any paid add-on.
-3. In the Speech resource, copy its key and region.
-4. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-5. Add:
-   - `AZURE_SPEECH_KEY` = the Speech resource key
-   - `AZURE_SPEECH_REGION` = the resource region (for example, the region code shown by Azure)
-6. Never put either value in a script, commit, issue, or public file.
+Run **Actions → Render YouTube Short → Run workflow**, and enter a folder name under `content/shorts` (for example, `karat-24-vs-21`).
 
-Then run **Actions → Render YouTube Short → Run workflow**, using a folder name under `content/shorts`.
+## Important limitations
 
-The workflow generates `voice.mp3`, renders the vertical MP4, and stores it as a downloadable artifact for 7 days. It does **not** upload or schedule a YouTube publication.
+- `edge-tts` is an unofficial client for an upstream read-aloud service. It is not an official, guaranteed API and may stop working or change without notice.
+- Availability, rate limits, and permitted uses are controlled by the upstream service. Do not assume commercial-use permission or monetization rights. Before publishing monetized content, verify the applicable service terms and voice rights.
+- If the upstream service blocks the request, the workflow will fail rather than silently create a video with missing narration.
+- The workflow only creates an MP4 artifact in GitHub Actions. It does **not** upload or schedule a YouTube publication.
 
-## Cost guard
-
-Use only the F0 resource. Do not upgrade to S0. Azure may require account verification/payment details; verify the F0 tier is selected and monitor usage in the portal. If the account asks to enable paid billing or shows a paid tier, stop rather than proceed.
+This workflow does not require Azure secrets. The old Azure script remains in the repository for reference but is no longer used by the workflow.
