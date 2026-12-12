@@ -25,11 +25,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install free TTS client
+        run: python -m pip install --disable-pip-version-check edge-tts
       - name: Generate Egyptian Arabic voice
-        env:
-          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
-          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-        run: python scripts/generate_voice_azure.py "${{ inputs.short_id }}"
+        run: python scripts/generate_voice_edge.py "${{ inputs.short_id }}"
       - name: Render vertical video
         run: python scripts/render_short.py "${{ inputs.short_id }}"
       - name: Upload rendered MP4
