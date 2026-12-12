@@ -70,7 +70,7 @@ def main():
         video_input = ["-stream_loop", "-1", "-i", str(background_path)]
         video_filter = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
     else:
-        video_input = ["-f", "lavfi", "-i", "color=c=#101820:s=1080x1920:r=30"]
+        video_input = ["-f", "lavfi", "-i", "color=c=0x101820:s=1080x1920:r=30"]
         video_filter = "null"
 
     run([
