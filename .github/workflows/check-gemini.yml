@@ -2,6 +2,9 @@ name: Check Gemini API key (no generation)
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/gemini-check.request"
 
 permissions:
   contents: read
