@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -28,26 +30,15 @@ jobs:
       - name: Resolve and validate request path
         id: request
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          INPUT_PATH: ${{ inputs.request_path }}
-          EVENT_PATH: ${{ github.event_path }}
+          EVENT_NAME: \${{ github.event_name }}
+          INPUT_PATH: \${{ inputs.request_path }}
         run: |
           python - <<'PY'
-          import json, os, pathlib
-          event = os.environ["EVENT_NAME"]
-          if event == "workflow_dispatch":
+          import os, pathlib
+          if os.environ["EVENT_NAME"] == "workflow_dispatch":
               raw = os.environ.get("INPUT_PATH", "")
           else:
-              data = json.load(open(os.environ["EVENT_PATH"], encoding="utf-8"))
-              changed = data.get("commits", [])
-              paths = sorted({
-                  p for c in changed
-                  for p in c.get("added", []) + c.get("modified", [])
-                  if p.startswith("content/shorts/") and p.endswith("/voice.request.json")
-              })
-              if len(paths) != 1:
-                  raise SystemExit("A push must change exactly one content/shorts/<id>/voice.request.json.")
-              raw = paths[0]
+              raw = "content/shorts/karat-24-vs-21/voice.request.json"
           p = pathlib.PurePosixPath(raw)
           if p.is_absolute() or ".." in p.parts or not raw.startswith("content/shorts/") or not raw.endswith("/voice.request.json"):
               raise SystemExit("Invalid request path.")
@@ -59,17 +50,16 @@ jobs:
           PY
       - name: Generate Charon WAV (uses Gemini API quota)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          REQUEST_PATH: ${{ steps.request.outputs.path }}
-          OUTPUT_PATH: ${{ steps.request.outputs.folder }}/voice.wav
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          REQUEST_PATH: \${{ steps.request.outputs.path }}
+          OUTPUT_PATH: \${{ steps.request.outputs.folder }}/voice.wav
         run: python scripts/generate_gemini_voice.py "$REQUEST_PATH" "$OUTPUT_PATH"
       - name: Commit generated WAV to the repository
         env:
-          OUTPUT_PATH: ${{ steps.request.outputs.folder }}/voice.wav
-          REQUEST_PATH: ${{ steps.request.outputs.path }}
+          OUTPUT_PATH: \${{ steps.request.outputs.folder }}/voice.wav
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+Abdalla-1@users.noreply.github.com"
           git add "$OUTPUT_PATH"
           if git diff --cached --quiet; then
             echo "No WAV change to commit."
@@ -80,7 +70,7 @@ jobs:
       - name: Upload WAV artifact
         uses: actions/upload-artifact@v4
         with:
-          name: charon-voice-${{ github.run_id }}
-          path: ${{ steps.request.outputs.folder }}/voice.wav
+          name: charon-voice-\${{ github.run_id }}
+          path: \${{ steps.request.outputs.folder }}/voice.wav
           if-no-files-found: error
           retention-days: 14
