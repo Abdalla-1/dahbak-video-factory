@@ -39,7 +39,7 @@ jobs:
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: dahbak-short-${{ inputs.short_id }}
-          path: dist/${{ inputs.short_id }}.mp4
+          name: dahbak-short-${{ inputs.short_id || 'karat-24-vs-21' }}
+          path: dist/${{ inputs.short_id || 'karat-24-vs-21' }}.mp4
           if-no-files-found: error
           retention-days: 7
