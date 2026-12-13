@@ -7,32 +7,32 @@
     {
       "start": 0,
       "end": 7.2,
-      "image": "images/scene_01.png"
+      "image": "images/scene_01.jpg"
     },
     {
       "start": 7.2,
       "end": 14.5,
-      "image": "images/scene_02.png"
+      "image": "images/scene_02.jpg"
     },
     {
       "start": 14.5,
       "end": 22.7,
-      "image": "images/scene_03.png"
+      "image": "images/scene_03.jpg"
     },
     {
       "start": 22.7,
       "end": 30.8,
-      "image": "images/scene_04.png"
+      "image": "images/scene_04.jpg"
     },
     {
       "start": 30.8,
       "end": 36.5,
-      "image": "images/scene_05.png"
+      "image": "images/scene_05.jpg"
     },
     {
       "start": 36.5,
       "end": 39.8,
-      "image": "images/scene_06.png"
+      "image": "images/scene_06.jpg"
     }
   ],
   "captions": [
