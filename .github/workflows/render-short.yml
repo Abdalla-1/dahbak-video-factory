@@ -1,6 +1,10 @@
 name: Render approved YouTube Short
 
 on:
+  push:
+    paths:
+      - 'scripts/render_short.py'
+      - '.github/workflows/render-short.yml'
   workflow_dispatch:
     inputs:
       short_id:
@@ -28,7 +32,7 @@ jobs:
           python-version: "3.11"
       - name: Render using the approved WAV
         env:
-          SHORT_ID: ${{ inputs.short_id }}
+          SHORT_ID: ${{ inputs.short_id || 'karat-24-vs-21' }}
         run: python scripts/render_short.py "$SHORT_ID"
       - name: Upload MP4
         uses: actions/upload-artifact@v4
