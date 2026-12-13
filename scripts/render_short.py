@@ -148,13 +148,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             b = min(max(a + 0.08, b), voice_duration)
             parts = []
             for word_index, word in enumerate(timed_words):
-                value = word[2].replace("{", r"\\{").replace("}", r"\\}")
+                value = word[2].replace("{", r"\{").replace("}", r"\}")
                 if word_index == index:
-                    parts.append(r"{\\1c&H0000D7FF&\\bord7\\fscx112\\fscy112}" + value + r"{\\rDahbak}")
+                    parts.append(r"{\1c&H0000D7FF&\bord7\fscx112\fscy112}" + value + r"{\rDahbak}")
                 else:
                     parts.append(value)
             # Keep the entire short phrase visible; only the spoken word pops in gold.
-            text = r"{\\fad(70,60)}" + " ".join(parts)
+            text = r"{\fad(70,60)}" + " ".join(parts)
             lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{text}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
