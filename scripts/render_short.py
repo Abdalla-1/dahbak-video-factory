@@ -276,7 +276,7 @@ def main():
         str(config_path), f"{voice_duration:.3f}", str(motion_ass)
     ])
     with ass_path.open("a", encoding="utf-8") as ass_file:
-        ass_file.write("\\n" + motion_ass.read_text(encoding="utf-8"))
+        ass_file.write("\n" + motion_ass.read_text(encoding="utf-8"))
 
     clips = []
     for index, (start, end, image_path, _, _) in enumerate(normalized_scenes, start=1):
