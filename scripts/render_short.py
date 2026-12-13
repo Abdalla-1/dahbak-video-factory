@@ -167,7 +167,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         elif any(word in phrase for word in ("بيع", "تبيع", "شراء", "اشتري")):
             tag = "البيع والشراء"
         if tag:
-            label = (r"{\an8\move(540,430,540,470,0,320)\fad(140,100)\bord7\shad4\fs62"
+            label = (r"{\an8\move(540,430,540,470,0,320)\fad(140,100)\bord7\shad4\fs62" + "\u200f"
                      r"\1c&H0000D7FF&\3c&H00101420&}" + tag)
             lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{label}")
 
@@ -183,7 +183,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ]
     for y, size, color, label in end_lines:
         card_text = (r"{\an5\pos(540," + str(y) + r")\fad(160,100)\bord7\shad4\fs" + str(size) + color + "}" + "\u200f" + label)
-                     + str(size) + color + "}" + label)
         lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(end_end)},Dahbak,,0,0,0,,{card_text}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
