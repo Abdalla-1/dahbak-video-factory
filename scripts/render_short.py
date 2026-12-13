@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+"""Render a Short from an approved Gemini TTS WAV and a supplied visual background."""
 import json
 import re
 import subprocess
@@ -24,36 +25,37 @@ def main():
     short_id = sys.argv[1]
     folder = ROOT / "content" / "shorts" / short_id
     config_path = folder / "script.json"
-    voice_path = folder / "voice.mp3"
+    voice_path = folder / "voice.wav"
     background_path = folder / "background.mp4"
     output_dir = ROOT / "dist"
     output_dir.mkdir(exist_ok=True)
     output_path = output_dir / f"{short_id}.mp4"
     srt_path = output_dir / f"{short_id}.srt"
 
-    if not config_path.is_file():
-        raise SystemExit(f"Missing {config_path}")
-    if not voice_path.is_file():
-        raise SystemExit(f"Missing {voice_path}; add the approved voice track.")
+    for required in (config_path, voice_path, background_path):
+        if not required.is_file():
+            raise SystemExit(f"Missing required approved asset: {required.relative_to(ROOT)}")
+
     config = json.loads(config_path.read_text(encoding="utf-8"))
-    captions = config.get("captions", [])
-    if not captions:
-        raise SystemExit("script.json must contain a non-empty captions array.")
+    captions = config.get("captions")
+    if not captions and config.get("segments"):
+        captions = config["segments"]
+    if not isinstance(captions, list) or not captions:
+        raise SystemExit("script.json needs captions with start, end and text (or caption).")
 
     duration = float(run([
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", str(voice_path)
     ]).stdout.strip())
     if duration <= 0:
-        raise SystemExit("Voice track has invalid duration.")
+        raise SystemExit("Approved WAV has invalid duration.")
 
-    blocks = []
-    previous_end = 0.0
+    blocks, previous_end = [], 0.0
     for index, item in enumerate(captions, start=1):
         start, end = float(item["start"]), float(item["end"])
-        caption = str(item["text"]).strip().replace("\r", " ").replace("\n", " ")
-        if not caption or start < 0 or end <= start or end > duration + 0.25:
-            raise SystemExit(f"Invalid caption #{index}: check timing and text.")
+        caption = str(item.get("text", item.get("caption", ""))).strip()
+        if not caption or start < 0 or end <= start or end > duration + 0.15:
+            raise SystemExit(f"Invalid caption #{index}: check text and timing against voice.wav.")
         if start < previous_end:
             raise SystemExit(f"Caption #{index} overlaps the previous caption.")
         previous_end = end
@@ -62,26 +64,25 @@ def main():
 
     subtitle_filter = (
         f"subtitles={srt_path.as_posix()}:"
-        "force_style='FontName=DejaVu Sans,FontSize=18,"
-        "PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,"
-        "BorderStyle=1,Outline=2,Shadow=0,Alignment=2,MarginV=180'"
+        "force_style='FontName=Noto Sans Arabic,FontSize=22,"
+        "Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,"
+        "BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=250'"
     )
-    if background_path.is_file():
-        video_input = ["-stream_loop", "-1", "-i", str(background_path)]
-        video_filter = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
-    else:
-        video_input = ["-f", "lavfi", "-i", "color=c=0x101820:s=1080x1920:r=30"]
-        video_filter = "null"
-
+    vf = (
+        "scale=1080:1920:force_original_aspect_ratio=increase,"
+        "crop=1080:1920,setsar=1,"
+        "eq=contrast=1.04:saturation=1.08:brightness=-0.02,"
+        + subtitle_filter
+    )
     run([
-        "ffmpeg", "-y", *video_input, "-i", str(voice_path),
-        "-vf", f"{video_filter},{subtitle_filter}",
+        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(background_path),
+        "-i", str(voice_path), "-vf", vf,
         "-map", "0:v:0", "-map", "1:a:0", "-t", f"{duration:.3f}",
-        "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-        "-movflags", "+faststart", str(output_path)
+        "-ar", "48000", "-shortest", "-movflags", "+faststart", str(output_path)
     ])
-    print(f"Rendered: {output_path} ({duration:.2f}s)")
+    print(f"Rendered {output_path} using approved WAV ({duration:.2f}s); no TTS was called.")
 
 if __name__ == "__main__":
     main()
