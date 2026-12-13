@@ -283,7 +283,7 @@ def main():
 
     # Blend adjacent scenes with short, restrained transitions instead of abrupt cuts.
     silent_video = work_dir / "picture_track.mp4"
-    transition_seconds = 0.28
+    transition_seconds = 0.32
     transition_names = ["fade", "smoothleft", "fadeblack", "wipeleft", "fade"]
     filter_parts = []
     for index in range(len(clips)):
