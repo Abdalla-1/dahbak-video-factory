@@ -173,8 +173,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     # Give the branded end card enough screen time and separate positioned
     # lines so Arabic text never collapses into one tiny horizontal sentence.
-    end_start = max(0.0, voice_duration - 2.2)
-    end_end = voice_duration
+    # Keep the call-to-action on a clean, silent tail after the narration ends.
+    end_start = voice_duration
+    end_end = voice_duration + 2.2
     end_lines = [
         (760, 100, r"\1c&H0000D7FF&", "دهبك"),
         (890, 58, r"\1c&H00FFFFFF&", "اشترك وفعل جرس التنبيهات"),
@@ -314,8 +315,8 @@ def main():
     # frame for that exact amount so the approved narration remains fully covered.
     total_pad = transition_seconds * (len(clips) - 1)
     filter_parts.append(
-        f"[{previous_label}]tpad=stop_mode=clone:stop_duration={total_pad:.3f},"
-        f"trim=duration={voice_duration:.3f},setpts=PTS-STARTPTS[vout]"
+        f"[{previous_label}]tpad=stop_mode=clone:stop_duration={total_pad + 2.2:.3f},"
+        f"trim=duration={voice_duration + 2.2:.3f},setpts=PTS-STARTPTS[vout]"
     )
     run([
         "ffmpeg", "-y",
@@ -330,10 +331,10 @@ def main():
     run([
         "ffmpeg", "-y", "-i", str(silent_video), "-i", str(voice_path),
         "-vf", subtitle_filter, "-map", "0:v:0", "-map", "1:a:0",
-        "-t", f"{voice_duration:.3f}", "-r", str(FPS),
+        "-af", "apad=pad_dur=2.2", "-t", f"{voice_duration + 2.2:.3f}", "-r", str(FPS),
         "-c:v", "libx264", "-preset", "medium", "-crf", "19",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-        "-ar", "48000", "-shortest", "-movflags", "+faststart",
+        "-ar", "48000", "-movflags", "+faststart",
         str(output_path)
     ])
     print(
