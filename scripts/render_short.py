@@ -89,7 +89,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,108,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,7,4,2,72,72,300,1
+Style: Dahbak,Noto Sans Arabic,130,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,7,4,2,72,72,300,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -135,7 +135,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,108,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,7,4,2,72,72,300,1
+Style: Dahbak,Noto Sans Arabic,130,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,7,4,2,72,72,300,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -267,20 +267,16 @@ def main():
         clip_path = work_dir / f"scene_{index:02}.mp4"
         seconds = end - start
         frames = max(1, int(round(seconds * FPS)))
-        motion = index % 4
-        if motion == 0:
-            x_expr, y_expr, zoom_step = f"(iw-iw/zoom)*on/{frames}", "ih/2-(ih/zoom/2)", "0.00090"
-        elif motion == 1:
-            x_expr, y_expr, zoom_step = f"(iw-iw/zoom)*(1-on/{frames})", "ih/2-(ih/zoom/2)", "0.00085"
-        elif motion == 2:
-            x_expr, y_expr, zoom_step = "iw/2-(iw/zoom/2)", f"(ih-ih/zoom)*on/{frames}", "0.00088"
-        else:
-            x_expr, y_expr, zoom_step = "iw/2-(iw/zoom/2)", f"(ih-ih/zoom)*(1-on/{frames})", "0.00082"
+        # Stable, center-anchored eased zoom: remove lateral/vertical pans that
+        # can look like camera shake on detailed bullion photographs.
+        last_frame = max(1, frames - 1)
+        eased_zoom = f"1+0.08*(1-cos(PI*on/{last_frame}))/2"
         vf = (
             "scale=1280:2276:force_original_aspect_ratio=increase,"
             "crop=1280:2276,"
-            f"zoompan=z='{('1+0.22*on/' + str(frames) if index % 2 else '1.22-0.22*on/' + str(frames))}':"
-            f"x='{x_expr}':y='{y_expr}':d=1:s=1080x1920:fps={FPS},"
+            f"zoompan=z='{eased_zoom}':"
+            "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+            f"d=1:s=1080x1920:fps={FPS},"
             "setsar=1,format=yuv420p"
         )
         run([
