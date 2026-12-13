@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare six vertical, product-only photographs of gold bullion and coins for Dahbak."""
+"""Prepare six distinct, photo-based gold bullion scenes for Dahbak."""
 from pathlib import Path
 from io import BytesIO
 from urllib.request import Request, urlopen
@@ -9,17 +9,19 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "content/shorts/karat-24-vs-21/images"
 W, H = 1080, 1920
 
-# Every source is explicitly a photograph of bullion bars or gold coins.
-# No jewelry, watches, people, hands, faces, bodies, or worn products.
+# Distinct Unsplash photographs of physical gold bullion.
+# No crypto tokens, jewelry, watches, people, hands, faces, or bodies.
+# All listed pages identify the images as free under the Unsplash License.
 SOURCES = [
-    ("photo-1633484188069-3289e175e52e", "Scottsdale Mint", "https://unsplash.com/photos/a-bunch-of-gold-bars-sitting-on-top-of-a-table-snIOqeWlQGU", "https://images.unsplash.com/photo-1633484188069-3289e175e52e?auto=format&fit=crop&fm=jpg&q=90&w=2400"),
-    ("photo-1610375461246-83df859d849d", "Jingming Pan", "https://unsplash.com/photos/stacked-gold-bullion-bars-iYsrkq5qq0Q", "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&fm=jpg&q=90&w=2400"),
-    ("photo-1644826643550-13900a3c1c2d", "Traxer", "https://unsplash.com/photos/a-close-up-of-a-pile-of-gold-coins-DTscjFobC1w", "https://images.unsplash.com/photo-1644826643550-13900a3c1c2d?auto=format&fit=crop&fm=jpg&q=90&w=2400"),
-    ("photo-1624365168898-1f7189831f41", "Zlaťáky.cz", "https://unsplash.com/photos/gold-and-silver-round-coins-S6cWf7TIk9U", "https://images.unsplash.com/photo-1624365168898-1f7189831f41?auto=format&fit=crop&fm=jpg&q=90&w=2400"),
+    ("photo-1718752773283-de1f92513671", "Scottsdale Mint", "https://unsplash.com/photos/a-pile-of-gold-bars-sitting-on-top-of-a-table--6BtUqTvWiE", "https://images.unsplash.com/photo-1718752773283-de1f92513671?auto=format&fit=crop&fm=jpg&q=90&w=3000"),
+    ("photo-1643656351789-c47833ecf0cc", "Scottsdale Mint", "https://unsplash.com/photos/a-gold-bar-sitting-on-top-of-a-piece-of-paper-LyaBFrZod7A", "https://images.unsplash.com/photo-1643656351789-c47833ecf0cc?auto=format&fit=crop&fm=jpg&q=90&w=3000"),
+    ("photo-1718752773216-8c6731ea35ac", "Scottsdale Mint", "https://unsplash.com/photos/a-close-up-of-some-gold-bars-on-a-table-QxHfNyWy1Xo", "https://images.unsplash.com/photo-1718752773216-8c6731ea35ac?auto=format&fit=crop&fm=jpg&q=90&w=3000"),
+    ("photo-1643656350783-e8e90d1e529e", "Scottsdale Mint", "https://unsplash.com/photos/a-stack-of-gold-bars-sitting-on-top-of-each-other-dvdAdJxxvv0", "https://images.unsplash.com/photo-1643656350783-e8e90d1e529e?auto=format&fit=crop&fm=jpg&q=90&w=3000"),
+    ("photo-1718752773168-a44aa1601ddd", "Scottsdale Mint", "https://unsplash.com/photos/three-gold-bars-stacked-on-top-of-each-other-ktXmcyqYx54", "https://images.unsplash.com/photo-1718752773168-a44aa1601ddd?auto=format&fit=crop&fm=jpg&q=90&w=3000"),
+    ("photo-1643656350988-a39ad266a178", "Scottsdale Mint", "https://unsplash.com/photos/a-stack-of-gold-bars-sitting-on-top-of-a-wooden-table-2jjc94apOCY", "https://images.unsplash.com/photo-1643656350988-a39ad266a178?auto=format&fit=crop&fm=jpg&q=90&w=3000"),
 ]
-# Six scenes, alternating bullion and coin photography with varied crops.
-SCENE_SOURCES = [0, 2, 1, 3, 0, 2]
-CROP_CENTERS = [0.50, 0.42, 0.60, 0.50, 0.38, 0.56]
+SCENE_SOURCES = [0, 1, 2, 3, 4, 5]
+CROP_CENTERS = [0.50, 0.42, 0.58, 0.50, 0.38, 0.62]
 
 def download(url):
     req = Request(url, headers={"User-Agent": "DahbakVideoFactory/1.0"})
@@ -41,9 +43,8 @@ def crop_vertical(im, scene_index):
         top = max(0, (im.height - new_h) // 2)
         im = im.crop((0, top, im.width, top + new_h))
     im = im.resize((W, H), Image.Resampling.LANCZOS)
-    im = ImageEnhance.Color(im).enhance(1.05)
-    im = ImageEnhance.Contrast(im).enhance(1.05)
-    # Subtle lower gradient for readable captions; photograph remains the background.
+    im = ImageEnhance.Color(im).enhance(1.04)
+    im = ImageEnhance.Contrast(im).enhance(1.06)
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     px = overlay.load()
     for y in range(int(H * 0.60), H):
@@ -54,21 +55,20 @@ def crop_vertical(im, scene_index):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    cache = {}
     for i, source_index in enumerate(SCENE_SOURCES):
-        if source_index not in cache:
-            cache[source_index] = download(SOURCES[source_index][3])
-        crop_vertical(cache[source_index].copy(), i).save(OUT / f"scene_{i+1:02}.png", optimize=True)
-        print(f"Prepared scene_{i+1:02}.png from {SOURCES[source_index][0]} ({SOURCES[source_index][1]})")
+        source = SOURCES[source_index]
+        im = download(source[3])
+        crop_vertical(im, i).save(OUT / f"scene_{i+1:02}.png", optimize=True)
+        print(f"Prepared scene_{i+1:02}.png from {source[0]} ({source[1]})")
     lines = [
         "# Photo sources and licenses", "",
-        "All six scenes use photographs of gold bullion bars or gold coins only. No people, hands, faces, bodies, jewelry, watches, or worn products are used. Photos are from Unsplash and are used under the Unsplash License. The coin photo by Zlaťáky.cz requests credit to zlataky.cz when possible.", ""
+        "Six distinct photographs of physical gold bullion bars, sourced from Unsplash and identified on their pages as free under the Unsplash License. No cryptocurrency imagery, jewelry, watches, people, hands, faces, or bodies are used.", ""
     ]
     for i, source_index in enumerate(SCENE_SOURCES, 1):
         photo_id, photographer, page, _ = SOURCES[source_index]
         lines.append(f"- scene_{i:02}.png — {photographer}; [{page}]({page}); source asset {photo_id}.")
     (OUT / "SOURCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("Prepared six bullion-and-coin-only photographic scenes.")
+    print("Prepared six distinct gold-bullion photographic scenes.")
 
 if __name__ == "__main__":
     main()
