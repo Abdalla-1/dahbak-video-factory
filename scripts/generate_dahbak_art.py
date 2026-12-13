@@ -83,16 +83,19 @@ def main():
         if digest in hashes:
             raise RuntimeError(f"Duplicate source image detected at scene {i+1}")
         hashes.add(digest)
-        phash = perceptual_hash(im)
+        # Compare the final vertical crops, not only the original landscape
+        # photos: two different originals can become near-identical after cropping.
+        scene_image = crop_vertical(im, i)
+        phash = perceptual_hash(scene_image)
         for previous_index, previous_hash in enumerate(visual_hashes, start=1):
             distance = (phash ^ previous_hash).bit_count()
             if distance <= 8:
                 raise RuntimeError(
-                    f"Visually similar source photos detected: scenes {previous_index} and {i+1} "
-                    f"(difference hash distance {distance}; threshold is 8); choose a more distinct photo."
+                    f"Visually similar final crops detected: scenes {previous_index} and {i+1} "
+                    f"(difference hash distance {distance}; threshold is 8); choose a more distinct photo/crop."
                 )
         visual_hashes.append(phash)
-        crop_vertical(im, i).save(OUT / f"scene_{i+1:02}.png", optimize=True)
+        scene_image.save(OUT / f"scene_{i+1:02}.png", optimize=True)
         print(f"Downloaded scene_{i+1:02}.png ({im.width}x{im.height}) from {page}")
     lines = [
         "# Photo sources and licenses", "",
