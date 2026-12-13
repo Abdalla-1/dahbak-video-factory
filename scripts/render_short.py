@@ -36,7 +36,7 @@ def normalize_arabic_words(text):
     text = unicodedata.normalize("NFKD", text)
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     text = text.translate(str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ؤ": "و", "ئ": "ي", "ة": "ه"}))
-    return re.findall(r"[\\u0621-\\u064A0-9]+", text)
+    return re.findall(r"[\u0621-\u064A0-9]+", text)
 
 
 def transcribe_words(audio_path):
