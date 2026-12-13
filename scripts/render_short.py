@@ -50,7 +50,7 @@ def transcribe_words(audio_path):
     expected = ""
     if request_path.is_file():
         expected = json.loads(request_path.read_text(encoding="utf-8")).get("text", "")
-    model = WhisperModel("large-v3", device="cpu", compute_type="int8")
+    model = WhisperModel("medium", device="cpu", compute_type="int8")
     segments, _ = model.transcribe(
         str(audio_path), language="ar", beam_size=5,
         word_timestamps=True, vad_filter=True,
