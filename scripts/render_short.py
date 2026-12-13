@@ -124,7 +124,7 @@ def captions_from_words(words, duration):
     return groups
 
 
-def write_word_highlight_ass(path, groups, voice_duration):
+def write_word_highlight_ass(path, groups, voice_duration, scene_graphics=None):
     """Show the full phrase and highlight the currently spoken Arabic word."""
     header = """[Script Info]
 ScriptType: v4.00+
@@ -168,6 +168,26 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{label}")
             accent = r"{\an7\move(360,510,720,510,0,360)\fad(160,100)\bord0\shad0\1c&H0000D7FF&\p1}m 0 0 l 360 0 l 360 6 l 0 6{\p0}"
             lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{accent}")
+
+    # Scene-matched motion graphics: compact labels, gold accent bars and a
+    # soft moving light sweep. The photo/camera remains locked off.
+    for scene in (scene_graphics or []):
+        a = min(max(0.0, float(scene[0])), voice_duration)
+        b = min(max(a + 0.5, float(scene[1])), voice_duration)
+        title = str(scene[3] or "").strip()
+        subtitle = str(scene[4] or "").strip()
+        if not title:
+            continue
+        title_text = (r"{\\an5\\move(540,500,540,455,0,420)\\fad(180,120)\\bord8\\shad5\\blur0.6\\fs70\\1c&H0000D7FF&\\3c&H00101420&}" + "\\u200f" + title)
+        lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{title_text}")
+        if subtitle:
+            sub_text = (r"{\\an5\\move(540,575,540,550,0,420)\\fad(220,120)\\bord5\\shad3\\fs43\\1c&H00FFFFFF&\\3c&H00101420&}" + "\\u200f" + subtitle)
+            lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{sub_text}")
+        accent = (r"{\\an7\\move(330,625,750,625,0,520)\\fad(180,180)\\bord0\\shad0\\blur1\\1c&H0000D7FF&\\p1}m 0 0 l 420 0 l 420 7 l 0 7{\\p0}")
+        lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{accent}")
+        # A restrained warm glint crosses the accent area once per scene.
+        glint = (r"{\\an7\\move(120,645,960,645,0,1150)\\fad(260,260)\\bord0\\shad0\\blur9\\1c&H66D7FF&\\p1}m 0 0 l 95 0 l 95 13 l 0 13{\\p0}")
+        lines.append(f"Dialogue: 4,{ass_time(a)},{ass_time(min(b, a + 1.45))},Dahbak,,0,0,0,,{glint}")
 
     # Give the branded end card enough screen time and separate positioned
     # lines so Arabic text never collapses into one tiny horizontal sentence.
@@ -237,7 +257,9 @@ def main():
             raise SystemExit(f"Scene #{index}: invalid timing.")
         if abs(start - previous_end) > 0.15:
             raise SystemExit(f"Scene #{index}: scene timings must be continuous; expected start near {previous_end:.2f}s.")
-        normalized_scenes.append((start, end, image_path))
+        graphic_title = str(scene.get("graphic_title", "")).strip()
+        graphic_subtitle = str(scene.get("graphic_subtitle", "")).strip()
+        normalized_scenes.append((start, end, image_path, graphic_title, graphic_subtitle))
         previous_end = end
     if abs(previous_end - voice_duration) > 0.35:
         raise SystemExit(f"Scene coverage ends at {previous_end:.2f}s but WAV is {voice_duration:.2f}s.")
@@ -245,7 +267,7 @@ def main():
     if config.get("transcribe_audio", False):
         spoken_words = transcribe_words(voice_path)
         timed_captions = captions_from_words(spoken_words, voice_duration)
-        write_word_highlight_ass(ass_path, timed_captions, voice_duration)
+        write_word_highlight_ass(ass_path, timed_captions, voice_duration, normalized_scenes)
         print(f"Animated word-highlight captions generated from approved voice: {len(spoken_words)} recognized words across {len(timed_captions)} caption groups.")
     else:
         if not isinstance(captions, list) or not captions:
@@ -260,7 +282,7 @@ def main():
         write_ass(ass_path, timed_captions, voice_duration)
 
     clips = []
-    for index, (start, end, image_path) in enumerate(normalized_scenes, start=1):
+    for index, (start, end, image_path, _, _) in enumerate(normalized_scenes, start=1):
         clip_path = work_dir / f"scene_{index:02}.mp4"
         seconds = end - start
         frames = max(1, int(round(seconds * FPS)))
@@ -291,7 +313,8 @@ def main():
         filter_parts.append(f"[{index}:v]setpts=PTS-STARTPTS[v{index}]")
     previous_label = "v0"
     elapsed = 0.0
-    for index, (start, end, _) in enumerate(normalized_scenes[1:], start=1):
+    for index, scene in enumerate(normalized_scenes[1:], start=1):
+        start, end = scene[0], scene[1]
         elapsed += normalized_scenes[index - 1][1] - normalized_scenes[index - 1][0]
         offset = max(0.0, elapsed - transition_seconds * index)
         next_label = f"x{index}"
