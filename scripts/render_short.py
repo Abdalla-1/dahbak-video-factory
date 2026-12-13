@@ -153,22 +153,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         b = min(max(a + 0.35, group_end), voice_duration)
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{phrase_text}")
 
-        # Replace emoji glyphs (which can become tofu boxes in libass) with
-        # short Arabic context tags rendered in the installed Noto Arabic font.
-        phrase = " ".join(token for _, _, token in timed_words)
-        tag = None
-        if any(word in phrase for word in ("٢٤", "24", "٢١", "21")):
-            tag = "مقارنة العيارات"
-        elif any(word in phrase for word in ("فلوس", "الادخار", "قيمة")):
-            tag = "الادخار"
-        elif any(word in phrase for word in ("بيع", "تبيع", "شراء", "اشتري")):
-            tag = "البيع والشراء"
-        if tag:
-            label = (r"{\an8\move(540,430,540,470,0,320)\fad(140,100)\bord7\shad4\fs76\1c&H0000D7FF&\3c&H00101420&}" + "\u200f" + tag)
-            lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{label}")
-            accent = r"{\an7\move(360,510,720,510,0,360)\fad(160,100)\bord0\shad0\1c&H0000D7FF&\p1}m 0 0 l 360 0 l 360 6 l 0 6{\p0}"
-            lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{accent}")
-
+        # Context labels are rendered once in the scene title area below.
+        # Avoid a duplicate per-caption tag that collided with the title.
+ 
     # Scene-matched motion graphics: compact labels, gold accent bars and a
     # soft moving light sweep. The photo/camera remains locked off.
     for scene in (scene_graphics or []):
@@ -178,15 +165,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         subtitle = str(scene[4] or "").strip()
         if not title:
             continue
-        title_text = (r"{\an5\move(540,500,540,455,0,420)\fad(180,120)\bord8\shad5\blur0.6\fs70\1c&H0000D7FF&\3c&H00101420&}" + "\u200f" + title)
+        title_text = (r"{\\an5\\pos(540,330)\\fad(180,120)\\bord7\\shad4\\blur0.4\\fs64\\1c&H0000D7FF&\\3c&H00101420&}" + "\\u200f" + title)
         lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{title_text}")
         if subtitle:
-            sub_text = (r"{\an5\move(540,575,540,550,0,420)\fad(220,120)\bord5\shad3\fs43\1c&H00FFFFFF&\3c&H00101420&}" + "\u200f" + subtitle)
+            sub_text = (r"{\\an5\\pos(540,410)\\fad(220,120)\\bord5\\shad3\\fs40\\1c&H00FFFFFF&\\3c&H00101420&}" + "\\u200f" + subtitle)
             lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{sub_text}")
-        accent = (r"{\an7\move(330,625,750,625,0,520)\fad(180,180)\bord0\shad0\blur1\1c&H0000D7FF&\p1}m 0 0 l 420 0 l 420 7 l 0 7{\p0}")
+        accent = (r"{\\an7\\pos(330,485)\\fad(180,180)\\bord0\\shad0\\blur0.5\\1c&H0000D7FF&\\p1}m 0 0 l 420 0 l 420 6 l 0 6{\\p0}")
         lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{accent}")
         # A restrained warm glint crosses the accent area once per scene.
-        glint = (r"{\an7\move(120,645,960,645,0,1150)\fad(260,260)\bord0\shad0\blur9\1c&H66D7FF&\p1}m 0 0 l 95 0 l 95 13 l 0 13{\p0}")
+        glint = (r"{\\an7\\move(330,490,655,490,0,1150)\\fad(260,260)\\bord0\\shad0\\blur7\\1c&H66D7FF&\\p1}m 0 0 l 70 0 l 70 6 l 0 6{\\p0}")
         lines.append(f"Dialogue: 4,{ass_time(a)},{ass_time(min(b, a + 1.45))},Dahbak,,0,0,0,,{glint}")
 
     # Give the branded end card enough screen time and separate positioned
