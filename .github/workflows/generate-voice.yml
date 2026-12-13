@@ -30,8 +30,8 @@ jobs:
       - name: Resolve and validate approved request path
         id: request
         env:
-          EVENT_NAME: \${{ github.event_name }}
-          INPUT_PATH: \${{ inputs.request_path }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PATH: ${{ inputs.request_path }}
         run: |
           python - <<'PY'
           import os, pathlib
@@ -50,13 +50,13 @@ jobs:
           PY
       - name: Generate Charon WAV (uses Gemini API quota)
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          REQUEST_PATH: \${{ steps.request.outputs.path }}
-          OUTPUT_PATH: \${{ steps.request.outputs.folder }}/voice.wav
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REQUEST_PATH: ${{ steps.request.outputs.path }}
+          OUTPUT_PATH: ${{ steps.request.outputs.folder }}/voice.wav
         run: python scripts/generate_gemini_voice.py "$REQUEST_PATH" "$OUTPUT_PATH"
       - name: Commit generated WAV to the repository
         env:
-          OUTPUT_PATH: \${{ steps.request.outputs.folder }}/voice.wav
+          OUTPUT_PATH: ${{ steps.request.outputs.folder }}/voice.wav
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+Abdalla-1@users.noreply.github.com"
@@ -70,7 +70,7 @@ jobs:
       - name: Upload WAV artifact
         uses: actions/upload-artifact@v4
         with:
-          name: charon-voice-\${{ github.run_id }}
-          path: \${{ steps.request.outputs.folder }}/voice.wav
+          name: charon-voice-${{ github.run_id }}
+          path: ${{ steps.request.outputs.folder }}/voice.wav
           if-no-files-found: error
           retention-days: 14
