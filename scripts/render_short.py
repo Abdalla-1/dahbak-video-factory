@@ -156,26 +156,27 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         b = min(max(a + 0.35, group_end), voice_duration)
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{phrase_text}")
 
-        # Restrained attention sticker on selected meaning-bearing phrases.
+        # Replace emoji glyphs (which can become tofu boxes in libass) with
+        # short Arabic context tags rendered in the installed Noto Arabic font.
         phrase = " ".join(token for _, _, token in timed_words)
-        cue = None
+        tag = None
         if any(word in phrase for word in ("٢٤", "24", "٢١", "21")):
-            cue = "✨"
+            tag = "مقارنة العيارات"
         elif any(word in phrase for word in ("فلوس", "الادخار", "قيمة")):
-            cue = "💰"
+            tag = "الادخار"
         elif any(word in phrase for word in ("بيع", "تبيع", "شراء", "اشتري")):
-            cue = "⚖️"
-        elif any(word in phrase for word in ("تابع", "دهبك")):
-            cue = "🔔"
-        if cue:
-            sticker = r"{\an8\pos(540,470)\fad(90,100)\bord3\shad2\fs82}" + cue
-            lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{sticker}")
+            tag = "البيع والشراء"
+        if tag:
+            label = (r"{\\an8\\pos(540,470)\\fad(100,100)\\bord5\\shad2\\fs48"
+                     r"\\1c&H0000D7FF&\\3c&H00101420&}" + tag)
+            lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{label}")
 
     # One-second branded end card: channel name + clear subscribe and bell prompt.
     end_start = max(0.0, voice_duration - 1.0)
-    end_card = (r"{\an5\pos(540,820)\fad(120,100)\bord7\shad4\fs78\1c&H0000D7FF&}"
+    end_card = (r"{\\an5\\pos(540,800)\\fad(100,80)\\bord8\\shad5\\fs88\\1c&H0000D7FF&}"
                 + "دهبك" +
-                r"{\N\fs48\1c&H00FFFFFF&}اشترك وفعل الجرس " + "🔔")
+                r"{\\N\\fs52\\1c&H00FFFFFF&}اشترك وفعل جرس التنبيهات" +
+                r"{\\N\\fs30\\1c&H00D7FF&}محتوى الذهب ببساطة ووضوح")
     lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(voice_duration)},Dahbak,,0,0,0,,{end_card}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
