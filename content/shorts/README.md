@@ -1,32 +1,41 @@
-# Rendering a Dahbak Short
+# Dahbak Shorts: approved asset handoff
 
-This workflow renders only after an approved voice and visual asset have been supplied. It does not generate speech and does not publish to YouTube.
+The render pipeline is intentionally **manual**. It never generates speech and never publishes to YouTube.
 
-## Required files
+## Required folder
 
-For each short folder under `content/shorts/<short_id>/`:
+For `content/shorts/<short_id>/`, supply:
 
-- `script.json`: a `captions` array (or `segments` array), each item containing `start`, `end` (seconds) and `text` or `caption`.
-- `voice.wav`: the approved Gemini TTS WAV. Keep this file unchanged; the renderer never calls a TTS service.
-- `background.mp4`: the approved vertical visual edit/background. It is looped and cropped to 1080x1920 to match the voice duration.
+- `script.json`: timed `scenes` and `captions` arrays.
+- `voice.wav`: the final approved Gemini TTS WAV. The renderer uses it unchanged.
+- One high-quality JPG, PNG or WEBP image for every scene, stored in the same folder.
 
-Example caption timing:
+Example `script.json`:
 
 ```json
 {
+  "title": "مثال",
+  "scenes": [
+    {"start": 0.0, "end": 3.2, "image": "scene_01.jpg"},
+    {"start": 3.2, "end": 7.5, "image": "scene_02.jpg"}
+  ],
   "captions": [
-    {"start": 0.0, "end": 2.8, "text": "بص، قبل ما تشتري دهب…"},
-    {"start": 2.8, "end": 6.1, "text": "في فرق مهم لازم تعرفه"}
+    {"start": 0.0, "end": 3.2, "text": "جملة أولى متزامنة مع الصوت"},
+    {"start": 3.2, "end": 7.5, "text": "الجملة التالية"}
   ]
 }
 ```
 
-Times must match the actual WAV duration. Captions may not overlap. The render fails clearly if any required asset is missing or timing is invalid; it will not create a blank or placeholder video.
+## Visual quality requirements
 
-## Run
+- Each image must illustrate the specific spoken beat, not repeat a generic gold-bar graphic.
+- Prefer real, editorial-quality gold photography, close-up details, shop/scale context, or clean custom infographics when factual labels are needed.
+- Keep the main subject inside the central 9:16 safe area. Avoid baked-in text, logos, watermarks and captions; subtitles are rendered separately.
+- Use a different composition for each beat. The renderer adds restrained, alternating camera movement and cuts between scenes.
+- Scene timings must be continuous and cover the complete WAV duration. Caption timings must be within the WAV duration and must not overlap.
 
-Open **Actions → Render approved YouTube Short → Run workflow**, enter the folder name as `short_id`, then download the MP4 artifact.
+## Render
 
-## Quality gate
+Open **Actions → Render approved YouTube Short → Run workflow** and enter the folder name as `short_id`. Download the resulting MP4 artifact.
 
-Review the exported MP4 for Egyptian Arabic pronunciation, sync, readable captions, visual relevance, safe margins, and pacing before publishing. This workflow only renders and stores an artifact; it does not upload or schedule on YouTube.
+The render fails if the approved WAV, a scene image, or valid timing is missing. It does not create placeholder scenes, synthesize speech, or upload/schedule to YouTube.
