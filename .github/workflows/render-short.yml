@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       short_id:
-        description: "Folder under content/shorts containing script.json, voice.wav and background.mp4"
+        description: "Folder under content/shorts containing script.json, voice.wav and timed scene images"
         required: true
         type: string
 
