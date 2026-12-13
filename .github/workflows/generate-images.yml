@@ -1,0 +1,44 @@
+name: Generate Gemini scene images
+
+on:
+  push:
+    paths:
+      - "content/shorts/karat-24-vs-21/images.request.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate six scene images with Gemini
+        env:
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: gemini-2.5-flash-image
+        run: python scripts/generate_gemini_images.py
+      - name: Commit generated scene images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/shorts/karat-24-vs-21/images/
+          if git diff --cached --quiet; then
+            echo "No new images to commit"
+          else
+            git commit -m "Generate six Gemini scenes for first Dahbak short"
+            git push
+          fi
+      - name: Upload image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dahbak-karat-24-vs-21-images-\${{ github.run_id }}
+          path: content/shorts/karat-24-vs-21/images/
+          retention-days: 7
