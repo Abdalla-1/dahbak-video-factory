@@ -57,14 +57,18 @@ def make(i):
       t=y/H
       col=tuple(int(DARK[k]*(1-t)+ (31,39,51)[k]*t) for k in range(3))
       for x in range(W): pix[x,y]=col
-    # soft gold halo
+    # layered glow, fine grain-like gold dust and a premium editorial frame
     halo=Image.new("RGBA",(W,H),(0,0,0,0)); hd=ImageDraw.Draw(halo)
-    hd.ellipse((110,360,970,1260),fill=(204,145,42,45))
-    halo=halo.filter(ImageFilter.GaussianBlur(100)); im=Image.alpha_composite(im.convert("RGBA"),halo)
+    hd.ellipse((80,300,1000,1370),fill=(204,145,42,62))
+    halo=halo.filter(ImageFilter.GaussianBlur(115)); im=Image.alpha_composite(im.convert("RGBA"),halo)
     d=ImageDraw.Draw(im)
-    # subtle framing and top brand
-    d.rounded_rectangle((48,48,W-48,H-48),radius=42,outline=(125,99,57,180),width=3)
-    centered(d,(W//2,155),"D A H B A K  •  دهبك",font(35,True),PALE)
+    random.seed(120+i)
+    for _ in range(95):
+      x=random.randint(70,W-70); y=random.randint(220,H-220); r=random.choice((2,3,4,5))
+      d.ellipse((x-r,y-r,x+r,y+r),fill=(218,174,91,random.randint(45,135)))
+    d.rounded_rectangle((38,38,W-38,H-38),radius=44,outline=(143,111,62,190),width=3)
+    d.line((100,215,W-100,215),fill=(145,111,59,125),width=2)
+    centered(d,(W//2,145),"D A H B A K  •  دهبك",font(34,True),PALE)
     # visual centerpiece
     if kind=="bar": gold_bar(d,540,850,560,330)
     elif kind=="bars":
@@ -85,11 +89,10 @@ def make(i):
       centered(d,(540,1190),"سعر إعادة البيع",font(48,True),PALE)
     else:
       gold_bar(d,540,790,440,260); coin(d,330,1110,105); coin(d,750,1110,105)
-    # caption card
-    d.rounded_rectangle((105,1370,975,1660),radius=42,fill=(10,15,24,235),outline=(210,164,75,230),width=4)
-    centered(d,(540,1485),title,font(53,True),(255,239,201))
-    centered(d,(540,1575),mark,font(42,True),PALE)
-    centered(d,(540,1780),"معلومة قبل ما تشتري",font(30), (194,199,207))
+    # compact scene identifier at the top; keep the lower safe area clear for timed subtitles
+    d.rounded_rectangle((130,285,950,445),radius=38,fill=(10,16,26,225),outline=(210,164,75,210),width=3)
+    centered(d,(540,365),title,font(47,True),(255,239,201))
+    centered(d,(540,1785),"معلومة قبل ما تشتري  •  دهبك",font(28), (194,199,207))
     im.convert("RGB").save(OUT/f"scene_{i+1:02}.png",optimize=True)
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
