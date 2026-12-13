@@ -98,7 +98,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for a, b, text in captions:
         a = min(max(0.0, a), voice_duration)
         b = min(max(a + 0.12, b), voice_duration)
-        safe_text = text.replace("{", r"\{").replace("}", r"\}")
+        safe_text = "\u200f" + text.replace("{", r"\\{").replace("}", r"\\}")
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{safe_text}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -151,7 +151,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             segment_end = max(b, next_start)
             centiseconds = max(1, int(round((segment_end - a) * 100)))
             karaoke_parts.append(r"{\kf" + str(centiseconds) + "}" + safe)
-        phrase_text = r"{\fad(100,90)\be1}" + " ".join(karaoke_parts)
+        phrase_text = "\u200f" + r"{\\fad(100,90)\\be1}" + " ".join(karaoke_parts)
         a = min(max(0.0, group_start), voice_duration)
         b = min(max(a + 0.35, group_end), voice_duration)
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{phrase_text}")
