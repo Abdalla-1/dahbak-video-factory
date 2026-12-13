@@ -1,18 +1,12 @@
-name: Render YouTube Shorts
+name: Render approved YouTube Short
 
 on:
   workflow_dispatch:
     inputs:
       short_id:
-        description: "Folder name under content/shorts"
+        description: "Folder under content/shorts containing script.json, voice.wav and background.mp4"
         required: true
         type: string
-  push:
-    branches: [main]
-    paths:
-      - "scripts/build_short.py"
-      - "content/shorts/**/script.json"
-      - ".github/workflows/render-short.yml"
 
 permissions:
   contents: read
@@ -21,33 +15,23 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        short_id: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.short_id) || '["karat-24-vs-21","gold-invoice-check","small-vs-large-bullion","gold-buying-spread"]') }}
-    env:
-      SHORT_ID: ${{ matrix.short_id }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Install FFmpeg and Arabic fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-noto-core
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install free TTS and image libraries
-        run: python -m pip install --disable-pip-version-check edge-tts pillow
-      - name: Build Egyptian Arabic Short with timed scenes
-        run: python scripts/build_short.py "$SHORT_ID"
-      - name: Upload rendered MP4 and timing report
+      - name: Render using the approved WAV
+        run: python scripts/render_short.py "${{ inputs.short_id }}"
+      - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: dahbak-short-${{ matrix.short_id }}
-          path: |
-            dist/${{ matrix.short_id }}.mp4
-            dist/${{ matrix.short_id }}-timing.json
+          name: dahbak-short-${{ inputs.short_id }}
+          path: dist/${{ inputs.short_id }}.mp4
           if-no-files-found: error
           retention-days: 7
