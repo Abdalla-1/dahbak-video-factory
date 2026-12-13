@@ -278,7 +278,7 @@ def main():
         vf = (
             "scale=1280:2276:force_original_aspect_ratio=increase,"
             "crop=1280:2276,"
-            f"zoompan=z='{('1+0.13*on' if index % 2 else '1.13-0.13*on')}/{frames}':"
+            f"zoompan=z='{('1+0.13*on/' + str(frames) if index % 2 else '1.13-0.13*on/' + str(frames))}':"
             f"x='{x_expr}':y='{y_expr}':d=1:s=1080x1920:fps={FPS},"
             "setsar=1,format=yuv420p"
         )
