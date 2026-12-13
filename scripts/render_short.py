@@ -167,8 +167,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         elif any(word in phrase for word in ("بيع", "تبيع", "شراء", "اشتري")):
             tag = "البيع والشراء"
         if tag:
-            label = (r"{\an8\move(540,430,540,470,0,320)\fad(140,100)\bord7\shad4\fs62" + "\u200f"
-                     r"\1c&H0000D7FF&\3c&H00101420&}" + tag)
+            label = (r"{\an8\move(540,430,540,470,0,320)\fad(140,100)\bord7\shad4\fs62\1c&H0000D7FF&\3c&H00101420&}" + "\u200f" + tag)
             lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{label}")
 
     # Give the branded end card enough screen time and separate positioned
