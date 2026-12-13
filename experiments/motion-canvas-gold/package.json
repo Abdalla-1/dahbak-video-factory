@@ -1,0 +1,20 @@
+{
+  "name": "dahbak-motion-canvas-gold-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "vite --host 0.0.0.0",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@motion-canvas/2d": "3.17.2",
+    "@motion-canvas/core": "3.17.2",
+    "@motion-canvas/vite-plugin": "3.17.2",
+    "@motion-canvas/ffmpeg": "3.17.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "typescript": "5.7.2",
+    "vite": "5.4.11"
+  }
+}
