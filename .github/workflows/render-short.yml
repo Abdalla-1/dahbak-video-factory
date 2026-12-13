@@ -35,6 +35,17 @@ jobs:
           python-version: "3.11"
       - name: Install Arabic speech recognition
         run: python -m pip install --upgrade faster-whisper
+      - name: Download licensed high-resolution gold photography
+        run: |
+          mkdir -p content/shorts/karat-24-vs-21/images
+          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Gold_bullion_bars.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_01.jpg
+          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Chip_gold_bullion_bar.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_02.jpg
+          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Gold_bullion_1.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_03.jpg
+          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Spanish_Empire_Gold_Coins.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_04.jpg
+          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Fine_gold_and_gold_coins.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_05.jpg
+          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Fine_gold_for_jewellery.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_06.jpg
+          file content/shorts/karat-24-vs-21/images/*
+          test "$(find content/shorts/karat-24-vs-21/images -type f | wc -l)" -eq 6
       - name: Render using the approved WAV
         env:
           SHORT_ID: ${{ inputs.short_id || 'karat-24-vs-21' }}
