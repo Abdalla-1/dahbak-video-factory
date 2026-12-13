@@ -1,49 +1,32 @@
-# مدخلات إنتاج شورتس دهبك
+# Rendering a Dahbak Short
 
-كل فيديو له مجلد مستقل تحت `content/shorts/<short_id>/` ويحتوي على ملف `script.json`.
+This workflow renders only after an approved voice and visual asset have been supplied. It does not generate speech and does not publish to YouTube.
 
-## الصيغة التي يدعمها الرندر الحالي
+## Required files
 
-يجب أن يحتوي `script.json` على:
-- `title`: عنوان الفيديو.
-- `voice`: صوت مصري اختياري؛ الافتراضي `ar-EG-ShakirNeural`.
-- `segments`: قائمة مقاطع، وكل مقطع يحتوي على:
-  - `voice`: الجملة التي ستُقرأ صوتيًا.
-  - `caption`: النص الظاهر على الشاشة.
-  - `scene`: نوع الرسم: `bar` أو `jewelry` أو `scale` أو `coins` أو `other`.
+For each short folder under `content/shorts/<short_id>/`:
 
-مثال:
+- `script.json`: a `captions` array (or `segments` array), each item containing `start`, `end` (seconds) and `text` or `caption`.
+- `voice.wav`: the approved Gemini TTS WAV. Keep this file unchanged; the renderer never calls a TTS service.
+- `background.mp4`: the approved vertical visual edit/background. It is looped and cropped to 1080x1920 to match the voice duration.
+
+Example caption timing:
 
 ```json
 {
-  "title": "عنوان الشورت",
-  "voice": "ar-EG-ShakirNeural",
-  "segments": [
-    {
-      "voice": "بص، دي أول جملة في الفيديو.",
-      "caption": "أول جملة تظهر على الشاشة",
-      "scene": "bar"
-    }
+  "captions": [
+    {"start": 0.0, "end": 2.8, "text": "بص، قبل ما تشتري دهب…"},
+    {"start": 2.8, "end": 6.1, "text": "في فرق مهم لازم تعرفه"}
   ]
 }
 ```
 
-لا تحتاج إلى رفع ملف `voice.mp3`: الـ workflow ينشئ التعليق الصوتي تلقائيًا باستخدام Edge TTS، ثم يبني الفيديو باستخدام FFmpeg.
+Times must match the actual WAV duration. Captions may not overlap. The render fails clearly if any required asset is missing or timing is invalid; it will not create a blank or placeholder video.
 
-## تشغيل الرندر
+## Run
 
-من GitHub:
-1. افتح تبويب Actions.
-2. اختر **Render YouTube Short**.
-3. اضغط **Run workflow**.
-4. اكتب اسم المجلد الموجود تحت `content/shorts` في خانة `short_id`.
-5. بعد انتهاء التشغيل، نزّل ملف MP4 من Artifacts.
+Open **Actions → Render approved YouTube Short → Run workflow**, enter the folder name as `short_id`, then download the MP4 artifact.
 
-يمكن أيضًا تشغيل الرندر تلقائيًا عند تعديل سكريبت داخل `content/shorts/**/script.json` أو تعديل ملف الرندر.
+## Quality gate
 
-## حدود النظام الحالية
-
-- هذه المرحلة تنتج MP4 وتقرير توقيت فقط.
-- لا ترفع الفيديو إلى يوتيوب ولا تجدوله ولا تنشره.
-- Edge TTS خدمة غير رسمية وقد تتغير أو تضع حدودًا؛ يجب مراجعة شروط الاستخدام وحقوق الصوت قبل النشر التجاري.
-- يجب أن يكون ملف السكريبت متوافقًا مع صيغة `segments` أعلاه. بعض المسودات القديمة تستخدم `script` و`captions` وتحتاج تحويلًا قبل الرندر.
+Review the exported MP4 for Egyptian Arabic pronunciation, sync, readable captions, visual relevance, safe margins, and pacing before publishing. This workflow only renders and stores an artifact; it does not upload or schedule on YouTube.
