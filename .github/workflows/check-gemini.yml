@@ -1,0 +1,48 @@
+name: Check Gemini API key (no generation)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check API key and TTS model availability
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY secret is missing or empty."
+            exit 1
+          fi
+          code=$(curl -sS -o models.json -w "%{http_code}" \
+            -H "x-goog-api-key: $GEMINI_API_KEY" \
+            "https://generativelanguage.googleapis.com/v1beta/models")
+          if [ "$code" != "200" ]; then
+            echo "::error::Gemini API key check failed (HTTP $code). The key value is not printed."
+            python - <<'PY'
+          import json
+          try:
+              data=json.load(open("models.json"))
+              print(data.get("error", {}).get("message", "No API error details returned."))
+          except Exception:
+              print("Gemini returned a non-JSON error response.")
+          PY
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          data=json.load(open("models.json"))
+          models=[m.get("name","") for m in data.get("models",[])]
+          tts=[m for m in models if "tts" in m.lower()]
+          print("Gemini API key accepted: YES")
+          print("TTS models visible to this key:")
+          for name in tts:
+              print("-", name)
+          if not tts:
+              print("No TTS model listed for this key/project.")
+          PY
