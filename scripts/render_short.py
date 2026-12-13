@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render a vertical Short with moving stills and captions aligned to the approved voice."""
 import json
+import hashlib
 import re
 import subprocess
 import unicodedata
