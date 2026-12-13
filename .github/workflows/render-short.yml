@@ -1,4 +1,4 @@
-name: Render YouTube Short
+name: Render YouTube Shorts
 
 on:
   workflow_dispatch:
@@ -21,8 +21,12 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        short_id: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.short_id) || '["karat-24-vs-21","gold-invoice-check","small-vs-large-bullion","gold-buying-spread"]') }}
     env:
-      SHORT_ID: ${{ inputs.short_id || 'karat-24-vs-21' }}
+      SHORT_ID: ${{ matrix.short_id }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -41,9 +45,9 @@ jobs:
       - name: Upload rendered MP4 and timing report
         uses: actions/upload-artifact@v4
         with:
-          name: dahbak-short-${{ inputs.short_id || 'karat-24-vs-21' }}
+          name: dahbak-short-${{ matrix.short_id }}
           path: |
-            dist/${{ inputs.short_id || 'karat-24-vs-21' }}.mp4
-            dist/${{ inputs.short_id || 'karat-24-vs-21' }}-timing.json
+            dist/${{ matrix.short_id }}.mp4
+            dist/${{ matrix.short_id }}-timing.json
           if-no-files-found: error
           retention-days: 7
