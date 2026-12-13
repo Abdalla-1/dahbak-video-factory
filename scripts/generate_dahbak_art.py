@@ -24,7 +24,7 @@ SOURCES = [
     ("Pexels / Meruyert Gonullu", "https://www.pexels.com/photo/golden-accessories-7314460/", "https://images.pexels.com/photos/7314460/pexels-photo-7314460.jpeg?cs=srgb&dl=pexels-meruyert-gonullu-7314460.jpg&fm=jpg"),
     ("Pexels / kaboompics", "https://www.pexels.com/photo/calculator-on-pile-of-paper-banknotes-4386406/", "https://images.pexels.com/photos/4386406/pexels-photo-4386406.jpeg?cs=srgb&dl=pexels-karola-g-4386406.jpg&fm=jpg"),
     ("Pexels / Robert Lens", "https://www.pexels.com/photo/gold-bars-and-euro-banknotes-16055834/", "https://images.pexels.com/photos/16055834/pexels-photo-16055834.jpeg?cs=srgb&dl=pexels-robert-lens-114877802-16055834.jpg&fm=jpg"),
-    ("Pexels / Calvin Seng", "https://www.pexels.com/photo/close-up-of-illuminated-gold-bars-in-display-32570273/", "https://images.pexels.com/photos/32570273/pexels-photo-32570273.jpeg?cs=srgb&dl=pexels-calvinseng-32570273.jpg&fm=jpg"),
+    ("Pexels / Daniela Ortega", "https://www.pexels.com/photo/gold-coins-on-the-table-4093103/", "https://images.pexels.com/photos/4093103/pexels-photo-4093103.jpeg?cs=srgb&dl=pexels-daniela-ortega-4093103.jpg&fm=jpg"),
 ]
 CROP_X = [0.50, 0.48, 0.52, 0.50, 0.48, 0.50]
 
@@ -86,10 +86,10 @@ def main():
         phash = perceptual_hash(im)
         for previous_index, previous_hash in enumerate(visual_hashes, start=1):
             distance = (phash ^ previous_hash).bit_count()
-            if distance <= 5:
+            if distance <= 8:
                 raise RuntimeError(
                     f"Visually similar source photos detected: scenes {previous_index} and {i+1} "
-                    f"(difference hash distance {distance}); choose a more distinct photo."
+                    f"(difference hash distance {distance}; threshold is 8); choose a more distinct photo."
                 )
         visual_hashes.append(phash)
         crop_vertical(im, i).save(OUT / f"scene_{i+1:02}.png", optimize=True)
