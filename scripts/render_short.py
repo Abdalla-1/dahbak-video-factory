@@ -89,7 +89,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,86,&H00FFFFFF,&H0000FFFF,&H00101420,&HAA000000,-1,0,1,5.5,2,2,90,90,260,1
+Style: Dahbak,Noto Sans Arabic,90,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,90,90,270,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -104,6 +104,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 def captions_from_words(words, duration):
+    """Build compact caption groups while retaining the individual word timings."""
     groups = []
     current = []
     start = end = 0.0
@@ -111,16 +112,51 @@ def captions_from_words(words, duration):
     for a, b, token in words:
         next_chars = chars + len(token) + (1 if current else 0)
         if current and (len(current) >= 3 or next_chars > 22 or a - end > 0.55):
-            groups.append((start, end, " ".join(current)))
+            groups.append((start, min(end, duration), current[:]))
             current, chars = [], 0
         if not current:
             start = a
-        current.append(token)
+        current.append((a, min(max(a + 0.08, b), duration), token))
         chars += len(token) + (1 if len(current) > 1 else 0)
         end = b
     if current:
-        groups.append((start, end, " ".join(current)))
-    return [(a, min(b, duration), text) for a, b, text in groups]
+        groups.append((start, min(end, duration), current[:]))
+    return groups
+
+
+def write_word_highlight_ass(path, groups, voice_duration):
+    """Show the full phrase and highlight the currently spoken Arabic word."""
+    header = """[Script Info]
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dahbak,Noto Sans Arabic,90,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,90,90,270,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines = [header]
+    for _, _, timed_words in groups:
+        phrase = " ".join(token for _, _, token in timed_words)
+        for index, (a, b, token) in enumerate(timed_words):
+            a = min(max(0.0, a), voice_duration)
+            b = min(max(a + 0.08, b), voice_duration)
+            parts = []
+            for word_index, word in enumerate(timed_words):
+                value = word[2].replace("{", r"\\{").replace("}", r"\\}")
+                if word_index == index:
+                    parts.append(r"{\\1c&H0000D7FF&\\bord7\\fscx112\\fscy112}" + value + r"{\\rDahbak}")
+                else:
+                    parts.append(value)
+            # Keep the entire short phrase visible; only the spoken word pops in gold.
+            text = r"{\\fad(70,60)}" + " ".join(parts)
+            lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{text}")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main():
@@ -183,8 +219,8 @@ def main():
     if config.get("transcribe_audio", False):
         spoken_words = transcribe_words(voice_path)
         timed_captions = captions_from_words(spoken_words, voice_duration)
-        write_ass(ass_path, timed_captions, voice_duration)
-        print(f"Captions generated from the approved voice: {len(spoken_words)} recognized words.")
+        write_word_highlight_ass(ass_path, timed_captions, voice_duration)
+        print(f"Animated word-highlight captions generated from approved voice: {len(spoken_words)} recognized words across {len(timed_captions)} caption groups.")
     else:
         if not isinstance(captions, list) or not captions:
             raise SystemExit("script.json needs captions or transcribe_audio=true.")
