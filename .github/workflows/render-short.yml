@@ -28,7 +28,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fontconfig libass9 libfribidi0 libharfbuzz0b
           fc-cache -f
-          fc-match -f '%{family} | %{file}\n' 'Noto Sans Arabic'
+          fc-match -f '%{family} | %{file}\\n' 'Noto Sans Arabic'
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -45,7 +45,7 @@ jobs:
           curl -fL --retry 3 "https://upload.wikimedia.org/wikipedia/commons/1/1b/Gold_shop_in_Marakesh.jpg" -o content/shorts/karat-24-vs-21/images/scene_03.jpg
           curl -fL --retry 3 "$base/Weighing_gold.jpg" -o content/shorts/karat-24-vs-21/images/scene_04.jpg
           curl -fL --retry 3 "$base/Scales_for_weighing_gold_(26175943152).jpg" -o content/shorts/karat-24-vs-21/images/scene_05.jpg
-          curl -fL --retry 3 "$base/Weighing_gold.jpg" -o content/shorts/karat-24-vs-21/images/scene_06.jpg
+          curl -fL --retry 3 "$base/Gold_bullion_1.jpg" -o content/shorts/karat-24-vs-21/images/scene_06.jpg
           for image in content/shorts/karat-24-vs-21/images/scene_*.jpg; do
             test -s "$image"
             file "$image"
