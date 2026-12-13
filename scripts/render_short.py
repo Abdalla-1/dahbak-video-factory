@@ -80,7 +80,7 @@ def transcribe_words(audio_path):
         # Use the approved script's exact Arabic wording, while retaining the
         # word-level timestamps detected from the approved WAV. Whisper can
         # occasionally substitute a near-sounding word (e.g. ثانية/سنة).
-        expected_words = re.findall(r"[\\u0621-\\u064A0-9]+", expected)
+        expected_words = re.findall(r"[\u0621-\u064A0-9]+", expected)
         if len(expected_words) != len(expected_tokens) or not recognized_tokens:
             raise SystemExit("Could not safely align approved Arabic words to audio timestamps.")
         aligned = []
