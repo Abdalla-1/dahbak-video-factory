@@ -1,10 +1,10 @@
 # Photo sources and licenses
 
-Six distinct photographs of physical gold bullion bars, sourced from Unsplash and identified on their pages as free under the Unsplash License. No cryptocurrency imagery, jewelry, watches, people, hands, faces, or bodies are used.
+Photographic gold bullion/bar images sourced from Pexels public photo pages marked free to use. The pages are recorded below for attribution and traceability. Images were downloaded as separate assets and duplicate source files are rejected before render.
 
-- scene_01.png — Scottsdale Mint; [https://unsplash.com/photos/a-pile-of-gold-bars-sitting-on-top-of-a-table--6BtUqTvWiE](https://unsplash.com/photos/a-pile-of-gold-bars-sitting-on-top-of-a-table--6BtUqTvWiE); source asset photo-1718752773283-de1f92513671.
-- scene_02.png — Scottsdale Mint; [https://unsplash.com/photos/a-gold-bar-sitting-on-top-of-a-piece-of-paper-LyaBFrZod7A](https://unsplash.com/photos/a-gold-bar-sitting-on-top-of-a-piece-of-paper-LyaBFrZod7A); source asset photo-1643656351789-c47833ecf0cc.
-- scene_03.png — Scottsdale Mint; [https://unsplash.com/photos/a-close-up-of-some-gold-bars-on-a-table-QxHfNyWy1Xo](https://unsplash.com/photos/a-close-up-of-some-gold-bars-on-a-table-QxHfNyWy1Xo); source asset photo-1718752773216-8c6731ea35ac.
-- scene_04.png — Scottsdale Mint; [https://unsplash.com/photos/a-stack-of-gold-bars-sitting-on-top-of-each-other-dvdAdJxxvv0](https://unsplash.com/photos/a-stack-of-gold-bars-sitting-on-top-of-each-other-dvdAdJxxvv0); source asset photo-1643656350783-e8e90d1e529e.
-- scene_05.png — Scottsdale Mint; [https://unsplash.com/photos/three-gold-bars-stacked-on-top-of-each-other-ktXmcyqYx54](https://unsplash.com/photos/three-gold-bars-stacked-on-top-of-each-other-ktXmcyqYx54); source asset photo-1718752773168-a44aa1601ddd.
-- scene_06.png — Scottsdale Mint; [https://unsplash.com/photos/a-stack-of-gold-bars-sitting-on-top-of-a-wooden-table-2jjc94apOCY](https://unsplash.com/photos/a-stack-of-gold-bars-sitting-on-top-of-a-wooden-table-2jjc94apOCY); source asset photo-1643656350988-a39ad266a178.
+- scene_01.png — Pexels / Zlaťáky.cz; [photo page](https://www.pexels.com/photo/close-up-photo-of-gold-bars-8442325/); delivery URL: https://images.pexels.com/photos/8442325/pexels-photo-8442325.jpeg?auto=compress&cs=tinysrgb&w=2400
+- scene_02.png — Pexels / Zlaťáky.cz; [photo page](https://www.pexels.com/photo/close-up-photo-of-gold-bars-and-coins-8442336/); delivery URL: https://images.pexels.com/photos/8442336/pexels-photo-8442336.jpeg?auto=compress&cs=tinysrgb&w=2400
+- scene_03.png — Pexels / Zlaťáky.cz; [photo page](https://www.pexels.com/photo/close-up-shot-of-gold-bars-and-coins-8442334/); delivery URL: https://images.pexels.com/photos/8442334/pexels-photo-8442334.jpeg?auto=compress&cs=tinysrgb&w=2400
+- scene_04.png — Pexels / Zlaťáky.cz; [photo page](https://www.pexels.com/photo/gold-coins-and-bars-on-black-background-8442322/); delivery URL: https://images.pexels.com/photos/8442322/pexels-photo-8442322.jpeg?auto=compress&cs=tinysrgb&w=2400
+- scene_05.png — Pexels / Michael Steinberg; [photo page](https://www.pexels.com/photo/gold-global-intergold-100g-finegold-bar-346547/); delivery URL: https://images.pexels.com/photos/346547/pexels-photo-346547.jpeg?auto=compress&cs=tinysrgb&w=2400
+- scene_06.png — Pexels / Calvin Seng; [photo page](https://www.pexels.com/photo/close-up-of-illuminated-gold-bars-in-display-32570273/); delivery URL: https://images.pexels.com/photos/32570273/pexels-photo-32570273.jpeg?auto=compress&cs=tinysrgb&w=2400
