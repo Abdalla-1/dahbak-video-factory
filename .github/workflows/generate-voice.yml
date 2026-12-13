@@ -1,0 +1,86 @@
+name: Generate approved Gemini Charon voice
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_path:
+        description: "Path to an explicitly approved voice.request.json"
+        required: true
+        type: string
+  push:
+    paths:
+      - "content/shorts/**/voice.request.json"
+
+permissions:
+  contents: write
+
+jobs:
+  generate-voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Resolve and validate request path
+        id: request
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PATH: ${{ inputs.request_path }}
+          EVENT_PATH: ${{ github.event_path }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          event = os.environ["EVENT_NAME"]
+          if event == "workflow_dispatch":
+              raw = os.environ.get("INPUT_PATH", "")
+          else:
+              data = json.load(open(os.environ["EVENT_PATH"], encoding="utf-8"))
+              changed = data.get("commits", [])
+              paths = sorted({
+                  p for c in changed
+                  for p in c.get("added", []) + c.get("modified", [])
+                  if p.startswith("content/shorts/") and p.endswith("/voice.request.json")
+              })
+              if len(paths) != 1:
+                  raise SystemExit("A push must change exactly one content/shorts/<id>/voice.request.json.")
+              raw = paths[0]
+          p = pathlib.PurePosixPath(raw)
+          if p.is_absolute() or ".." in p.parts or not raw.startswith("content/shorts/") or not raw.endswith("/voice.request.json"):
+              raise SystemExit("Invalid request path.")
+          if not pathlib.Path(raw).is_file():
+              raise SystemExit("Voice request file does not exist.")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write("path=" + raw + "\n")
+              out.write("folder=" + str(p.parent) + "\n")
+          PY
+      - name: Generate Charon WAV (uses Gemini API quota)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REQUEST_PATH: ${{ steps.request.outputs.path }}
+          OUTPUT_PATH: ${{ steps.request.outputs.folder }}/voice.wav
+        run: python scripts/generate_gemini_voice.py "$REQUEST_PATH" "$OUTPUT_PATH"
+      - name: Commit generated WAV to the repository
+        env:
+          OUTPUT_PATH: ${{ steps.request.outputs.folder }}/voice.wav
+          REQUEST_PATH: ${{ steps.request.outputs.path }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUTPUT_PATH"
+          if git diff --cached --quiet; then
+            echo "No WAV change to commit."
+          else
+            git commit -m "Generate approved Charon voice track"
+            git push
+          fi
+      - name: Upload WAV artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: charon-voice-${{ steps.request.outputs.folder }}
+          path: ${{ steps.request.outputs.folder }}/voice.wav
+          if-no-files-found: error
+          retention-days: 14
