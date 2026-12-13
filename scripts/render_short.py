@@ -267,7 +267,7 @@ def main():
         # Stable, center-anchored eased zoom: remove lateral/vertical pans that
         # can look like camera shake on detailed bullion photographs.
         last_frame = max(1, frames - 1)
-        eased_zoom = f"1+0.08*(1-cos(PI*on/{last_frame}))/2"
+        eased_zoom = f"1+0.12*(1-cos(PI*on/{last_frame}))/2"
         vf = (
             "scale=1280:2276:force_original_aspect_ratio=increase,"
             "crop=1280:2276,"
