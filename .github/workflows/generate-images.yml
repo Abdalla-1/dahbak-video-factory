@@ -22,7 +22,7 @@ jobs:
           python-version: "3.11"
       - name: Generate six scene images with Gemini
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_IMAGE_MODEL: gemini-2.5-flash-image
         run: python scripts/generate_gemini_images.py
       - name: Commit generated scene images
@@ -39,6 +39,6 @@ jobs:
       - name: Upload image artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dahbak-karat-24-vs-21-images-\${{ github.run_id }}
+          name: dahbak-karat-24-vs-21-images-${{ github.run_id }}
           path: content/shorts/karat-24-vs-21/images/
           retention-days: 7
