@@ -1,21 +1,35 @@
 # Dahbak Video Factory
 
-A manual render pipeline for Arabic YouTube Shorts.
+A manually triggered production pipeline for Arabic YouTube Shorts.
 
-## Current production contract
+## Production contract
 
-The renderer does **not** generate speech. An explicit Gemini voice workflow can generate the approved Charon WAV from a `voice.request.json` file using the `GEMINI_API_KEY` Actions secret. The request must be deliberately added under `content/shorts/<short_id>/voice.request.json`; this action uses Gemini TTS quota and commits the resulting `voice.wav` back to that Short folder. Do not add a request file until the text and any applicable API cost/quota have been approved. Each approved Short must provide:
-- `content/shorts/<short_id>/script.json` with continuous timed scenes and timed captions.
-- `content/shorts/<short_id>/voice.wav` containing the approved Gemini TTS voice track, used unchanged.
-- One relevant, high-quality JPG, PNG or WEBP image per scene in the same Short folder.
+- The renderer does not generate speech and does not publish or schedule videos on YouTube.
+- Each approved Short needs `content/shorts/<short_id>/script.json`, an approved `voice.wav`, and one distinct JPG, PNG or WEBP image per scene.
+- The approved WAV is used unchanged. When `transcribe_audio=true`, Arabic word timings are derived from that WAV and checked against the approved narration before captions are rendered.
+- Scene photos are kept locked off. Motion should come from purposeful scene transitions and designed motion graphics, not camera zooms that can make the frame shake.
+- The renderer rejects missing images, repeated image bytes, invalid/ discontinuous scene timing, and inaccurate ASR captions.
 
-The renderer applies restrained camera movement to each image, cuts between scenes, burns in Arabic captions and muxes the approved WAV. Missing assets or invalid timing stop the render; no placeholder video or synthetic speech is produced.
+## Visual approval before publishing
 
-## Tests and publishing
+A successful render is a technical result, not a publishing approval. Review the actual MP4 from beginning to end, including:
+- Every scene image matches the exact spoken point and looks photographic/editorial rather than like a generic AI illustration or museum display.
+- No unrelated certificates, foreign paperwork, baked-in captions, watermarks, logos, people or unwanted body shots.
+- Arabic text is connected, right-to-left, readable and free of replacement-glyph boxes.
+- The spoken audio, visible captions and scene changes agree in meaning and timing.
+- The title, gold accent and end-card subscription prompt are aligned and legible.
 
-- `scripts/test_renderer.py` and **Test Dahbak renderer (offline)** provide a manual smoke test using synthetic test media only. It does not use Gemini quota.
-- **Generate approved Gemini Charon voice** runs only when a `voice.request.json` is explicitly added or manually dispatched with a request path. It generates speech and therefore uses Gemini TTS quota; it does not publish to YouTube.
+Do not publish a render until both visual and audio checks pass.
+
+## Image rights and credits
+
+Use source images only when the file page confirms a license that permits the intended use. Record the original file page, creator, license, and any required attribution in the Short's source notes and video description. Do not treat search-result thumbnails as proof of licensing. Prefer CC0/public-domain assets or comply with the exact attribution and ShareAlike terms of CC BY-SA assets.
+
+## Tests and workflows
+
+- `scripts/test_renderer.py` and **Test Dahbak renderer (offline)** are smoke tests using synthetic test media; they do not use Gemini quota.
+- **Generate approved Gemini Charon voice** runs only when explicitly requested and uses Gemini TTS quota.
 - **Render approved YouTube Short** is manually triggered from GitHub Actions and produces an MP4 artifact.
-- Neither workflow publishes or schedules content on YouTube.
+- No workflow publishes or schedules content on YouTube.
 
-See [content/shorts/README.md](content/shorts/README.md) for the full asset format and visual quality requirements.
+See [content/shorts/README.md](content/shorts/README.md) for the asset handoff format.
