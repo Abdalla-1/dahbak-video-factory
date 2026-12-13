@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a Short from approved Gemini WAV, timed captions and per-scene images."""
+"""Render a vertical Short with moving stills and captions aligned to the approved voice."""
 import json
 import re
 import subprocess
@@ -9,10 +9,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VALID_ID = re.compile(r"^[a-zA-Z0-9_-]{1,40}$")
 FPS = 30
-W, H = 1080, 1920
+
 
 def run(args):
     return subprocess.run(args, check=True, text=True, capture_output=True)
+
 
 def duration_of(path):
     return float(run([
@@ -20,12 +21,82 @@ def duration_of(path):
         "-of", "default=noprint_wrappers=1:nokey=1", str(path)
     ]).stdout.strip())
 
-def srt_time(seconds):
-    ms = max(0, int(round(float(seconds) * 1000)))
-    hours, ms = divmod(ms, 3600000)
-    minutes, ms = divmod(ms, 60000)
-    secs, ms = divmod(ms, 1000)
-    return f"{hours:02}:{minutes:02}:{secs:02},{ms:03}"
+
+def ass_time(seconds):
+    cs = max(0, int(round(float(seconds) * 100)))
+    hours, cs = divmod(cs, 360000)
+    minutes, cs = divmod(cs, 6000)
+    secs, cs = divmod(cs, 100)
+    return f"{hours}:{minutes:02}:{secs:02}.{cs:02}"
+
+
+def transcribe_words(audio_path):
+    """Use the actual WAV as the source of truth for every displayed word."""
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError as exc:
+        raise SystemExit("Automatic Arabic captions require faster-whisper.") from exc
+    model = WhisperModel("base", device="cpu", compute_type="int8")
+    segments, _ = model.transcribe(
+        str(audio_path), language="ar", beam_size=5,
+        word_timestamps=True, vad_filter=True
+    )
+    words = []
+    for segment in segments:
+        for word in (segment.words or []):
+            token = (word.word or "").strip()
+            if token and word.start is not None and word.end is not None:
+                a = max(0.0, float(word.start))
+                b = max(a + 0.08, float(word.end))
+                words.append((a, b, token))
+    if not words:
+        raise SystemExit("Arabic speech recognition returned no timed words; refusing unsynchronized captions.")
+    return words
+
+
+def write_ass(path, captions, voice_duration):
+    header = """[Script Info]
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dahbak,Noto Sans Arabic,54,&H00FFFFFF,&H0000FFFF,&H00101420,&H90000000,-1,0,1,4,1,2,90,90,190,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines = [header]
+    for a, b, text in captions:
+        a = min(max(0.0, a), voice_duration)
+        b = min(max(a + 0.12, b), voice_duration)
+        safe_text = text.replace("{", r"\{").replace("}", r"\}")
+        lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{safe_text}")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def captions_from_words(words, duration):
+    groups = []
+    current = []
+    start = end = 0.0
+    chars = 0
+    for a, b, token in words:
+        next_chars = chars + len(token) + (1 if current else 0)
+        if current and (len(current) >= 6 or next_chars > 30 or a - end > 0.65):
+            groups.append((start, end, " ".join(current)))
+            current, chars = [], 0
+        if not current:
+            start = a
+        current.append(token)
+        chars += len(token) + (1 if len(current) > 1 else 0)
+        end = b
+    if current:
+        groups.append((start, end, " ".join(current)))
+    return [(a, min(b, duration), text) for a, b, text in groups]
+
 
 def main():
     if len(sys.argv) != 2 or not VALID_ID.fullmatch(sys.argv[1]):
@@ -39,7 +110,7 @@ def main():
     output_dir.mkdir(exist_ok=True)
     work_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / f"{short_id}.mp4"
-    srt_path = work_dir / f"{short_id}.srt"
+    ass_path = work_dir / f"{short_id}.ass"
 
     for required in (config_path, voice_path):
         if not required.is_file():
@@ -50,8 +121,6 @@ def main():
     captions = config.get("captions", [])
     if not isinstance(scenes, list) or not scenes:
         raise SystemExit("script.json needs scenes: [{start,end,image}, ...].")
-    if not isinstance(captions, list) or not captions:
-        raise SystemExit("script.json needs captions: [{start,end,text}, ...].")
 
     voice_duration = duration_of(voice_path)
     if voice_duration <= 0:
@@ -78,46 +147,41 @@ def main():
     if abs(previous_end - voice_duration) > 0.35:
         raise SystemExit(f"Scene coverage ends at {previous_end:.2f}s but WAV is {voice_duration:.2f}s.")
 
-    blocks = []
-    previous_end = 0.0
-    for index, item in enumerate(captions, start=1):
-        start, end = float(item["start"]), float(item["end"])
-        caption = str(item.get("text", item.get("caption", ""))).strip()
-        if not caption or start < 0 or end <= start or end > voice_duration + 0.15:
-            raise SystemExit(f"Caption #{index}: invalid text or timing.")
-        if start < previous_end:
-            raise SystemExit(f"Caption #{index}: overlaps previous caption.")
-        previous_end = end
-        blocks.append(f"{index}\n{srt_time(start)} --> {srt_time(end)}\n{caption}\n")
-    srt_path.write_text("\n".join(blocks), encoding="utf-8")
+    if config.get("transcribe_audio", False):
+        spoken_words = transcribe_words(voice_path)
+        timed_captions = captions_from_words(spoken_words, voice_duration)
+        write_ass(ass_path, timed_captions, voice_duration)
+        print(f"Captions generated from the approved voice: {len(spoken_words)} recognized words.")
+    else:
+        if not isinstance(captions, list) or not captions:
+            raise SystemExit("script.json needs captions or transcribe_audio=true.")
+        timed_captions = []
+        for index, item in enumerate(captions, start=1):
+            a, b = float(item["start"]), float(item["end"])
+            caption = str(item.get("text", item.get("caption", ""))).strip()
+            if not caption or a < 0 or b <= a or b > voice_duration + 0.15:
+                raise SystemExit(f"Caption #{index}: invalid text or timing.")
+            timed_captions.append((a, b, caption))
+        write_ass(ass_path, timed_captions, voice_duration)
 
     clips = []
     for index, (start, end, image_path) in enumerate(normalized_scenes, start=1):
         clip_path = work_dir / f"scene_{index:02}.mp4"
         seconds = end - start
-        # Give every still a distinct, gentle camera move to avoid a slideshow feel.
         frames = max(1, int(round(seconds * FPS)))
         motion = index % 4
-        if motion == 0:  # drift left to right
-            x_expr = f"(iw-iw/zoom)*on/{frames}"
-            y_expr = "ih/2-(ih/zoom/2)"
-            zoom_step = "0.00055"
-        elif motion == 1:  # drift right to left
-            x_expr = f"(iw-iw/zoom)*(1-on/{frames})"
-            y_expr = "ih/2-(ih/zoom/2)"
-            zoom_step = "0.00048"
-        elif motion == 2:  # gentle upward move
-            x_expr = "iw/2-(iw/zoom/2)"
-            y_expr = f"(ih-ih/zoom)*on/{frames}"
-            zoom_step = "0.00052"
-        else:  # gentle downward move
-            x_expr = "iw/2-(iw/zoom/2)"
-            y_expr = f"(ih-ih/zoom)*(1-on/{frames})"
-            zoom_step = "0.00046"
+        if motion == 0:
+            x_expr, y_expr, zoom_step = f"(iw-iw/zoom)*on/{frames}", "ih/2-(ih/zoom/2)", "0.00090"
+        elif motion == 1:
+            x_expr, y_expr, zoom_step = f"(iw-iw/zoom)*(1-on/{frames})", "ih/2-(ih/zoom/2)", "0.00085"
+        elif motion == 2:
+            x_expr, y_expr, zoom_step = "iw/2-(iw/zoom/2)", f"(ih-ih/zoom)*on/{frames}", "0.00088"
+        else:
+            x_expr, y_expr, zoom_step = "iw/2-(iw/zoom/2)", f"(ih-ih/zoom)*(1-on/{frames})", "0.00082"
         vf = (
             "scale=1280:2276:force_original_aspect_ratio=increase,"
             "crop=1280:2276,"
-            f"zoompan=z='min(zoom+{zoom_step},1.075)':"
+            f"zoompan=z='min(zoom+{zoom_step},1.12)':"
             f"x='{x_expr}':y='{y_expr}':d=1:s=1080x1920:fps={FPS},"
             "setsar=1,format=yuv420p"
         )
@@ -131,22 +195,14 @@ def main():
         clips.append(clip_path)
 
     concat_path = work_dir / "scenes.txt"
-    concat_path.write_text(
-        "".join(f"file '{p.as_posix()}'\n" for p in clips), encoding="utf-8"
-    )
+    concat_path.write_text("".join(f"file '{p.as_posix()}'\n" for p in clips), encoding="utf-8")
     silent_video = work_dir / "picture_track.mp4"
     run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_path),
         "-c", "copy", "-movflags", "+faststart", str(silent_video)
     ])
 
-    subtitle_filter = (
-        f"subtitles={srt_path.as_posix()}:"
-        "fontsdir=/usr/share/fonts/truetype/noto:"
-        "force_style='FontName=Noto Sans Arabic,FontSize=27,"
-        "Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101420,"
-        "BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=190'"
-    )
+    subtitle_filter = f"ass={ass_path.as_posix()}:fontsdir=/usr/share/fonts/truetype/noto"
     run([
         "ffmpeg", "-y", "-i", str(silent_video), "-i", str(voice_path),
         "-vf", subtitle_filter, "-map", "0:v:0", "-map", "1:a:0",
@@ -158,8 +214,9 @@ def main():
     ])
     print(
         f"Rendered {output_path}; {len(normalized_scenes)} image scenes; "
-        f"{voice_duration:.2f}s; approved WAV used unchanged; no TTS called."
+        f"{voice_duration:.2f}s; approved WAV used unchanged; captions follow spoken audio."
     )
+
 
 if __name__ == "__main__":
     main()
