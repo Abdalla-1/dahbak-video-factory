@@ -19,12 +19,12 @@ W, H = 1080, 1920
 # Pexels pages (free to use) and their image delivery URLs.
 # Curated subject: physical gold bars/bullion only; no people, bodies, jewelry or crypto.
 SOURCES = [
-    ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/close-up-photo-of-gold-bars-8442325/", "https://images.pexels.com/photos/8442325/pexels-photo-8442325.jpeg?auto=compress&cs=tinysrgb&w=2400"),
-    ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/close-up-photo-of-gold-bars-and-coins-8442336/", "https://images.pexels.com/photos/8442336/pexels-photo-8442336.jpeg?auto=compress&cs=tinysrgb&w=2400"),
-    ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/close-up-shot-of-gold-bars-and-coins-8442334/", "https://images.pexels.com/photos/8442334/pexels-photo-8442334.jpeg?auto=compress&cs=tinysrgb&w=2400"),
-    ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/gold-coins-and-bars-on-black-background-8442322/", "https://images.pexels.com/photos/8442322/pexels-photo-8442322.jpeg?auto=compress&cs=tinysrgb&w=2400"),
-    ("Pexels / Michael Steinberg", "https://www.pexels.com/photo/gold-global-intergold-100g-finegold-bar-346547/", "https://images.pexels.com/photos/346547/pexels-photo-346547.jpeg?auto=compress&cs=tinysrgb&w=2400"),
-    ("Pexels / Calvin Seng", "https://www.pexels.com/photo/close-up-of-illuminated-gold-bars-in-display-32570273/", "https://images.pexels.com/photos/32570273/pexels-photo-32570273.jpeg?auto=compress&cs=tinysrgb&w=2400"),
+    ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/close-up-photo-of-gold-bars-8442325/", "https://images.pexels.com/photos/8442325/pexels-photo-8442325.jpeg?cs=srgb&dl=pexels-zlataky-cz-61823415-8442325.jpg&fm=jpg"),
+    ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/close-up-photo-of-gold-bars-and-coins-8442336/", "https://images.pexels.com/photos/8442336/pexels-photo-8442336.jpeg?cs=srgb&dl=pexels-zlataky-cz-61823415-8442336.jpg&fm=jpg"),
+    ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/close-up-shot-of-gold-bars-and-coins-8442334/", "https://images.pexels.com/photos/8442334/pexels-photo-8442334.jpeg?cs=srgb&dl=pexels-zlataky-cz-61823415-8442334.jpg&fm=jpg"),
+    ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/gold-coins-and-bars-on-black-background-8442322/", "https://images.pexels.com/photos/8442322/pexels-photo-8442322.jpeg?cs=srgb&dl=pexels-zlataky-cz-61823415-8442322.jpg&fm=jpg"),
+    ("Pexels / Michael Steinberg", "https://www.pexels.com/photo/gold-global-intergold-100g-finegold-bar-346547/", "https://images.pexels.com/photos/346547/pexels-photo-346547.jpeg?cs=srgb&dl=pexels-michael-steinberg-95604-346547.jpg&fm=jpg"),
+    ("Pexels / Calvin Seng", "https://www.pexels.com/photo/close-up-of-illuminated-gold-bars-in-display-32570273/", "https://images.pexels.com/photos/32570273/pexels-photo-32570273.jpeg?cs=srgb&dl=pexels-calvinseng-32570273.jpg&fm=jpg"),
 ]
 CROP_X = [0.50, 0.48, 0.52, 0.50, 0.48, 0.50]
 
