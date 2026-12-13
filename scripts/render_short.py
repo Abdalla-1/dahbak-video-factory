@@ -152,6 +152,7 @@ def main():
 
     normalized_scenes = []
     previous_end = 0.0
+    seen_images = {}
     for index, scene in enumerate(scenes, start=1):
         start, end = float(scene["start"]), float(scene["end"])
         image_name = str(scene["image"]).strip()
@@ -162,6 +163,13 @@ def main():
             raise SystemExit(f"Scene #{index}: missing image {image_name}")
         if image_path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
             raise SystemExit(f"Scene #{index}: use JPG, PNG or WEBP images.")
+        image_digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
+        if image_digest in seen_images:
+            raise SystemExit(
+                f"Scene #{index}: duplicate image content also used by scene "
+                f"#{seen_images[image_digest]}; each scene must use a distinct photo."
+            )
+        seen_images[image_digest] = index
         if start < 0 or end <= start or end > voice_duration + 0.15:
             raise SystemExit(f"Scene #{index}: invalid timing.")
         if abs(start - previous_end) > 0.15:
