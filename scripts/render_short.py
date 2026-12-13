@@ -144,14 +144,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for group_start, group_end, timed_words in groups:
         # Keep a complete phrase on screen while a karaoke sweep highlights each
         # spoken word. This avoids the rapid disappearance caused by one event per word.
-        karaoke_parts = []
-        for index, (a, b, token) in enumerate(timed_words):
-            safe = token.replace("{", r"\{").replace("}", r"\}")
-            next_start = timed_words[index + 1][0] if index + 1 < len(timed_words) else b
-            segment_end = max(b, next_start)
-            centiseconds = max(1, int(round((segment_end - a) * 100)))
-            karaoke_parts.append(r"{\kf" + str(centiseconds) + "}" + safe)
-        phrase_text = r"{\fad(100,90)\be1}" + "\u200f" + " ".join(karaoke_parts)
+        # Keep Arabic words in one uninterrupted RTL text run. Per-word ASS
+        # karaoke overrides split the bidi run and can reverse word order in libass.
+        phrase = " ".join(token for _, _, token in timed_words)
+        safe_phrase = phrase.replace("{", r"\{").replace("}", r"\}")
+        phrase_text = r"{\fad(100,90)\be1}" + "\u200f" + safe_phrase
         a = min(max(0.0, group_start), voice_duration)
         b = min(max(a + 0.35, group_end), voice_duration)
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{phrase_text}")
