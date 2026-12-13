@@ -35,16 +35,21 @@ jobs:
           python-version: "3.11"
       - name: Install Arabic speech recognition
         run: python -m pip install --upgrade faster-whisper
-      - name: Download licensed high-resolution gold photography
+      - name: Download verified Wikimedia gold photographs
         run: |
+          set -euo pipefail
           mkdir -p content/shorts/karat-24-vs-21/images
-          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Gold_bullion_bars.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_01.jpg
-          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Chip_gold_bullion_bar.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_02.jpg
-          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Gold_bullion_1.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_03.jpg
-          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Spanish_Empire_Gold_Coins.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_04.jpg
-          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Fine_gold_and_gold_coins.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_05.jpg
-          curl -fL --retry 3 "https://commons.wikimedia.org/wiki/Special:FilePath/Fine_gold_for_jewellery.jpg?width=1800" -o content/shorts/karat-24-vs-21/images/scene_06.jpg
-          file content/shorts/karat-24-vs-21/images/*
+          base="https://commons.wikimedia.org/wiki/Special:FilePath"
+          curl -fL --retry 3 "$base/Gold_bullion_bars.jpg" -o content/shorts/karat-24-vs-21/images/scene_01.jpg
+          curl -fL --retry 3 "$base/Chip_gold_bullion_bar.jpg" -o content/shorts/karat-24-vs-21/images/scene_02.jpg
+          curl -fL --retry 3 "$base/Gold_bullion_1.jpg" -o content/shorts/karat-24-vs-21/images/scene_03.jpg
+          curl -fL --retry 3 "$base/Spanish_Empire_Gold_Coins.jpg" -o content/shorts/karat-24-vs-21/images/scene_04.jpg
+          curl -fL --retry 3 "$base/Central_American_Gold_Coins.jpg" -o content/shorts/karat-24-vs-21/images/scene_05.jpg
+          curl -fL --retry 3 "$base/Gold_coins_in_the_National_Museum_of_Slovenia.jpg" -o content/shorts/karat-24-vs-21/images/scene_06.jpg
+          for image in content/shorts/karat-24-vs-21/images/*; do
+            test -s "$image"
+            file "$image"
+          done
           test "$(find content/shorts/karat-24-vs-21/images -type f | wc -l)" -eq 6
       - name: Render using the approved WAV
         env:
