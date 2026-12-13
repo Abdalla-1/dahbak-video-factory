@@ -265,6 +265,7 @@ def main():
         seconds = end - start
         frames = max(1, int(round(seconds * FPS)))
         # Locked-off still photography: no zoompan or camera movement.
+        # Gold source photos are validated for uniqueness before this stage.
         # All perceived motion comes from clean transitions and animated graphics.
         vf = (
             "scale=1280:2276:force_original_aspect_ratio=increase,"
