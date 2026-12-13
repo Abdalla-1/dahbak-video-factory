@@ -142,6 +142,7 @@ def main():
 
     subtitle_filter = (
         f"subtitles={srt_path.as_posix()}:"
+        "fontsdir=/usr/share/fonts/truetype/noto:"
         "force_style='FontName=Noto Sans Arabic,FontSize=27,"
         "Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101420,"
         "BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=190'"
