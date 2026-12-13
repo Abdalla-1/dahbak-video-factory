@@ -264,16 +264,12 @@ def main():
         clip_path = work_dir / f"scene_{index:02}.mp4"
         seconds = end - start
         frames = max(1, int(round(seconds * FPS)))
-        # Stable, center-anchored eased zoom: remove lateral/vertical pans that
-        # can look like camera shake on detailed bullion photographs.
-        last_frame = max(1, frames - 1)
-        eased_zoom = f"1+0.12*(1-cos(PI*on/{last_frame}))/2"
+        # Locked-off still photography: no zoompan or camera movement.
+        # All perceived motion comes from clean transitions and animated graphics.
         vf = (
             "scale=1280:2276:force_original_aspect_ratio=increase,"
             "crop=1280:2276,"
-            f"zoompan=z='{eased_zoom}':"
-            "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-            f"d=1:s=1080x1920:fps={FPS},"
+            "scale=1080:1920:flags=lanczos,"
             "setsar=1,format=yuv420p"
         )
         run([
