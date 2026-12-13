@@ -4,6 +4,7 @@ on:
     paths:
       - "scripts/generate_dahbak_art.py"
       - "content/shorts/karat-24-vs-21/script.json"
+      - ".github/workflows/generate-dahbak-art.yml"
   workflow_dispatch:
 permissions:
   contents: write
