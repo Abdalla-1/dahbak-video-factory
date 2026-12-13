@@ -30,7 +30,7 @@ def gold_bar(d,cx,cy,w,h,tilt=0):
     d.polygon(pts,fill=(151,103,28),outline=PALE,width=7)
     d.polygon([(cx-w//2+18,cy-h//2+12),(cx+w//2-36,cy-h//2+12),(cx+w//2-12,cy+h//2-35),(cx-w//2+38,cy+h//2-12)],fill=(218,164,54))
     d.line((cx-w//2+55,cy-h//2+45,cx+w//2-65,cy-h//2+45),fill=(255,226,147),width=8)
-    centered(d,(cx,cy+8),"FINE GOLD",font(30,True),(90,57,13))
+    centered(d,(cx,cy+8),"ذهب خالص",font(30,True),(90,57,13))
     centered(d,(cx,cy+58),"999.9",font(27,True),(90,57,13))
 def coin(d,cx,cy,r):
     d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=(150,99,24),outline=PALE,width=12)
@@ -68,7 +68,7 @@ def make(i):
       d.ellipse((x-r,y-r,x+r,y+r),fill=(218,174,91,random.randint(45,135)))
     d.rounded_rectangle((38,38,W-38,H-38),radius=44,outline=(143,111,62,190),width=3)
     d.line((100,215,W-100,215),fill=(145,111,59,125),width=2)
-    centered(d,(W//2,145),"D A H B A K  •  دهبك",font(34,True),PALE)
+    centered(d,(W//2,145),"دهبك",font(34,True),PALE)
     # visual centerpiece
     if kind=="bar": gold_bar(d,540,850,560,330)
     elif kind=="bars":
@@ -92,7 +92,7 @@ def make(i):
     # compact scene identifier at the top; keep the lower safe area clear for timed subtitles
     d.rounded_rectangle((130,285,950,445),radius=38,fill=(10,16,26,225),outline=(210,164,75,210),width=3)
     centered(d,(540,365),title,font(47,True),(255,239,201))
-    centered(d,(540,1785),"معلومة قبل ما تشتري  •  دهبك",font(28), (194,199,207))
+    centered(d,(540,1785),"معلومة قبل ما تشتري",font(28), (194,199,207))
     im.convert("RGB").save(OUT/f"scene_{i+1:02}.png",optimize=True)
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
