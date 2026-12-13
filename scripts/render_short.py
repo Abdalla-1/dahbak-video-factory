@@ -89,7 +89,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,130,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,7,4,2,72,72,300,1
+Style: Dahbak,Noto Sans Arabic,144,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,64,64,270,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -135,7 +135,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,130,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,7,4,2,72,72,300,1
+Style: Dahbak,Noto Sans Arabic,144,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,64,64,270,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -166,6 +166,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if tag:
             label = (r"{\an8\move(540,430,540,470,0,320)\fad(140,100)\bord7\shad4\fs62\1c&H0000D7FF&\3c&H00101420&}" + "\u200f" + tag)
             lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{label}")
+            accent = r"{\\an7\\move(360,510,720,510,0,360)\\fad(160,100)\\bord0\\shad0\\1c&H0000D7FF&\\p1}m 0 0 l 360 0 l 360 6 l 0 6{\\p0}"
+            lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{accent}")
 
     # Give the branded end card enough screen time and separate positioned
     # lines so Arabic text never collapses into one tiny horizontal sentence.
