@@ -141,21 +141,42 @@ Style: Dahbak,Noto Sans Arabic,90,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = [header]
-    for _, _, timed_words in groups:
-        phrase = " ".join(token for _, _, token in timed_words)
+    for group_start, group_end, timed_words in groups:
+        # Keep a complete phrase on screen while a karaoke sweep highlights each
+        # spoken word. This avoids the rapid disappearance caused by one event per word.
+        karaoke_parts = []
         for index, (a, b, token) in enumerate(timed_words):
-            a = min(max(0.0, a), voice_duration)
-            b = min(max(a + 0.08, b), voice_duration)
-            parts = []
-            for word_index, word in enumerate(timed_words):
-                value = word[2].replace("{", r"\{").replace("}", r"\}")
-                if word_index == index:
-                    parts.append(r"{\1c&H0000D7FF&\bord7\fscx112\fscy112}" + value + r"{\rDahbak}")
-                else:
-                    parts.append(value)
-            # Keep the entire short phrase visible; only the spoken word pops in gold.
-            text = r"{\fad(70,60)}" + " ".join(parts)
-            lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{text}")
+            safe = token.replace("{", r"\{").replace("}", r"\}")
+            next_start = timed_words[index + 1][0] if index + 1 < len(timed_words) else b
+            segment_end = max(b, next_start)
+            centiseconds = max(1, int(round((segment_end - a) * 100)))
+            karaoke_parts.append(r"{\kf" + str(centiseconds) + "}" + safe)
+        phrase_text = r"{\fad(100,90)\be1}" + " ".join(karaoke_parts)
+        a = min(max(0.0, group_start), voice_duration)
+        b = min(max(a + 0.35, group_end), voice_duration)
+        lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{phrase_text}")
+
+        # Restrained attention sticker on selected meaning-bearing phrases.
+        phrase = " ".join(token for _, _, token in timed_words)
+        cue = None
+        if any(word in phrase for word in ("٢٤", "24", "٢١", "21")):
+            cue = "✨"
+        elif any(word in phrase for word in ("فلوس", "الادخار", "قيمة")):
+            cue = "💰"
+        elif any(word in phrase for word in ("بيع", "تبيع", "شراء", "اشتري")):
+            cue = "⚖️"
+        elif any(word in phrase for word in ("تابع", "دهبك")):
+            cue = "🔔"
+        if cue:
+            sticker = r"{\an8\pos(540,470)\fad(90,100)\bord3\shad2\fs82}" + cue
+            lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{sticker}")
+
+    # One-second branded end card: channel name + clear subscribe and bell prompt.
+    end_start = max(0.0, voice_duration - 1.0)
+    end_card = (r"{\an5\pos(540,820)\fad(120,100)\bord7\shad4\fs78\1c&H0000D7FF&}"
+                + "دهبك" +
+                r"{\N\fs48\1c&H00FFFFFF&}اشترك وفعل الجرس " + "🔔")
+    lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(voice_duration)},Dahbak,,0,0,0,,{end_card}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
