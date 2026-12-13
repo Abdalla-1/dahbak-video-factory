@@ -53,13 +53,14 @@ def crop_vertical(im, idx):
     im = ImageEnhance.Color(im).enhance(1.04)
     im = ImageEnhance.Contrast(im).enhance(1.06)
     # Gentle lower-third gradient keeps captions legible without covering the subject.
-    import numpy as np
-    arr = np.asarray(im).astype("float32")
-    grad = np.zeros((H, 1, 1), dtype="float32")
+    from PIL import ImageDraw
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
     start = int(H * .62)
-    grad[start:, 0, 0] = np.linspace(0, .43, H-start)
-    arr = arr * (1-grad) + np.array([5, 8, 14], dtype="float32") * grad
-    return Image.fromarray(arr.clip(0,255).astype("uint8"))
+    for y in range(start, H, 4):
+        alpha = int(110 * ((y - start) / (H - start)) ** 1.5)
+        draw.rectangle((0, y, W, min(H, y + 3)), fill=(5, 8, 14, alpha))
+    return Image.alpha_composite(im.convert("RGBA"), overlay).convert("RGB")
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
