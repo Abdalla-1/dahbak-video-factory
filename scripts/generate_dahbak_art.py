@@ -10,7 +10,7 @@ from pathlib import Path
 from io import BytesIO
 from urllib.request import Request, urlopen
 import hashlib
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image, ImageEnhance, ImageOps, ImageStat
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "content/shorts/karat-24-vs-21/images"
@@ -51,7 +51,13 @@ def crop_vertical(im, idx):
         im = im.crop((0, top, im.width, top + nh))
     im = im.resize((W, H), Image.Resampling.LANCZOS)
     im = ImageEnhance.Color(im).enhance(1.04)
-    im = ImageEnhance.Contrast(im).enhance(1.06)
+    # Lift underexposed crops gently; retain highlights and avoid crushing gold detail.
+    mean_luma = ImageStat.Stat(im.convert("L")).mean[0]
+    if mean_luma < 88:
+        im = ImageEnhance.Brightness(im).enhance(1.24)
+    elif mean_luma < 112:
+        im = ImageEnhance.Brightness(im).enhance(1.12)
+    im = ImageEnhance.Contrast(im).enhance(1.08)
     # Gentle lower-third gradient keeps captions legible without covering the subject.
     from PIL import ImageDraw
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
