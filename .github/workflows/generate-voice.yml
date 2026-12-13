@@ -80,7 +80,7 @@ jobs:
       - name: Upload WAV artifact
         uses: actions/upload-artifact@v4
         with:
-          name: charon-voice-${{ steps.request.outputs.folder }}
+          name: charon-voice-${{ github.run_id }}
           path: ${{ steps.request.outputs.folder }}/voice.wav
           if-no-files-found: error
           retention-days: 14
