@@ -62,14 +62,36 @@ def crop_vertical(im, idx):
         draw.rectangle((0, y, W, min(H, y + 3)), fill=(5, 8, 14, alpha))
     return Image.alpha_composite(im.convert("RGBA"), overlay).convert("RGB")
 
+def perceptual_hash(im):
+    """Small difference hash to catch visually repeated crops from different URLs."""
+    gray = im.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
+    pixels = list(gray.getdata())
+    bits = []
+    for y in range(8):
+        for x in range(8):
+            i = y * 9 + x
+            bits.append(1 if pixels[i] > pixels[i + 1] else 0)
+    return sum(bit << i for i, bit in enumerate(bits))
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     hashes = set()
+    visual_hashes = []
     for i, (credit, page, url) in enumerate(SOURCES):
         im, digest = download(url)
         if digest in hashes:
             raise RuntimeError(f"Duplicate source image detected at scene {i+1}")
         hashes.add(digest)
+        phash = perceptual_hash(im)
+        for previous_index, previous_hash in enumerate(visual_hashes, start=1):
+            distance = (phash ^ previous_hash).bit_count()
+            if distance <= 5:
+                raise RuntimeError(
+                    f"Visually similar source photos detected: scenes {previous_index} and {i+1} "
+                    f"(difference hash distance {distance}); choose a more distinct photo."
+                )
+        visual_hashes.append(phash)
         crop_vertical(im, i).save(OUT / f"scene_{i+1:02}.png", optimize=True)
         print(f"Downloaded scene_{i+1:02}.png ({im.width}x{im.height}) from {page}")
     lines = [
