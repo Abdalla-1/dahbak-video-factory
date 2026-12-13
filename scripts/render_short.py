@@ -171,13 +171,19 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                      r"\1c&H0000D7FF&\3c&H00101420&}" + tag)
             lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{label}")
 
-    # One-second branded end card: channel name + clear subscribe and bell prompt.
-    end_start = max(0.0, voice_duration - 1.0)
-    end_card = (r"{\an5\pos(540,800)\fad(100,80)\bord8\shad5\fs88\1c&H0000D7FF&}"
-                + "دهبك" +
-                r"{\N\fs52\1c&H00FFFFFF&}اشترك وفعل جرس التنبيهات" +
-                r"{\N\fs30\1c&H00D7FF&}محتوى الذهب ببساطة ووضوح")
-    lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(voice_duration)},Dahbak,,0,0,0,,{end_card}")
+    # Give the branded end card enough screen time and separate positioned
+    # lines so Arabic text never collapses into one tiny horizontal sentence.
+    end_start = max(0.0, voice_duration - 2.2)
+    end_end = voice_duration
+    end_lines = [
+        (760, 100, r"\\1c&H0000D7FF&", "دهبك"),
+        (890, 58, r"\\1c&H00FFFFFF&", "اشترك وفعل جرس التنبيهات"),
+        (990, 38, r"\\1c&H0000D7FF&", "محتوى الذهب ببساطة ووضوح"),
+    ]
+    for y, size, color, label in end_lines:
+        card_text = (r"{\\an5\\pos(540," + str(y) + r")\\fad(160,100)\\bord7\\shad4\\fs"
+                     + str(size) + color + "}" + label)
+        lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(end_end)},Dahbak,,0,0,0,,{card_text}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
