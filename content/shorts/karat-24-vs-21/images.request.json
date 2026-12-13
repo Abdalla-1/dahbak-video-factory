@@ -1,0 +1,9 @@
+{
+  "short_id": "karat-24-vs-21",
+  "approved": true,
+  "approved_by_user": true,
+  "purpose": "Generate six scene-specific vertical images for the first Dahbak short",
+  "model": "gemini-2.5-flash-image",
+  "aspect_ratio": "9:16",
+  "image_count": 6
+}
