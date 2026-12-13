@@ -176,12 +176,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     end_start = max(0.0, voice_duration - 2.2)
     end_end = voice_duration
     end_lines = [
-        (760, 100, r"\\1c&H0000D7FF&", "دهبك"),
-        (890, 58, r"\\1c&H00FFFFFF&", "اشترك وفعل جرس التنبيهات"),
-        (990, 38, r"\\1c&H0000D7FF&", "محتوى الذهب ببساطة ووضوح"),
+        (760, 100, r"\1c&H0000D7FF&", "دهبك"),
+        (890, 58, r"\1c&H00FFFFFF&", "اشترك وفعل جرس التنبيهات"),
+        (990, 38, r"\1c&H0000D7FF&", "محتوى الذهب ببساطة ووضوح"),
     ]
     for y, size, color, label in end_lines:
-        card_text = (r"{\\an5\\pos(540," + str(y) + r")\\fad(160,100)\\bord7\\shad4\\fs"
+        card_text = (r"{\an5\pos(540," + str(y) + r")\fad(160,100)\bord7\shad4\fs"
                      + str(size) + color + "}" + label)
         lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(end_end)},Dahbak,,0,0,0,,{card_text}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
