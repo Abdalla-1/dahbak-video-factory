@@ -167,16 +167,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         elif any(word in phrase for word in ("بيع", "تبيع", "شراء", "اشتري")):
             tag = "البيع والشراء"
         if tag:
-            label = (r"{\an8\pos(540,470)\\fad(100,100)\\bord5\\shad2\\fs48"
-                     r"\1c&H0000D7FF&\\3c&H00101420&}" + tag)
+            label = (r"{\an8\pos(540,470)\fad(100,100)\bord5\shad2\fs48"
+                     r"\1c&H0000D7FF&\3c&H00101420&}" + tag)
             lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{label}")
 
     # One-second branded end card: channel name + clear subscribe and bell prompt.
     end_start = max(0.0, voice_duration - 1.0)
-    end_card = (r"{\an5\pos(540,800)\\fad(100,80)\\bord8\\shad5\\fs88\\1c&H0000D7FF&}"
+    end_card = (r"{\an5\pos(540,800)\fad(100,80)\bord8\shad5\fs88\1c&H0000D7FF&}"
                 + "دهبك" +
-                r"{\N\fs52\\1c&H00FFFFFF&}اشترك وفعل جرس التنبيهات" +
-                r"{\N\fs30\\1c&H00D7FF&}محتوى الذهب ببساطة ووضوح")
+                r"{\N\fs52\1c&H00FFFFFF&}اشترك وفعل جرس التنبيهات" +
+                r"{\N\fs30\1c&H00D7FF&}محتوى الذهب ببساطة ووضوح")
     lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(voice_duration)},Dahbak,,0,0,0,,{end_card}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
