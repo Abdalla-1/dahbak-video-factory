@@ -95,16 +95,30 @@ def main():
     for index, (start, end, image_path) in enumerate(normalized_scenes, start=1):
         clip_path = work_dir / f"scene_{index:02}.mp4"
         seconds = end - start
-        # Slow, alternating pan/zoom on real scene artwork; no synthetic placeholder cards.
-        if index % 2:
+        # Give every still a distinct, gentle camera move to avoid a slideshow feel.
+        frames = max(1, int(round(seconds * FPS)))
+        motion = index % 4
+        if motion == 0:  # drift left to right
+            x_expr = f"(iw-iw/zoom)*on/{frames}"
+            y_expr = "ih/2-(ih/zoom/2)"
+            zoom_step = "0.00055"
+        elif motion == 1:  # drift right to left
+            x_expr = f"(iw-iw/zoom)*(1-on/{frames})"
+            y_expr = "ih/2-(ih/zoom/2)"
+            zoom_step = "0.00048"
+        elif motion == 2:  # gentle upward move
             x_expr = "iw/2-(iw/zoom/2)"
-        else:
-            x_expr = "(iw-iw/zoom)"
+            y_expr = f"(ih-ih/zoom)*on/{frames}"
+            zoom_step = "0.00052"
+        else:  # gentle downward move
+            x_expr = "iw/2-(iw/zoom/2)"
+            y_expr = f"(ih-ih/zoom)*(1-on/{frames})"
+            zoom_step = "0.00046"
         vf = (
             "scale=1280:2276:force_original_aspect_ratio=increase,"
             "crop=1280:2276,"
-            "zoompan=z='min(zoom+0.00045,1.07)':"
-            f"x='{x_expr}':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS},"
+            f"zoompan=z='min(zoom+{zoom_step},1.075)':"
+            f"x='{x_expr}':y='{y_expr}':d=1:s=1080x1920:fps={FPS},"
             "setsar=1,format=yuv420p"
         )
         run([
@@ -128,9 +142,9 @@ def main():
 
     subtitle_filter = (
         f"subtitles={srt_path.as_posix()}:"
-        "force_style='FontName=Noto Sans Arabic,FontSize=22,"
-        "Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101010,"
-        "BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=250'"
+        "force_style='FontName=Noto Sans Arabic,FontSize=30,"
+        "Bold=1,PrimaryColour=&H00FFFFFF,BackColour=&H900B1422,"
+        "BorderStyle=3,Outline=10,Shadow=0,Alignment=2,MarginV=280'"
     )
     run([
         "ffmpeg", "-y", "-i", str(silent_video), "-i", str(voice_path),
