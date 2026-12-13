@@ -26,7 +26,9 @@ jobs:
       - name: Install FFmpeg and Arabic fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fontconfig
+          fc-cache -f
+          fc-match -f '%{family} | %{file}\n' 'Noto Sans Arabic'
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
