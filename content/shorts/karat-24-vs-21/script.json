@@ -7,32 +7,44 @@
     {
       "start": 0,
       "end": 7.2,
-      "image": "images/scene_01.jpg"
+      "image": "images/scene_01.jpg",
+      "graphic_title": "مش كل الحالات: عيار ٢٤",
+      "graphic_subtitle": "السؤال مش رقم العيار"
     },
     {
       "start": 7.2,
       "end": 14.5,
-      "image": "images/scene_02.jpg"
+      "image": "images/scene_02.jpg",
+      "graphic_title": "عيار ٢٤ أنقى",
+      "graphic_subtitle": "مناسب للسبائك والادخار"
     },
     {
       "start": 14.5,
       "end": 22.7,
-      "image": "images/scene_03.jpg"
+      "image": "images/scene_03.jpg",
+      "graphic_title": "عيار ٢١ الأشهر في مصر",
+      "graphic_subtitle": "مناسب للمشغولات"
     },
     {
       "start": 22.7,
       "end": 30.8,
-      "image": "images/scene_04.jpg"
+      "image": "images/scene_04.jpg",
+      "graphic_title": "هدفك حفظ قيمة الفلوس؟",
+      "graphic_subtitle": "بص للتكلفة كاملة"
     },
     {
       "start": 30.8,
       "end": 36.5,
-      "image": "images/scene_05.jpg"
+      "image": "images/scene_05.jpg",
+      "graphic_title": "قارن قبل ما تشتري",
+      "graphic_subtitle": "سعر الجرام + المصنعية"
     },
     {
       "start": 36.5,
       "end": 39.8,
-      "image": "images/scene_06.jpg"
+      "image": "images/scene_06.jpg",
+      "graphic_title": "قبل ما تدفع اسأل",
+      "graphic_subtitle": "هتبيع بكام؟"
     }
   ],
   "captions": [
