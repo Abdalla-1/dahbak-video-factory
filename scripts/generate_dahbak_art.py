@@ -89,9 +89,8 @@ def make(i):
       centered(d,(540,1190),"سعر إعادة البيع",font(48,True),PALE)
     else:
       gold_bar(d,540,790,440,260); coin(d,330,1110,105); coin(d,750,1110,105)
-    # compact scene identifier at the top; keep the lower safe area clear for timed subtitles
-    d.rounded_rectangle((130,285,950,445),radius=38,fill=(10,16,26,225),outline=(210,164,75,210),width=3)
-    centered(d,(540,365),title,font(47,True),(255,239,201))
+    # Keep the artwork clean: the timed narration captions are rendered once by render_short.py.
+    # Avoid duplicating the same message inside the illustration.
     centered(d,(540,1785),"معلومة قبل ما تشتري",font(28), (194,199,207))
     im.convert("RGB").save(OUT/f"scene_{i+1:02}.png",optimize=True)
 def main():
