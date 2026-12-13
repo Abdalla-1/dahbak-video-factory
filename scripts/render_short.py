@@ -263,12 +263,39 @@ def main():
         ])
         clips.append(clip_path)
 
-    concat_path = work_dir / "scenes.txt"
-    concat_path.write_text("".join(f"file '{p.as_posix()}'\n" for p in clips), encoding="utf-8")
+    # Blend adjacent scenes with short, restrained transitions instead of abrupt cuts.
     silent_video = work_dir / "picture_track.mp4"
+    transition_seconds = 0.28
+    transition_names = ["fade", "smoothleft", "fadeblack", "wipeleft", "fade"]
+    filter_parts = []
+    for index in range(len(clips)):
+        filter_parts.append(f"[{index}:v]setpts=PTS-STARTPTS[v{index}]")
+    previous_label = "v0"
+    elapsed = 0.0
+    for index, (start, end, _) in enumerate(normalized_scenes[1:], start=1):
+        elapsed += normalized_scenes[index - 1][1] - normalized_scenes[index - 1][0]
+        offset = max(0.0, elapsed - transition_seconds * index)
+        next_label = f"x{index}"
+        transition = transition_names[(index - 1) % len(transition_names)]
+        filter_parts.append(
+            f"[{previous_label}][v{index}]xfade=transition={transition}:"
+            f"duration={transition_seconds}:offset={offset:.3f}[{next_label}]"
+        )
+        previous_label = next_label
+    # xfade shortens the total track by one overlap per boundary; clone the final
+    # frame for that exact amount so the approved narration remains fully covered.
+    total_pad = transition_seconds * (len(clips) - 1)
+    filter_parts.append(
+        f"[{previous_label}]tpad=stop_mode=clone:stop_duration={total_pad:.3f},"
+        f"trim=duration={voice_duration:.3f},setpts=PTS-STARTPTS[vout]"
+    )
     run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_path),
-        "-c", "copy", "-movflags", "+faststart", str(silent_video)
+        "ffmpeg", "-y",
+        *sum((["-i", str(path)] for path in clips), []),
+        "-filter_complex", ";".join(filter_parts),
+        "-map", "[vout]", "-an", "-r", str(FPS),
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(silent_video)
     ])
 
     subtitle_filter = f"ass={ass_path.as_posix()}:fontsdir=/usr/share/fonts/truetype/noto"
