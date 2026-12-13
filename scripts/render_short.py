@@ -89,7 +89,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,90,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,90,90,270,1
+Style: Dahbak,Noto Sans Arabic,108,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,7,4,2,72,72,300,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -135,7 +135,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,90,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,90,90,270,1
+Style: Dahbak,Noto Sans Arabic,108,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,7,4,2,72,72,300,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -167,7 +167,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         elif any(word in phrase for word in ("بيع", "تبيع", "شراء", "اشتري")):
             tag = "البيع والشراء"
         if tag:
-            label = (r"{\an8\pos(540,470)\fad(100,100)\bord5\shad2\fs48"
+            label = (r"{\an8\pos(540,470)\fad(100,100)\bord7\shad4\fs54"
                      r"\1c&H0000D7FF&\3c&H00101420&}" + tag)
             lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{label}")
 
