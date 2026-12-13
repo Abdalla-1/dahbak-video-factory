@@ -268,6 +268,16 @@ def main():
             timed_captions.append((a, b, caption))
         write_ass(ass_path, timed_captions, voice_duration)
 
+    # JavaScript-driven kinetic overlays: progress rail, karat markers and glints.
+    # These are graphics-only; source photography and camera framing remain locked.
+    motion_ass = work_dir / f"{short_id}_motion.ass"
+    run([
+        "node", str(ROOT / "scripts" / "motion_graphics.js"),
+        str(config_path), f"{voice_duration:.3f}", str(motion_ass)
+    ])
+    with ass_path.open("a", encoding="utf-8") as ass_file:
+        ass_file.write("\\n" + motion_ass.read_text(encoding="utf-8"))
+
     clips = []
     for index, (start, end, image_path, _, _) in enumerate(normalized_scenes, start=1):
         clip_path = work_dir / f"scene_{index:02}.mp4"
