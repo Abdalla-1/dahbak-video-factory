@@ -64,7 +64,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,54,&H00FFFFFF,&H0000FFFF,&H00101420,&H90000000,-1,0,1,4,1,2,90,90,190,1
+Style: Dahbak,Noto Sans Arabic,66,&H00FFFFFF,&H0000FFFF,&H00101420,&H90000000,-1,0,1,4.5,1.5,2,70,70,210,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -181,7 +181,7 @@ def main():
         vf = (
             "scale=1280:2276:force_original_aspect_ratio=increase,"
             "crop=1280:2276,"
-            f"zoompan=z='min(zoom+{zoom_step},1.12)':"
+            f"zoompan=z='1+0.16*on/{frames}':"
             f"x='{x_expr}':y='{y_expr}':d=1:s=1080x1920:fps={FPS},"
             "setsar=1,format=yuv420p"
         )
