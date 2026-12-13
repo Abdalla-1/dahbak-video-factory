@@ -1,13 +1,14 @@
 # Gold photography sources for Dahbak: 24k vs 21k
 
-Each photograph is downloaded from its Wikimedia Commons file page. The images are used as still documentary cutaways; no people or worn jewellery are included. Attribution and share-alike conditions are retained below.
+Each photograph is downloaded from its Wikimedia Commons file page. Images are used as documentary cutaways; no people or worn jewellery are included. Vertical framing/cropping is applied in the video render.
 
 1. **Gold bullion bars.jpg** — Stevebidmead — CC0 1.0  
    https://commons.wikimedia.org/wiki/File:Gold_bullion_bars.jpg
 2. **Chip gold bullion bar.jpg** — Kjmonkey — CC0 1.0  
    https://commons.wikimedia.org/wiki/File:Chip_gold_bullion_bar.jpg
-3. **Ancient Gold Jewelry Display.jpg** — Naula Ayisabun Aningore — CC BY-SA 4.0  
-   https://commons.wikimedia.org/wiki/File:Ancient_Gold_Jewelry_Display.jpg
+3. **Gold shop in Marakesh.jpg** — Donald Scott Lee — CC BY-SA 4.0  
+   https://commons.wikimedia.org/wiki/File:Gold_shop_in_Marakesh.jpg  
+   Used as a real retail-shop window display for the 21k jewellery scene; adapted by vertical cropping.
 4. **Electronic scales.jpg** — Mauro Cateb — CC BY-SA 3.0  
    https://commons.wikimedia.org/wiki/File:Electronic_scales.jpg
 5. **Modern collapsible balance scale for jewellers 1.jpg** — W.carter / Ann-Sophie Qvarnström — CC BY-SA 4.0  
@@ -15,4 +16,4 @@ Each photograph is downloaded from its Wikimedia Commons file page. The images a
 6. **Weighing gold.jpg** — Mauro Cateb — CC BY-SA 4.0  
    https://commons.wikimedia.org/wiki/File:Weighing_gold.jpg
 
-The visual sequence uses bullion photography for 24k and purity context, a static display-case photograph for the 21k jewellery context (no worn jewellery or people), then precision weighing imagery for comparing cost and resale. The short's graphics are original code-rendered overlays.
+The third image replaces the previously selected ancient/historic jewellery display. It depicts a retail shop window rather than a museum or historical collection. Original motion graphics and Arabic text are rendered separately by the project code. CC BY-SA attribution and share-alike terms are retained for the adapted third image.
