@@ -142,9 +142,9 @@ def main():
 
     subtitle_filter = (
         f"subtitles={srt_path.as_posix()}:"
-        "force_style='FontName=Noto Sans Arabic,FontSize=30,"
-        "Bold=1,PrimaryColour=&H00FFFFFF,BackColour=&H900B1422,"
-        "BorderStyle=3,Outline=10,Shadow=0,Alignment=2,MarginV=280'"
+        "force_style='FontName=Noto Sans Arabic,FontSize=27,"
+        "Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00101420,"
+        "BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=190'"
     )
     run([
         "ffmpeg", "-y", "-i", str(silent_video), "-i", str(voice_path),
