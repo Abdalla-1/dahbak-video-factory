@@ -21,9 +21,9 @@ W, H = 1080, 1920
 SOURCES = [
     ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/close-up-photo-of-gold-bars-8442325/", "https://images.pexels.com/photos/8442325/pexels-photo-8442325.jpeg?cs=srgb&dl=pexels-zlataky-cz-61823415-8442325.jpg&fm=jpg"),
     ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/close-up-photo-of-gold-bars-and-coins-8442336/", "https://images.pexels.com/photos/8442336/pexels-photo-8442336.jpeg?cs=srgb&dl=pexels-zlataky-cz-61823415-8442336.jpg&fm=jpg"),
-    ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/close-up-shot-of-gold-bars-and-coins-8442334/", "https://images.pexels.com/photos/8442334/pexels-photo-8442334.jpeg?cs=srgb&dl=pexels-zlataky-cz-61823415-8442334.jpg&fm=jpg"),
-    ("Pexels / Zlaťáky.cz", "https://www.pexels.com/photo/close-up-photo-of-gold-bars-8442318/", "https://images.pexels.com/photos/8442318/pexels-photo-8442318.jpeg?cs=srgb&dl=pexels-zlataky-cz-61823415-8442318.jpg&fm=jpg"),
-    ("Pexels / Michael Steinberg", "https://www.pexels.com/photo/gold-global-intergold-100g-finegold-bar-346547/", "https://images.pexels.com/photos/346547/pexels-photo-346547.jpeg?cs=srgb&dl=pexels-michael-steinberg-95604-346547.jpg&fm=jpg"),
+    ("Pexels / Meruyert Gonullu", "https://www.pexels.com/photo/golden-accessories-7314460/", "https://images.pexels.com/photos/7314460/pexels-photo-7314460.jpeg?cs=srgb&dl=pexels-meruyert-gonullu-7314460.jpg&fm=jpg"),
+    ("Pexels / kaboompics", "https://www.pexels.com/photo/calculator-on-pile-of-paper-banknotes-4386406/", "https://images.pexels.com/photos/4386406/pexels-photo-4386406.jpeg?cs=srgb&dl=pexels-karola-g-4386406.jpg&fm=jpg"),
+    ("Pexels / Robert Lens", "https://www.pexels.com/photo/gold-bars-and-euro-banknotes-16055834/", "https://images.pexels.com/photos/16055834/pexels-photo-16055834.jpeg?cs=srgb&dl=pexels-robert-lens-114877802-16055834.jpg&fm=jpg"),
     ("Pexels / Calvin Seng", "https://www.pexels.com/photo/close-up-of-illuminated-gold-bars-in-display-32570273/", "https://images.pexels.com/photos/32570273/pexels-photo-32570273.jpeg?cs=srgb&dl=pexels-calvinseng-32570273.jpg&fm=jpg"),
 ]
 CROP_X = [0.50, 0.48, 0.52, 0.50, 0.48, 0.50]
