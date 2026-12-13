@@ -178,15 +178,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         subtitle = str(scene[4] or "").strip()
         if not title:
             continue
-        title_text = (r"{\\an5\\move(540,500,540,455,0,420)\\fad(180,120)\\bord8\\shad5\\blur0.6\\fs70\\1c&H0000D7FF&\\3c&H00101420&}" + "\\u200f" + title)
+        title_text = (r"{\an5\move(540,500,540,455,0,420)\fad(180,120)\bord8\shad5\blur0.6\fs70\1c&H0000D7FF&\3c&H00101420&}" + "\u200f" + title)
         lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{title_text}")
         if subtitle:
-            sub_text = (r"{\\an5\\move(540,575,540,550,0,420)\\fad(220,120)\\bord5\\shad3\\fs43\\1c&H00FFFFFF&\\3c&H00101420&}" + "\\u200f" + subtitle)
+            sub_text = (r"{\an5\move(540,575,540,550,0,420)\fad(220,120)\bord5\shad3\fs43\1c&H00FFFFFF&\3c&H00101420&}" + "\u200f" + subtitle)
             lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{sub_text}")
-        accent = (r"{\\an7\\move(330,625,750,625,0,520)\\fad(180,180)\\bord0\\shad0\\blur1\\1c&H0000D7FF&\\p1}m 0 0 l 420 0 l 420 7 l 0 7{\\p0}")
+        accent = (r"{\an7\move(330,625,750,625,0,520)\fad(180,180)\bord0\shad0\blur1\1c&H0000D7FF&\p1}m 0 0 l 420 0 l 420 7 l 0 7{\p0}")
         lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{accent}")
         # A restrained warm glint crosses the accent area once per scene.
-        glint = (r"{\\an7\\move(120,645,960,645,0,1150)\\fad(260,260)\\bord0\\shad0\\blur9\\1c&H66D7FF&\\p1}m 0 0 l 95 0 l 95 13 l 0 13{\\p0}")
+        glint = (r"{\an7\move(120,645,960,645,0,1150)\fad(260,260)\bord0\shad0\blur9\1c&H66D7FF&\p1}m 0 0 l 95 0 l 95 13 l 0 13{\p0}")
         lines.append(f"Dialogue: 4,{ass_time(a)},{ass_time(min(b, a + 1.45))},Dahbak,,0,0,0,,{glint}")
 
     # Give the branded end card enough screen time and separate positioned
