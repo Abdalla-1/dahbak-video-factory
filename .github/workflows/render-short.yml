@@ -42,7 +42,7 @@ jobs:
           base="https://commons.wikimedia.org/wiki/Special:FilePath"
           curl -fL --retry 3 "$base/Gold_bullion_bars.jpg" -o content/shorts/karat-24-vs-21/images/scene_01.jpg
           curl -fL --retry 3 "$base/Chip_gold_bullion_bar.jpg" -o content/shorts/karat-24-vs-21/images/scene_02.jpg
-          curl -fL --retry 3 "$base/Ancient_Gold_Jewelry_Display.jpg" -o content/shorts/karat-24-vs-21/images/scene_03.jpg
+          curl -fL --retry 3 "https://upload.wikimedia.org/wikipedia/commons/1/1b/Gold_shop_in_Marakesh.jpg" -o content/shorts/karat-24-vs-21/images/scene_03.jpg
           curl -fL --retry 3 "$base/Electronic_scales.jpg" -o content/shorts/karat-24-vs-21/images/scene_04.jpg
           curl -fL --retry 3 "$base/Modern_collapsible_balance_scale_for_jewellers_1.jpg" -o content/shorts/karat-24-vs-21/images/scene_05.jpg
           curl -fL --retry 3 "$base/Weighing_gold.jpg" -o content/shorts/karat-24-vs-21/images/scene_06.jpg
