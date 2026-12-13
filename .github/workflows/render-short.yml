@@ -46,11 +46,11 @@ jobs:
           curl -fL --retry 3 "$base/Spanish_Empire_Gold_Coins.jpg" -o content/shorts/karat-24-vs-21/images/scene_04.jpg
           curl -fL --retry 3 "$base/Central_American_Gold_Coins.jpg" -o content/shorts/karat-24-vs-21/images/scene_05.jpg
           curl -fL --retry 3 "$base/Gold_coins_in_the_National_Museum_of_Slovenia.jpg" -o content/shorts/karat-24-vs-21/images/scene_06.jpg
-          for image in content/shorts/karat-24-vs-21/images/*; do
+          for image in content/shorts/karat-24-vs-21/images/scene_*.jpg; do
             test -s "$image"
             file "$image"
           done
-          test "$(find content/shorts/karat-24-vs-21/images -type f | wc -l)" -eq 6
+          test "$(find content/shorts/karat-24-vs-21/images -maxdepth 1 -type f -name 'scene_*.jpg' | wc -l)" -eq 6
       - name: Render using the approved WAV
         env:
           SHORT_ID: ${{ inputs.short_id || 'karat-24-vs-21' }}
