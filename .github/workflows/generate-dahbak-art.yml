@@ -1,0 +1,37 @@
+name: Generate original Dahbak scene artwork
+on:
+  push:
+    paths:
+      - "scripts/generate_dahbak_art.py"
+      - "content/shorts/karat-24-vs-21/script.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install artwork dependencies and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --upgrade pillow
+      - name: Create six original vertical illustrations
+        run: python scripts/generate_dahbak_art.py
+      - name: Commit artwork
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+Abdalla-1@users.noreply.github.com"
+          git add content/shorts/karat-24-vs-21/images/
+          git commit -m "Create six original Dahbak short illustrations"
+          git push
+      - name: Upload artwork
+        uses: actions/upload-artifact@v4
+        with:
+          name: dahbak-karat-24-vs-21-artwork
+          path: content/shorts/karat-24-vs-21/images/
+          retention-days: 7
