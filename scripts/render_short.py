@@ -151,7 +151,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             segment_end = max(b, next_start)
             centiseconds = max(1, int(round((segment_end - a) * 100)))
             karaoke_parts.append(r"{\kf" + str(centiseconds) + "}" + safe)
-        phrase_text = "\u200f" + r"{\\fad(100,90)\\be1}" + " ".join(karaoke_parts)
+        phrase_text = r"{\fad(100,90)\be1}" + "\u200f" + " ".join(karaoke_parts)
         a = min(max(0.0, group_start), voice_duration)
         b = min(max(a + 0.35, group_end), voice_duration)
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{phrase_text}")
@@ -167,7 +167,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         elif any(word in phrase for word in ("بيع", "تبيع", "شراء", "اشتري")):
             tag = "البيع والشراء"
         if tag:
-            label = (r"{\an8\pos(540,470)\fad(100,100)\bord7\shad4\fs54"
+            label = (r"{\an8\move(540,430,540,470,0,320)\fad(140,100)\bord7\shad4\fs62"
                      r"\1c&H0000D7FF&\3c&H00101420&}" + tag)
             lines.append(f"Dialogue: 1,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{label}")
 
@@ -182,7 +182,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         (990, 38, r"\1c&H0000D7FF&", "محتوى الذهب ببساطة ووضوح"),
     ]
     for y, size, color, label in end_lines:
-        card_text = (r"{\an5\pos(540," + str(y) + r")\fad(160,100)\bord7\shad4\fs"
+        card_text = (r"{\an5\pos(540," + str(y) + r")\fad(160,100)\bord7\shad4\fs" + str(size) + color + "}" + "\u200f" + label)
                      + str(size) + color + "}" + label)
         lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(end_end)},Dahbak,,0,0,0,,{card_text}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
