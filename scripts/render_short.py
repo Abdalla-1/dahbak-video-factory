@@ -3,6 +3,8 @@
 import json
 import re
 import subprocess
+import unicodedata
+from difflib import SequenceMatcher
 import sys
 from pathlib import Path
 
@@ -30,16 +32,29 @@ def ass_time(seconds):
     return f"{hours}:{minutes:02}:{secs:02}.{cs:02}"
 
 
+def normalize_arabic_words(text):
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = text.translate(str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ؤ": "و", "ئ": "ي", "ة": "ه"}))
+    return re.findall(r"[\\u0621-\\u064A0-9]+", text)
+
+
 def transcribe_words(audio_path):
-    """Use the actual WAV as the source of truth for every displayed word."""
+    """Use high-accuracy Arabic ASR on the approved WAV and reject bad caption transcripts."""
     try:
         from faster_whisper import WhisperModel
     except ImportError as exc:
         raise SystemExit("Automatic Arabic captions require faster-whisper.") from exc
-    model = WhisperModel("base", device="cpu", compute_type="int8")
+    request_path = audio_path.parent / "voice.request.json"
+    expected = ""
+    if request_path.is_file():
+        expected = json.loads(request_path.read_text(encoding="utf-8")).get("text", "")
+    model = WhisperModel("large-v3", device="cpu", compute_type="int8")
     segments, _ = model.transcribe(
         str(audio_path), language="ar", beam_size=5,
-        word_timestamps=True, vad_filter=True
+        word_timestamps=True, vad_filter=True,
+        initial_prompt=expected[:900] if expected else None,
+        condition_on_previous_text=True
     )
     words = []
     for segment in segments:
@@ -51,6 +66,15 @@ def transcribe_words(audio_path):
                 words.append((a, b, token))
     if not words:
         raise SystemExit("Arabic speech recognition returned no timed words; refusing unsynchronized captions.")
+    recognized = " ".join(token for _, _, token in words)
+    print(f"Arabic ASR transcript: {recognized}")
+    if expected:
+        expected_tokens = normalize_arabic_words(expected)
+        recognized_tokens = normalize_arabic_words(recognized)
+        similarity = SequenceMatcher(None, expected_tokens, recognized_tokens).ratio()
+        print(f"Caption transcript agreement with approved narration: {similarity:.1%}")
+        if similarity < 0.72:
+            raise SystemExit("Caption transcript differs too much from the approved narration; refusing to render inaccurate Arabic captions.")
     return words
 
 
@@ -64,7 +88,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,66,&H00FFFFFF,&H0000FFFF,&H00101420,&H90000000,-1,0,1,4.5,1.5,2,70,70,210,1
+Style: Dahbak,Noto Sans Arabic,72,&H00FFFFFF,&H0000FFFF,&H00101420,&H90000000,-1,0,1,4.5,1.5,2,70,70,210,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -85,7 +109,7 @@ def captions_from_words(words, duration):
     chars = 0
     for a, b, token in words:
         next_chars = chars + len(token) + (1 if current else 0)
-        if current and (len(current) >= 6 or next_chars > 30 or a - end > 0.65):
+        if current and (len(current) >= 5 or next_chars > 28 or a - end > 0.55):
             groups.append((start, end, " ".join(current)))
             current, chars = [], 0
         if not current:
