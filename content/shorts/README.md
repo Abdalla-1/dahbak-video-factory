@@ -1,26 +1,49 @@
-# Short production inputs
+# مدخلات إنتاج شورتس دهبك
 
-Create one folder per Short under content/shorts/<short_id>/.
+كل فيديو له مجلد مستقل تحت `content/shorts/<short_id>/` ويحتوي على ملف `script.json`.
 
-Required files:
-- script.json: title and timed Arabic captions.
-- voice.mp3: approved narration audio.
+## الصيغة التي يدعمها الرندر الحالي
 
-Optional file:
-- background.mp4: a properly licensed background clip. It is center-cropped to 9:16. Without it, the renderer uses a plain dark background.
+يجب أن يحتوي `script.json` على:
+- `title`: عنوان الفيديو.
+- `voice`: صوت مصري اختياري؛ الافتراضي `ar-EG-ShakirNeural`.
+- `segments`: قائمة مقاطع، وكل مقطع يحتوي على:
+  - `voice`: الجملة التي ستُقرأ صوتيًا.
+  - `caption`: النص الظاهر على الشاشة.
+  - `scene`: نوع الرسم: `bar` أو `jewelry` أو `scale` أو `coins` أو `other`.
 
-Example script.json:
+مثال:
 
+```json
+{
+  "title": "عنوان الشورت",
+  "voice": "ar-EG-ShakirNeural",
+  "segments": [
     {
-      "title": "عنوان الشورت",
-      "captions": [
-        { "start": 0.0, "end": 2.8, "text": "النص الأول" },
-        { "start": 2.8, "end": 6.0, "text": "النص الثاني" }
-      ]
+      "voice": "بص، دي أول جملة في الفيديو.",
+      "caption": "أول جملة تظهر على الشاشة",
+      "scene": "bar"
     }
+  ]
+}
+```
 
-Caption times are seconds from the start of the voice track. Keep captions ordered and non-overlapping. The renderer checks their timing against the audio duration.
+لا تحتاج إلى رفع ملف `voice.mp3`: الـ workflow ينشئ التعليق الصوتي تلقائيًا باستخدام Edge TTS، ثم يبني الفيديو باستخدام FFmpeg.
 
-To render, open the repository Actions tab, choose Render YouTube Short, select Run workflow, and enter the folder name as short_id. The MP4 is attached to the completed workflow run as an artifact for seven days.
+## تشغيل الرندر
 
-This workflow only renders and stores a file. It does not upload, schedule, or publish to YouTube.
+من GitHub:
+1. افتح تبويب Actions.
+2. اختر **Render YouTube Short**.
+3. اضغط **Run workflow**.
+4. اكتب اسم المجلد الموجود تحت `content/shorts` في خانة `short_id`.
+5. بعد انتهاء التشغيل، نزّل ملف MP4 من Artifacts.
+
+يمكن أيضًا تشغيل الرندر تلقائيًا عند تعديل سكريبت داخل `content/shorts/**/script.json` أو تعديل ملف الرندر.
+
+## حدود النظام الحالية
+
+- هذه المرحلة تنتج MP4 وتقرير توقيت فقط.
+- لا ترفع الفيديو إلى يوتيوب ولا تجدوله ولا تنشره.
+- Edge TTS خدمة غير رسمية وقد تتغير أو تضع حدودًا؛ يجب مراجعة شروط الاستخدام وحقوق الصوت قبل النشر التجاري.
+- يجب أن يكون ملف السكريبت متوافقًا مع صيغة `segments` أعلاه. بعض المسودات القديمة تستخدم `script` و`captions` وتحتاج تحويلًا قبل الرندر.
