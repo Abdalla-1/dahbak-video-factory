@@ -27,7 +27,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Render using the approved WAV
-        run: python scripts/render_short.py "${{ inputs.short_id }}"
+        env:
+          SHORT_ID: ${{ inputs.short_id }}
+        run: python scripts/render_short.py "$SHORT_ID"
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
