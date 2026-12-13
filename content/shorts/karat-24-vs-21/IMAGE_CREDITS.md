@@ -15,8 +15,9 @@ All images are downloaded from Wikimedia Commons. Arabic titles, captions and mo
    Fine gold weighing photograph for the purchase-cost scene.
 5. **Scales for weighing gold (26175943152).jpg** — Thomas Quine — CC BY 2.0  
    https://commons.wikimedia.org/wiki/File:Scales_for_weighing_gold_(26175943152).jpg  
-   Gold-weighing scale photograph for the comparison/resale scene.
-6. **Weighing gold.jpg** — Mauro Cateb — CC BY-SA 4.0  
-   https://commons.wikimedia.org/wiki/File:Weighing_gold.jpg
+   Gold-weighing scale photograph for the comparison scene.
+6. **Gold bullion 1.jpg** — Szaaman — Public domain  
+   https://commons.wikimedia.org/wiki/File:Gold_bullion_1.jpg  
+   Distinct bullion photograph for the final resale-question scene.
 
 All photographs must be visually reviewed in the rendered vertical crop before publication. CC BY / CC BY-SA attributions and share-alike conditions are retained where applicable. The video is not approved for publication until the complete render is inspected.
