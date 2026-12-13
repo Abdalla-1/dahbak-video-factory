@@ -1,10 +1,13 @@
 # Photo sources and licenses
 
-Photographic gold bullion/bar images sourced from Pexels public photo pages marked free to use. The pages are recorded below for attribution and traceability. Images were downloaded as separate assets and duplicate source files are rejected before render.
+Real gold bullion photographs sourced from BullionVault. BullionVault permits commercial reuse under Creative Commons Attribution 4.0 (CC BY 4.0), provided the required credit and license link are included. Each scene is a distinct photograph; duplicate source files and visually similar crops are rejected before render.
 
-- scene_01.png — Pexels / Zlaťáky.cz; [photo page](https://www.pexels.com/photo/close-up-photo-of-gold-bars-8442325/); delivery URL: https://images.pexels.com/photos/8442325/pexels-photo-8442325.jpeg?cs=srgb&dl=pexels-zlataky-cz-61823415-8442325.jpg&fm=jpg
-- scene_02.png — Pexels / Zlaťáky.cz; [photo page](https://www.pexels.com/photo/close-up-photo-of-gold-bars-and-coins-8442336/); delivery URL: https://images.pexels.com/photos/8442336/pexels-photo-8442336.jpeg?cs=srgb&dl=pexels-zlataky-cz-61823415-8442336.jpg&fm=jpg
-- scene_03.png — Pexels / Meruyert Gonullu; [photo page](https://www.pexels.com/photo/golden-accessories-7314460/); delivery URL: https://images.pexels.com/photos/7314460/pexels-photo-7314460.jpeg?cs=srgb&dl=pexels-meruyert-gonullu-7314460.jpg&fm=jpg
-- scene_04.png — Pexels / kaboompics; [photo page](https://www.pexels.com/photo/calculator-on-pile-of-paper-banknotes-4386406/); delivery URL: https://images.pexels.com/photos/4386406/pexels-photo-4386406.jpeg?cs=srgb&dl=pexels-karola-g-4386406.jpg&fm=jpg
-- scene_05.png — Pexels / Robert Lens; [photo page](https://www.pexels.com/photo/gold-bars-and-euro-banknotes-16055834/); delivery URL: https://images.pexels.com/photos/16055834/pexels-photo-16055834.jpeg?cs=srgb&dl=pexels-robert-lens-114877802-16055834.jpg&fm=jpg
-- scene_06.png — Pexels / Daniela Ortega; [photo page](https://www.pexels.com/photo/gold-coins-on-the-table-4093103/); delivery URL: https://images.pexels.com/photos/4093103/pexels-photo-4093103.jpeg?cs=srgb&dl=pexels-daniela-ortega-4093103.jpg&fm=jpg
+Required credit: Image Credit (BullionVault). Source: https://www.bullionvault.com/gold-guide/gold-bar-images
+License: https://creativecommons.org/licenses/by/4.0/
+
+- scene_01.png — BullionVault (CC BY 4.0); [photo page](https://www.bullionvault.com/gold-guide/gold-bar-images); delivery URL: https://www.bullionvault.com/gold-guide/sites/media-cms-en/files/gold-wholesale-bars-pallet-3890x2350.jpg
+- scene_02.png — BullionVault (CC BY 4.0); [photo page](https://www.bullionvault.com/gold-guide/gold-bar-images); delivery URL: https://www.bullionvault.com/gold-guide/sites/media-cms-en/files/1-gold-bar-2014-9999-4924x2452.jpg
+- scene_03.png — BullionVault (CC BY 4.0); [photo page](https://www.bullionvault.com/gold-guide/gold-bar-images); delivery URL: https://www.bullionvault.com/gold-guide/sites/media-cms-en/files/10-gold-1kg-bars-johnson-matthey-2400x1534.jpg
+- scene_04.png — BullionVault (CC BY 4.0); [photo page](https://www.bullionvault.com/gold-guide/gold-bar-images); delivery URL: https://www.bullionvault.com/gold-guide/sites/media-cms-en/files/gold-bar-coins-2697x2013.jpg
+- scene_05.png — BullionVault (CC BY 4.0); [photo page](https://www.bullionvault.com/gold-guide/gold-bar-images); delivery URL: https://www.bullionvault.com/gold-guide/sites/media-cms-en/files/4-metalor-gold-bars-2000x1500.jpg
+- scene_06.png — BullionVault (CC BY 4.0); [photo page](https://www.bullionvault.com/gold-guide/gold-bar-images); delivery URL: https://www.bullionvault.com/gold-guide/sites/media-cms-en/files/4-gold-assorted-bars-2000x1500.jpg
