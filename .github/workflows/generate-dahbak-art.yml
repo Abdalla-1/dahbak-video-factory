@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: dahbak-artwork-main
+  cancel-in-progress: false
 jobs:
   artwork:
     runs-on: ubuntu-latest
@@ -28,8 +31,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+Abdalla-1@users.noreply.github.com"
           git add content/shorts/karat-24-vs-21/images/
-          git commit -m "Create six original Dahbak short illustrations"
-          git push
+          git -c user.name="github-actions[bot]" -c user.email="41898282+Abdalla-1@users.noreply.github.com" commit -m "Create six original Dahbak short illustrations" || true
+          git pull --rebase origin main || {
+            git rebase --abort
+            git fetch origin main
+            git reset --soft origin/main
+            git add content/shorts/karat-24-vs-21/images/
+            git diff --cached --quiet || git -c user.name="github-actions[bot]" -c user.email="41898282+Abdalla-1@users.noreply.github.com" commit -m "Update Dahbak scene artwork"
+          }
+          git push origin HEAD:main
       - name: Upload artwork
         uses: actions/upload-artifact@v4
         with:
