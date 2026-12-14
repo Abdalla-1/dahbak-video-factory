@@ -52,6 +52,33 @@ scenes.forEach((scene, index) => {
   events.push(event(2, start, end, counter));
 });
 
+// Consistent, discreet Dahbak brand signature in the safe upper-left area.
+scenes.forEach((scene) => {
+  const start = Math.max(0, Number(scene.start));
+  const end = Math.min(duration, Number(scene.end));
+  const brandPlate = "{\\an7\\pos(72,150)\\fad(180,180)\\bord1\\shad3\\1c&H66120D08&\\3c&H7700CFFF&\\p1}m 14 0 l 118 0 b 132 0 132 42 118 42 l 14 42 b 0 42 0 0 14 0{\\p0}";
+  const brandText = "{\\an5\\pos(138,171)\\fad(200,180)\\bord3\\shad3\\fs25\\b1\\1c&H0000D7FF&\\3c&H00101420&}دهبك";
+  events.push(event(1, start, end, brandPlate));
+  events.push(event(2, start, end, brandText));
+});
+
+// Opening comparison beat: two premium gold-edged karat plates enter and settle.
+// This is a visual hook only; the approved narration and timing remain untouched.
+if (scenes.length && Number(scenes[0].start) === 0) {
+  const from = 0.22, to = Math.min(duration, 2.65);
+  const plate = (x, y) => "{\\\\an7\\\\move(" + (x+24) + "," + y + "," + x + "," + y + ",0,420)\\\\fad(120,180)\\\\bord3\\\\shad5\\\\blur0.4\\\\1c&H00140E08&\\\\3c&H0000CFFF&\\\\p1}m 22 0 l 178 0 b 200 0 200 76 178 76 l 22 76 b 0 76 0 0 22 0{\\\\p0}";
+  const leftPlate = plate(300, 675);
+  const rightPlate = plate(580, 675);
+  const leftLabel = "{\\\\an5\\\\move(424,713,400,713,0,420)\\\\fad(180,160)\\\\bord4\\\\shad4\\\\fs48\\\\b1\\\\1c&H0000D7FF&\\\\3c&H00101420&}24K";
+  const rightLabel = "{\\\\an5\\\\move(656,713,680,713,0,420)\\\\fad(180,160)\\\\bord4\\\\shad4\\\\fs48\\\\b1\\\\1c&H00FFFFFF&\\\\3c&H00101420&}21K";
+  const versus = "{\\\\an5\\\\pos(540,713)\\\\fad(240,180)\\\\bord3\\\\shad3\\\\fs28\\\\b1\\\\1c&H0000CFFF&\\\\3c&H00101420&}VS";
+  events.push(event(1, from, to, leftPlate));
+  events.push(event(1, from, to, rightPlate));
+  events.push(event(3, from+0.12, to, leftLabel));
+  events.push(event(3, from+0.12, to, rightLabel));
+  events.push(event(4, from+0.3, to, versus));
+}
+
 // Kinetic purity markers appear only when the narration discusses each karat.
 scenes.forEach((scene) => {
   const start = Math.max(0, Number(scene.start));
