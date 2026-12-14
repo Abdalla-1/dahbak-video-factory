@@ -59,11 +59,16 @@ def crop_vertical(im, idx):
     im = ImageEnhance.Color(im).enhance(1.04)
     # Lift underexposed crops gently; retain highlights and avoid crushing gold detail.
     mean_luma = ImageStat.Stat(im.convert("L")).mean[0]
-    if mean_luma < 88:
-        im = ImageEnhance.Brightness(im).enhance(1.24)
-    elif mean_luma < 112:
-        im = ImageEnhance.Brightness(im).enhance(1.12)
-    im = ImageEnhance.Contrast(im).enhance(1.08)
+    # Keep bullion detail visible on dark source photographs after vertical cropping.
+    if mean_luma < 65:
+        im = ImageEnhance.Brightness(im).enhance(1.58)
+    elif mean_luma < 82:
+        im = ImageEnhance.Brightness(im).enhance(1.42)
+    elif mean_luma < 100:
+        im = ImageEnhance.Brightness(im).enhance(1.28)
+    elif mean_luma < 122:
+        im = ImageEnhance.Brightness(im).enhance(1.16)
+    im = ImageEnhance.Contrast(im).enhance(1.06)
     # Gentle lower-third gradient keeps captions legible without covering the subject.
     from PIL import ImageDraw
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
