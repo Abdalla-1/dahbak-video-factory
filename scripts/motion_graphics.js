@@ -113,7 +113,7 @@ const addText = (layer, from, to, x, y, label, size = 44, color = "H0000D7FF") =
 const addRail = (from, to, y, label, delay = 0) => {
   const x = 250, w = 580, h = 58;
   // Opaque deep-bronze capsule with a crisp gold outline: no moving line behind text.
-  const back = \`{\\an7\\pos(\${x},\${y})\\fad(180,150)\\bord2\\shad5\\1c&H00120D08&\\3c&H0000CFFF&\\p1}m 18 0 l \${w-18} 0 b \${w} 0 \${w} \${h} \${w-18} \${h} l 18 \${h} b 0 \${h} 0 0 18 0{\\p0}\`;
+  const back = "{\\an7\\pos(" + x + "," + y + ")\\fad(180,150)\\bord2\\shad5\\1c&H00120D08&\\3c&H0000CFFF&\\p1}m 18 0 l " + (w-18) + " 0 b " + w + " 0 " + w + " " + h + " " + (w-18) + " " + h + " l 18 " + h + " b 0 " + h + " 0 0 18 0{\\p0}";
   events.push(event(1, Math.min(to,from+delay), to, back));
   addText(3, Math.min(to,from+delay+0.1), to, 540, y+29, label, 46, "H00FFFFFF");
 };
