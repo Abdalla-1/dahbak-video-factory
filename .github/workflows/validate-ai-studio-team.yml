@@ -6,6 +6,7 @@ on:
       - feature/ai-studio-team
     paths:
       - "agents/**"
+      - "scripts/import-approved-master.sh"
       - ".agents/skills/**"
       - ".github/workflows/validate-ai-studio-team.yml"
   workflow_dispatch:
