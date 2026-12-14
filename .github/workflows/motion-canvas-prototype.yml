@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     defaults:
       run:
@@ -31,7 +31,7 @@ jobs:
       - name: Build prototype
         run: npm run build
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
       - name: Capture mobile and vertical preview screenshots
         run: npm run preview:screenshots
       - name: Upload visual review evidence
