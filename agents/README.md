@@ -17,9 +17,15 @@ Upstream metadata identifies Google Gemini as author origin, version 1.0.0,
 and Apache-2.0 as the declared license.
 
 ## Video QA standard
-Use [VIDEO_QA_STANDARD.md](VIDEO_QA_STANDARD.md) for the 100-point editorial scorecard, severity definitions, and timestamped evidence rules. Run the free technical preflight with `python3 scripts/video_qa_preflight.py input.mp4 --out qa-report`; it requires FFmpeg/FFprobe and does not claim to judge creative quality. Record each review in [video-qa-report.md](templates/video-qa-report.md).
+Use [VIDEO_QA_STANDARD.md](VIDEO_QA_STANDARD.md) for the 100-point editorial scorecard, severity definitions, and timestamped evidence rules. Run the free technical preflight with `python3 scripts/video_qa_preflight.py input.mp4 --out qa-report`; it requires FFmpeg/FFprobe and does not claim to judge creative quality.
 
-For an AI-assisted visual/audio review, use [multimodal-review-prompt.md](templates/multimodal-review-prompt.md) with the actual rendered MP4 and its audio. The reviewer must watch/listen to the asset, cite timestamped evidence, and mark unavailable checks as not_checked. This prompt is a reusable review protocol, not an executing AI agent. A green CI check is not video approval.
+For an AI-assisted visual/audio review, use [multimodal-review-prompt.md](templates/multimodal-review-prompt.md) with the actual rendered MP4 and its audio. The reviewer must watch/listen to the asset, cite timestamped evidence, and mark unavailable checks as `not_checked`. This prompt is a reusable review protocol, not an executing AI agent. A green CI check is not video approval.
+
+Store the machine-readable result as JSON using [video-qa-report.schema.json](templates/video-qa-report.schema.json). Validate it with:
+```bash
+python3 scripts/validate_video_qa_report.py qa-report.json
+```
+Run the validator's built-in positive/negative tests with `python3 scripts/validate_video_qa_report.py --self-test`. It checks score totals, timestamp ranges, finding evidence, severity/decision consistency, and prevents QA from marking human release approval as complete.
 
 ## How to use
 A compatible cloud agent runner (for example, a configured Codex multi-agent workflow) can load one role file per task. Start with the producer, then delegate independent research and visual review. Never imply that a role ran unless an execution log and deliverable exist.
