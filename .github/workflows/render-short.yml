@@ -47,7 +47,7 @@ jobs:
           curl -fL --retry 3 "$base/Fine_gold_bar.jpg" -o content/shorts/karat-24-vs-21/images/scene_02.jpg
           curl -fL --retry 3 "https://upload.wikimedia.org/wikipedia/commons/1/1b/Gold_shop_in_Marakesh.jpg" -o content/shorts/karat-24-vs-21/images/scene_03.jpg
           curl -fL --retry 3 "$base/Weighing_gold.jpg" -o content/shorts/karat-24-vs-21/images/scene_04.jpg
-          curl -fL --retry 3 "$base/Scales_for_weighing_gold_(26175943152).jpg" -o content/shorts/karat-24-vs-21/images/scene_05.jpg
+          curl -fL --retry 3 "https://upload.wikimedia.org/wikipedia/commons/e/ec/Electronic_scales.jpg" -o content/shorts/karat-24-vs-21/images/scene_05.jpg
           curl -fL --retry 3 "$base/Gold_bullion_1.jpg" -o content/shorts/karat-24-vs-21/images/scene_06.jpg
           for image in content/shorts/karat-24-vs-21/images/scene_*.jpg; do
             test -s "$image"
