@@ -7,6 +7,7 @@ on:
     paths:
       - "agents/**"
       - "scripts/import-approved-master.sh"
+      - "scripts/video_qa_preflight.py"
       - ".agents/skills/**"
       - ".github/workflows/validate-ai-studio-team.yml"
   workflow_dispatch:
@@ -34,6 +35,9 @@ jobs:
             agents/pilots/karat-24-vs-21/approved-video-manifest.md
             agents/pilots/karat-24-vs-21/production-integration.md
             scripts/import-approved-master.sh
+            scripts/video_qa_preflight.py
+            agents/VIDEO_QA_STANDARD.md
+            agents/templates/video-qa-report.md
             agents/ORCHESTRATION.md
             agents/roles/studio-producer.md
             agents/roles/gold-research-analyst.md
