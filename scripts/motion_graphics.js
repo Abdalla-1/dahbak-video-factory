@@ -112,7 +112,7 @@ scenes.forEach((scene, index) => {
 });
 
 
-// Scene-specific editorial callouts: animated chips and comparison rails.
+// Paragraph-specific editorial callouts: every spoken beat gets a purposeful graphic.
 const addText = (layer, from, to, x, y, label, size = 44, color = "H0000D7FF") => {
   const safe = label.replace(/[{}\\]/g, "");
   const line = `{\\an5\\pos(${x},${y})\\fad(220,180)\\bord4\\shad4\\fs${size}\\b1\\1c&${color}&\\3c&H00101420&\\fscx82\\fscy82\\t(0,360,\\fscx100\\fscy100)}${safe}`;
@@ -120,30 +120,34 @@ const addText = (layer, from, to, x, y, label, size = 44, color = "H0000D7FF") =
 };
 const addRail = (from, to, y, label, delay = 0) => {
   const x = 250, w = 580, h = 58;
-  // Opaque deep-bronze capsule with a crisp gold outline: no moving line behind text.
   const back = "{\\an7\\pos(" + x + "," + y + ")\\fad(180,150)\\bord2\\shad5\\1c&H00120D08&\\3c&H0000CFFF&\\p1}m 18 0 l " + (w-18) + " 0 b " + w + " 0 " + w + " " + h + " " + (w-18) + " " + h + " l 18 " + h + " b 0 " + h + " 0 0 18 0{\\p0}";
   events.push(event(1, Math.min(to,from+delay), to, back));
-  addText(3, Math.min(to,from+delay+0.1), to, 540, y+29, label, 46, "H00FFFFFF");
+  addText(3, Math.min(to,from+delay+0.1), to, 540, y+29, label, 43, "H00FFFFFF");
 };
 scenes.forEach((scene) => {
   const from = Math.max(0, Number(scene.start));
   const to = Math.min(duration, Number(scene.end));
   const title = String(scene.graphic_title || "");
-  if (title.includes("عيار ٢٤ أنقى")) {
-  } else if (title.includes("عيار ٢١")) {
-  } else if (title.includes("هدفك حفظ قيمة")) {
-    addText(3, from+0.2, to, 540, 660, "احسب تكلفة الشراء والبيع", 48, "H0000D7FF");
-    addRail(from, to, 790, "سعر الجرام", 0.35);
-    addRail(from, to, 875, "المصنعية", 0.62);
-    addRail(from, to, 960, "إعادة البيع", 0.89);
-  } else if (title.includes("قارن قبل")) {
-    addRail(from, to, 700, "سعر الجرام", 0.15);
-    addRail(from, to, 805, "المصنعية", 0.38);
-    addRail(from, to, 910, "سعر إعادة البيع", 0.61);
-  } else if (title.includes("قبل ما تدفع")) {
-    addText(3, from+0.18, to, 540, 700, "السؤال الأهم قبل الشراء", 44);
-    const question = `{\\an5\\pos(540,860)\\fad(180,160)\\bord8\\shad7\\blur1\\fs76\\b1\\1c&H0000D7FF&\\3c&H00101420&\\fscx78\\fscy78\\t(0,480,\\fscx100\\fscy100)}هتبيع بكام؟`;
-    events.push(event(4, from+0.38, to, question));
+  if (title.includes("مش كل الحالات") || title.includes("الاختيار حسب")) {
+    addText(3, from+0.12, to, 540, 660, "مش كل رقم أعلى = اختيار أفضل", 43);
+    addRail(from,to,790,"24K | نقاء أعلى",0.22); addRail(from,to,875,"21K | استخدام مختلف",0.48);
+  } else if (title.includes("عيار ٢٤ أنقى") || title.includes("سبائك وادخار")) {
+    addText(3,from+0.12,to,540,660,"نقاء الذهب الخالص",48);
+    addRail(from,to,790,"سبائك 24 قيراط",0.22); addRail(from,to,875,"للاحتفاظ والادخار",0.48);
+    addText(4,from+0.55,to,540,1010,"999.9",82);
+  } else if (title.includes("عيار ٢١ الأشهر") || title.includes("المشغولات المصرية")) {
+    addText(3,from+0.12,to,540,660,"اختيار شائع للمشغولات",46);
+    addRail(from,to,790,"عيار 21 قيراط",0.22); addRail(from,to,875,"صلابة نسبية أعلى",0.48);
+    addText(4,from+0.62,to,540,1010,"للاستخدام اليومي",48,"H00FFFFFF");
+  } else if (title.includes("هدفك حفظ قيمة") || title.includes("احسب التكلفة")) {
+    addText(3,from+0.12,to,540,660,"احسب تكلفة الشراء والبيع",48);
+    addRail(from,to,790,"سعر الجرام",0.2); addRail(from,to,875,"المصنعية",0.44); addRail(from,to,960,"إعادة البيع",0.68);
+  } else if (title.includes("قارن قبل") || title.includes("سعر الجرام")) {
+    addText(3,from+0.12,to,540,660,"٣ عناصر لازم تقارنها",46);
+    addRail(from,to,790,"سعر الجرام",0.2); addRail(from,to,875,"المصنعية أو تكلفة الشراء",0.44); addRail(from,to,960,"سعر إعادة البيع",0.68);
+  } else if (title.includes("قبل ما تدفع") || title.includes("هتبيع بكام")) {
+    addText(3,from+0.12,to,540,700,"السؤال الأهم قبل الشراء",44);
+    addText(4,from+0.32,to,540,870,"هتبيع بكام؟",80);
   }
 });
 
