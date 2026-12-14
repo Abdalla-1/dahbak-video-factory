@@ -61,6 +61,7 @@ jobs:
           download_if_missing "$base/Fine_gold_bar.jpg" content/shorts/karat-24-vs-21/images/scene_02.jpg
           download_if_missing "https://upload.wikimedia.org/wikipedia/commons/1/1b/Gold_shop_in_Marakesh.jpg" content/shorts/karat-24-vs-21/images/scene_03.jpg
           download_if_missing "$base/Weighing_gold.jpg" content/shorts/karat-24-vs-21/images/scene_04.jpg
+          download_if_missing "https://upload.wikimedia.org/wikipedia/commons/e/ec/Electronic_scales.jpg" content/shorts/karat-24-vs-21/images/scene_05.jpg
           download_if_missing "$base/Gold_bullion_1.jpg" content/shorts/karat-24-vs-21/images/scene_06.jpg
           for image in content/shorts/karat-24-vs-21/images/scene_*.jpg; do
             test -s "$image"
