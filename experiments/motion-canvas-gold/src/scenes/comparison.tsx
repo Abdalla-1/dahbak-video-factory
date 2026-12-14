@@ -16,6 +16,7 @@ export default makeScene2D(function* (view) {
   const pct24 = createRef<Txt>();
   const pct21 = createRef<Txt>();
   const footer = createRef<Txt>();
+  const qualifier = createRef<Txt>();
   const divider = createRef<Line>();
 
   view.add(
@@ -43,7 +44,8 @@ export default makeScene2D(function* (view) {
         <Rect ref={bar21} x={0} y={48} width={0} height={28} radius={14} fill="#B9C4D4"/>
         <Txt ref={pct21} text="٨٧٫٥٪" fontFamily="Noto Sans Arabic" fontSize={52} fontWeight={800} fill="#FFFFFF" y={125} opacity={0}/>
       </Rect>
-      <Txt ref={footer} text="اختار حسب هدفك وتكلفة الشراء والبيع" fontFamily="Noto Sans Arabic" fontSize={38} fill="#F4D27A" y={760} opacity={0}/>
+      <Txt ref={footer} text="اختار حسب هدفك وتكلفة الشراء والبيع" fontFamily="Noto Sans Arabic" fontSize={38} fill="#F4D27A" y={735} opacity={0}/>
+      <Txt ref={qualifier} text="النسب الشائعة وقد تختلف حسب الدمغة والمنتج" fontFamily="Noto Sans Arabic" fontSize={27} fill="#AEB7C6" y={820} opacity={0}/>
     </>
   );
 
@@ -77,6 +79,6 @@ export default makeScene2D(function* (view) {
   );
   yield* all(bar24().width(690, 0.9), pct24().opacity(1, 0.5));
   yield* all(bar21().width(604, 0.9), pct21().opacity(1, 0.5));
-  yield* footer().opacity(1, 0.55);
+  yield* all(footer().opacity(1, 0.55), qualifier().opacity(1, 0.65));
   yield* waitFor(2.0);
 });

@@ -1,6 +1,6 @@
 # Motion Canvas design review — Gemini Frontend Design
 
-Status: experimental MP4 rendered and inspected; title/subtitle collision corrected; Arabic font bundled. Physical-device QA and content-context review remain pending.
+Status: experimental MP4 rendered and inspected; title/subtitle collision corrected; Arabic font bundled; a visible fineness/hallmark qualifier added. Physical-device QA remains pending.
 
 ## Scope
 - Reviewed `src/scenes/comparison.tsx`, `index.html`, `package.json`, and the browser-preview workflow.
@@ -25,9 +25,9 @@ The CI browser was configured to 1080×1920 at 30 fps, the timeline was moved to
 - [x] Inspect a browser final-frame screenshot after the title spacing fix.
 - [x] Confirm both cards, both bars, both percentages, and footer are visible at the end of the animation.
 - [x] Bundle Arabic font weights and verify they load in Chromium.
-- [x] Render a real 1080×1920, 30 fps MP4; inspected first, middle, and final frames from CI artifact (6.03 seconds, H.264).
-- [ ] Check title/card/footer safe areas and readability on a real 390×844 phone.
-- [ ] Add/verify a small contextual qualifier that 99.9% and 87.5% are common fineness representations, not a universal guarantee for every product or hallmark.
+- [x] Render a real 1080×1920, 30 fps MP4; inspected opening, comparison, and final frames from CI artifact (7.07 seconds, H.264).
+- [ ] Check title/card/footer/qualifier safe areas and readability on a real 390×844 phone.
+- [x] Add a visible contextual qualifier that the shown percentages are common representations and may vary by hallmark/product.
 - [x] Keep this prototype isolated; it is not approved for production or publishing.
 
 ## What the CI proves
