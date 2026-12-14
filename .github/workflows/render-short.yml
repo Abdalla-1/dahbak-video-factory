@@ -1,4 +1,5 @@
 name: Render approved YouTube Short
+# Re-run after Arabic caption alignment correction
 
 on:
   push:
