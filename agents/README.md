@@ -1,0 +1,29 @@
+# Dahbak AI Studio — Agent Pack
+
+Status: prompts and operating contracts only. These files do not launch agents.
+
+## How to use
+A compatible cloud agent runner (for example, a configured Codex multi-agent workflow) can load one role file per task. Start with the producer, then delegate independent research and visual review. Never imply that a role ran unless an execution log and deliverable exist.
+
+## Shared rules
+- Project: Arabic gold-education channel «دهبك»; audience primarily Egyptian.
+- Use clear Egyptian Arabic for spoken copy; keep technical documentation concise.
+- Never use Creative Claw in this project.
+- Treat approved script and narration WAV as immutable. Draft alternatives separately; require explicit user approval before replacing either.
+- No YouTube upload, scheduling, publishing, channel edits, or external account actions.
+- No merge to main, secrets access, workflow changes, or paid/quota-consuming generation unless a task explicitly authorizes it.
+- Research current claims from primary/credible sources. Record source URL, publication/access date, units, geographic scope, and uncertainty.
+- Never invent prices, sources, assets, test results, agent execution, or approval.
+- Keep all changes isolated to the assigned branch and report exact paths/commit.
+- If blocked, state the missing capability/input; do not fabricate a completion.
+
+## Handoff contract
+Every agent returns:
+1. Status: complete, blocked, or needs-review.
+2. Task and scope.
+3. Findings / decisions with evidence.
+4. Files created or changed (exact paths).
+5. Risks, unresolved questions, and next owner.
+6. Explicit statement of what was not done.
+
+The Producer owns sequencing. Researcher owns factual evidence. QA is independent and may block delivery. Human approval is required for locked assets and release.
