@@ -42,6 +42,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: .github/workflows/render-short.yml
+      - name: Restore verified gold photo cache
+        uses: actions/cache@v4
+        with:
+          path: content/shorts/karat-24-vs-21/images
+          key: dahbak-gold-photos-v1
       - name: Install Arabic speech recognition
         run: python -m pip install --upgrade faster-whisper
       - name: Download verified Wikimedia gold photographs
@@ -49,12 +56,12 @@ jobs:
           set -euo pipefail
           mkdir -p content/shorts/karat-24-vs-21/images
           base="https://commons.wikimedia.org/wiki/Special:FilePath"
-          curl -fL --retry 3 "$base/Gold_bullion_bars.jpg" -o content/shorts/karat-24-vs-21/images/scene_01.jpg
-          curl -fL --retry 3 "$base/Fine_gold_bar.jpg" -o content/shorts/karat-24-vs-21/images/scene_02.jpg
-          curl -fL --retry 3 "https://upload.wikimedia.org/wikipedia/commons/1/1b/Gold_shop_in_Marakesh.jpg" -o content/shorts/karat-24-vs-21/images/scene_03.jpg
-          curl -fL --retry 3 "$base/Weighing_gold.jpg" -o content/shorts/karat-24-vs-21/images/scene_04.jpg
-          curl -fL --retry 3 "https://upload.wikimedia.org/wikipedia/commons/e/ec/Electronic_scales.jpg" -o content/shorts/karat-24-vs-21/images/scene_05.jpg
-          curl -fL --retry 3 "$base/Gold_bullion_1.jpg" -o content/shorts/karat-24-vs-21/images/scene_06.jpg
+          download_if_missing() { test -s "$2" || curl -fL --retry 3 "$1" -o "$2"; }
+          download_if_missing "$base/Gold_bullion_bars.jpg" content/shorts/karat-24-vs-21/images/scene_01.jpg
+          download_if_missing "$base/Fine_gold_bar.jpg" content/shorts/karat-24-vs-21/images/scene_02.jpg
+          download_if_missing "https://upload.wikimedia.org/wikipedia/commons/1/1b/Gold_shop_in_Marakesh.jpg" content/shorts/karat-24-vs-21/images/scene_03.jpg
+          download_if_missing "$base/Weighing_gold.jpg" content/shorts/karat-24-vs-21/images/scene_04.jpg
+          download_if_missing "$base/Gold_bullion_1.jpg" content/shorts/karat-24-vs-21/images/scene_06.jpg
           for image in content/shorts/karat-24-vs-21/images/scene_*.jpg; do
             test -s "$image"
             file "$image"
