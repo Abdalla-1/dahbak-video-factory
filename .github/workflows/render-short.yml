@@ -1,4 +1,5 @@
 name: Render approved YouTube Short
+# Trigger a fresh render after the Arabic word-tokenizer fix
 # Re-run after Arabic caption alignment correction
 
 on:
