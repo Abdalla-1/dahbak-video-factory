@@ -161,7 +161,7 @@ scenes.forEach((scene) => {
   const sub = "{\\an5\\pos(540,790)\\fad(220,150)\\bord4\\shad4\\fs54\\b1\\1c&H00FFFFFF&\\3c&H00101420&}خليك فاهم قبل ما تشتري";
   const button = "{\\an7\\pos(270,930)\\fad(170,140)\\bord3\\shad7\\1c&H0000BFFF&\\3c&H0000D7FF&\\p1}m 36 0 l 504 0 b 540 0 540 36 540 36 l 540 154 b 540 190 504 190 504 190 l 36 190 b 0 190 0 154 0 154 l 0 36 b 0 0 36 0 36 0{\\p0}";
   const buttonText = "{\\an5\\pos(540,1026)\\fad(220,120)\\bord4\\shad4\\fs72\\b1\\1c&H00100A04&\\3c&H00100A04&}اشترك الآن";
-  const bell = "{\\an5\\pos(540,1215)\\fad(220,140)\\bord3\\shad4\\fs43\\b1\\1c&H00FFFFFF&\\3c&H00101420&}وفعّل الجرس 🔔";
+  const bell = "{\\an5\\pos(540,1215)\\fad(220,140)\\bord3\\shad4\\fs43\\b1\\1c&H00FFFFFF&\\3c&H00101420&}وفعّل جرس التنبيهات";
   const footer = "{\\an5\\pos(540,1425)\\fad(240,160)\\bord3\\shad3\\fs34\\b1\\1c&H0000D7FF&\\3c&H00101420&}معلومة صح… وقرار أذكى";
   events.push(event(10, from+0.12, to, logoGlow));
   events.push(event(11, from+0.12, to, logo));
