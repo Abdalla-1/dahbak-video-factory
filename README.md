@@ -4,7 +4,7 @@ A manually triggered production pipeline for Arabic YouTube Shorts.
 
 ## AI studio team
 
-See [docs/AI_STUDIO_TEAM.md](docs/AI_STUDIO_TEAM.md) for the proposed specialist-agent roles, handoffs, quality gates, and controlled adoption plan. This is a governance/design baseline; it does not mean autonomous agents are already running.
+See [docs/AI_STUDIO_TEAM.md](docs/AI_STUDIO_TEAM.md) for the team model and governance. The detailed [agent role pack](agents/README.md) and [cloud orchestration runbook](agents/ORCHESTRATION.md) define prompts, handoffs, and safe execution requirements. These are configuration documents; they do not mean autonomous agents are already running.
 
 ## Production contract
 
