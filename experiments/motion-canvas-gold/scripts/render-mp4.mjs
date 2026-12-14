@@ -64,11 +64,11 @@ try {
   if (!/Video\s*\(FFmpeg\)/i.test(selectedExporter || '')) throw new Error('FFmpeg exporter selection did not persist: ' + selectedExporter);
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(button => {
     const rect = button.getBoundingClientRect();
-    return button.textContent.trim().replace(/\\s+/g, ' ') === 'RENDER' && rect.width > 0 && rect.height > 0;
+    return (button.innerText || '').trim().replace(/\\s+/g, ' ') === 'RENDER' && rect.width > 0 && rect.height > 0;
   }), {timeout: 30000});
   const renderButtons = await page.locator('button').evaluateAll(nodes => nodes.map((button, index) => {
     const rect = button.getBoundingClientRect();
-    return {index, text: button.textContent.trim().replace(/\\s+/g, ' '), visible: rect.width > 0 && rect.height > 0, disabled: button.disabled, html: button.outerHTML.slice(0, 500)};
+    return {index, text: (button.innerText || '').trim().replace(/\\s+/g, ' '), visible: rect.width > 0 && rect.height > 0, disabled: button.disabled, html: button.outerHTML.slice(0, 500)};
   }));
   const renderButtonInfo = renderButtons.find(button => button.text === 'RENDER' && button.visible && !button.disabled);
   if (!renderButtonInfo) throw new Error('Visible enabled RENDER button not found. Buttons: ' + JSON.stringify(renderButtons));
