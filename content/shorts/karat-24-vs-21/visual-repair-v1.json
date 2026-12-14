@@ -25,10 +25,10 @@
         10.85,
         14.5
       ],
-      "action": "REPLACE_TRANSITION_AND_IMAGE",
+      "action": "VERIFY_TRANSITION_IN_MOTION_BEFORE_CHANGING",
       "asset": "images/repair/scene-04-bullion-clean.jpg",
-      "visual": "One realistic investment gold bar on a precision scale, neutral dark studio, no visible stamps or lettering, portrait 9:16, subject in lower half, clean dark negative space above.",
-      "transition": "Use a clean full-frame cut or a single-direction wipe; never leave a vertical strip of the previous shot."
+      "visual": "Retain the current transition if the 0.32-second wipe completes cleanly; if a residual strip remains after the transition, replace only this boundary with a simple fade. Keep the clean bullion image direction.",
+      "transition": "Review the complete moving interval; current renderer uses wipeleft for 0.32 seconds. Do not label a single mid-wipe frame as a defect."
     },
     {
       "id": "VIS-02",
