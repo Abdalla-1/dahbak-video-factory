@@ -106,8 +106,6 @@ def transcribe_words(audio_path):
                     a, b, _ = words[j1 + offset]
                     aligned[i1 + offset] = (a, b, expected_words[i1 + offset])
                 continue
-            if tag == "delete":
-                continue
             source_block = words[j1:j2]
             if not source_block:
                 left = next((aligned[k][1] for k in range(i1 - 1, -1, -1) if aligned[k]), 0.0)
