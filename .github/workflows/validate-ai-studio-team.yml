@@ -8,6 +8,7 @@ on:
       - "agents/**"
       - "scripts/import-approved-master.sh"
       - "scripts/video_qa_preflight.py"
+      - "scripts/validate_video_qa_report.py"
       - ".agents/skills/**"
       - ".github/workflows/validate-ai-studio-team.yml"
   workflow_dispatch:
@@ -36,8 +37,10 @@ jobs:
             agents/pilots/karat-24-vs-21/production-integration.md
             scripts/import-approved-master.sh
             scripts/video_qa_preflight.py
+            scripts/validate_video_qa_report.py
             agents/VIDEO_QA_STANDARD.md
             agents/templates/video-qa-report.md
+            agents/templates/video-qa-report.schema.json
             agents/templates/multimodal-review-prompt.md
             agents/ORCHESTRATION.md
             agents/roles/studio-producer.md
@@ -60,4 +63,7 @@ jobs:
           grep -qi "No YouTube upload" agents/README.md
           grep -qi "approved script" agents/README.md
           grep -qi "not_checked" agents/templates/multimodal-review-prompt.md
-          echo "Agent pack, multimodal QA prompt, frontend skill, and safety contracts passed."
+          python3 -m py_compile scripts/video_qa_preflight.py scripts/validate_video_qa_report.py
+          python3 scripts/validate_video_qa_report.py --self-test
+          python3 -m json.tool agents/templates/video-qa-report.schema.json >/dev/null
+          echo "Agent pack, multimodal QA, report schema, validator, and safety contracts passed."
