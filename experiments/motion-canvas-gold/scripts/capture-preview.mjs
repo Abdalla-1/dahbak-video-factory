@@ -41,7 +41,7 @@ try {
   const settingsAfter = await numeric.evaluateAll(nodes => nodes.map(node => node.value));
   const playButton = page.locator('button[title^="Play"]');
   if (await playButton.count()) await playButton.first().click();
-  await page.waitForTimeout(1800);
+  await page.waitForTimeout(5500);
 
   const canvasInfo = await page.locator('canvas').evaluateAll(nodes => nodes.map(node => ({
     width: node.width, height: node.height,
