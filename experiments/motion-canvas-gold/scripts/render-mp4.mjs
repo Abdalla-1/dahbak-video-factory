@@ -62,8 +62,8 @@ try {
 
   const selectedExporter = await chosenSelect.locator('option:checked').textContent();
   if (!/Video\s*\(FFmpeg\)/i.test(selectedExporter || '')) throw new Error('FFmpeg exporter selection did not persist: ' + selectedExporter);
-  const renderButton = page.getByRole('button', {name: 'RENDER', exact: true});
-  if (await renderButton.count() !== 1) throw new Error('Render button not uniquely available.');
+  const renderButton = page.locator('button:visible').filter({hasText: /^RENDER$/}).first();
+  await renderButton.waitFor({state: 'visible', timeout: 15000});
   await renderButton.click();
   const deadline = Date.now() + 8 * 60 * 1000;
   let mp4Files = [];
