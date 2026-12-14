@@ -1,9 +1,11 @@
 import { chromium } from 'playwright';
+import ffmpegPath from 'ffmpeg-static';
 import { spawn } from 'node:child_process';
 import { mkdir, stat, writeFile, readdir } from 'node:fs/promises';
 import { createServer } from 'vite';
 const output = new URL('../output/', import.meta.url);
 await mkdir(output,{recursive:true});
+if (!ffmpegPath) throw new Error('ffmpeg-static did not provide a platform binary.');
 const server=await createServer({server:{host:'127.0.0.1',port:4180,strictPort:true}});
 let browser;
 try{
@@ -14,7 +16,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:4180',{waitUntil:'networkidle'});
  await page.evaluate(()=>document.fonts.ready);
- await page.waitForFunction(()=>{const c=document.querySelector('#stage canvas');return c&&c.width>=1000&&c.height>=1800},{timeout:30000});
+ await page.waitForFunction(()=>{const c=document.querySelector('#stage canvas');return c&&c.width>=1000&&c.height>=1800},null,{timeout:30000});
  await page.screenshot({path:new URL('frame-opening.png',output).pathname});
  await page.waitForTimeout(3500);
  await page.screenshot({path:new URL('frame-middle.png',output).pathname});
@@ -25,10 +27,10 @@ try{
  const files=await readdir(output); const webm=files.find(x=>x.endsWith('.webm'));
  if(!webm) throw new Error('No browser WebM recording was produced.');
  const target=new URL('dahbak-3d-gold-ingot.mp4',output).pathname;
- await new Promise((resolve,reject)=>{const p=spawn('ffmpeg',['-y','-i',new URL(webm,output).pathname,'-an','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',target],{stdio:'inherit'});p.on('error',reject);p.on('close',c=>c===0?resolve():reject(new Error('ffmpeg exit '+c)));});
+ await new Promise((resolve,reject)=>{const p=spawn(ffmpegPath,['-y','-i',new URL(webm,output).pathname,'-an','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',target],{stdio:'inherit'});p.on('error',reject);p.on('close',c=>c===0?resolve():reject(new Error('ffmpeg exit '+c)));});
  const file=await stat(target);
  if(file.size<30000) throw new Error('MP4 output is unexpectedly small.');
  if(errors.length) throw new Error('Browser errors: '+errors.join(' | '));
- await writeFile(new URL('render-report.json',output),JSON.stringify({status:'RENDERED',renderer:'Three.js + Playwright + FFmpeg',resolution:'1080x1920',duration_seconds:8,format:'H.264 MP4',audio:'none - visual prototype only',screenshots:['frame-opening.png','frame-middle.png','frame-ending.png'],mp4_bytes:file.size,browser_errors:errors},null,2));
+ await writeFile(new URL('render-report.json',output),JSON.stringify({status:'RENDERED',renderer:'Three.js + Playwright + ffmpeg-static',resolution:'1080x1920',duration_seconds:8,format:'H.264 MP4',audio:'none - visual prototype only',screenshots:['frame-opening.png','frame-middle.png','frame-ending.png'],mp4_bytes:file.size,browser_errors:errors},null,2));
  console.log('Rendered silent vertical MP4:',file.size,'bytes');
 }finally{if(browser)await browser.close();await server.close();}
