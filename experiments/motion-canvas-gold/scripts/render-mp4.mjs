@@ -62,9 +62,9 @@ try {
 
   const selectedExporter = await chosenSelect.locator('option:checked').textContent();
   if (!/Video\s*\(FFmpeg\)/i.test(selectedExporter || '')) throw new Error('FFmpeg exporter selection did not persist: ' + selectedExporter);
-  const renderButton = page.locator('button:visible').filter({hasText: /^RENDER$/}).first();
-  await renderButton.waitFor({state: 'visible', timeout: 15000});
-  await renderButton.click();
+  const renderControl = page.getByText('RENDER', {exact: true}).first();
+  await renderControl.waitFor({state: 'visible', timeout: 15000});
+  await renderControl.click();
   const deadline = Date.now() + 8 * 60 * 1000;
   let mp4Files = [];
   let completed = false;
