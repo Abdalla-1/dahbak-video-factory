@@ -66,12 +66,12 @@ scenes.forEach((scene) => {
 // This is a visual hook only; the approved narration and timing remain untouched.
 if (scenes.length && Number(scenes[0].start) === 0) {
   const from = 0.22, to = Math.min(duration, 2.65);
-  const plate = (x, y) => "{\\\\an7\\\\move(" + (x+24) + "," + y + "," + x + "," + y + ",0,420)\\\\fad(120,180)\\\\bord3\\\\shad5\\\\blur0.4\\\\1c&H00140E08&\\\\3c&H0000CFFF&\\\\p1}m 22 0 l 178 0 b 200 0 200 76 178 76 l 22 76 b 0 76 0 0 22 0{\\\\p0}";
+  const plate = (x, y) => "{\\an7\\move(" + (x+24) + "," + y + "," + x + "," + y + ",0,420)\\fad(120,180)\\bord3\\shad5\\blur0.4\\1c&H00140E08&\\3c&H0000CFFF&\\p1}m 22 0 l 178 0 b 200 0 200 76 178 76 l 22 76 b 0 76 0 0 22 0{\\p0}";
   const leftPlate = plate(300, 675);
   const rightPlate = plate(580, 675);
-  const leftLabel = "{\\\\an5\\\\move(424,713,400,713,0,420)\\\\fad(180,160)\\\\bord4\\\\shad4\\\\fs48\\\\b1\\\\1c&H0000D7FF&\\\\3c&H00101420&}24K";
-  const rightLabel = "{\\\\an5\\\\move(656,713,680,713,0,420)\\\\fad(180,160)\\\\bord4\\\\shad4\\\\fs48\\\\b1\\\\1c&H00FFFFFF&\\\\3c&H00101420&}21K";
-  const versus = "{\\\\an5\\\\pos(540,713)\\\\fad(240,180)\\\\bord3\\\\shad3\\\\fs28\\\\b1\\\\1c&H0000CFFF&\\\\3c&H00101420&}VS";
+  const leftLabel = "{\\an5\\move(424,713,400,713,0,420)\\fad(180,160)\\bord4\\shad4\\fs48\\b1\\1c&H0000D7FF&\\3c&H00101420&}24K";
+  const rightLabel = "{\\an5\\move(656,713,680,713,0,420)\\fad(180,160)\\bord4\\shad4\\fs48\\b1\\1c&H00FFFFFF&\\3c&H00101420&}21K";
+  const versus = "{\\an5\\pos(540,713)\\fad(240,180)\\bord3\\shad3\\fs28\\b1\\1c&H0000CFFF&\\3c&H00101420&}VS";
   events.push(event(1, from, to, leftPlate));
   events.push(event(1, from, to, rightPlate));
   events.push(event(3, from+0.12, to, leftLabel));
