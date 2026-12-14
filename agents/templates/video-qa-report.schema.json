@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dahbak Video QA Report",
+  "type": "object",
+  "required": ["video", "duration_seconds", "decision", "total_score", "scorecard", "findings", "checks_not_performed", "human_release_approval"],
+  "properties": {
+    "video": {"type": "string", "minLength": 1},
+    "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "decision": {"enum": ["BLOCKED", "REVISE", "PASS WITH NOTES", "PASS"]},
+    "total_score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "scorecard": {
+      "type": "object",
+      "required": ["speech_visual_match", "arabic_typography", "audio_captions_timing", "visual_quality_variety", "motion_pacing", "factual_accuracy_trust", "cta_retention", "technical_integrity"],
+      "properties": {
+        "speech_visual_match": {"$ref": "#/$defs/score20"},
+        "arabic_typography": {"$ref": "#/$defs/score15"},
+        "audio_captions_timing": {"$ref": "#/$defs/score15"},
+        "visual_quality_variety": {"$ref": "#/$defs/score15"},
+        "motion_pacing": {"$ref": "#/$defs/score10"},
+        "factual_accuracy_trust": {"$ref": "#/$defs/score15"},
+        "cta_retention": {"$ref": "#/$defs/score5"},
+        "technical_integrity": {"$ref": "#/$defs/score5"}
+      },
+      "additionalProperties": false
+    },
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "checks_not_performed": {"type": "array", "items": {"type": "string"}},
+    "human_release_approval": {"const": "pending"}
+  },
+  "$defs": {
+    "score20": {"type": "integer", "minimum": 0, "maximum": 20},
+    "score15": {"type": "integer", "minimum": 0, "maximum": 15},
+    "score10": {"type": "integer", "minimum": 0, "maximum": 10},
+    "score5": {"type": "integer", "minimum": 0, "maximum": 5},
+    "finding": {
+      "type": "object",
+      "required": ["id", "severity", "start_seconds", "end_seconds", "observed", "expected", "why_it_matters", "proposed_fix", "evidence", "confidence", "touches_locked_asset", "approval_required"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "severity": {"enum": ["BLOCKER", "MAJOR", "MINOR", "SUGGESTION"]},
+        "start_seconds": {"type": "number", "minimum": 0},
+        "end_seconds": {"type": "number", "minimum": 0},
+        "observed": {"type": "string", "minLength": 1},
+        "expected": {"type": "string", "minLength": 1},
+        "why_it_matters": {"type": "string", "minLength": 1},
+        "proposed_fix": {"type": "string", "minLength": 1},
+        "evidence": {"type": "string", "minLength": 1},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "touches_locked_asset": {"type": "boolean"},
+        "approval_required": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
