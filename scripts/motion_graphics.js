@@ -105,15 +105,15 @@ scenes.forEach((scene, index) => {
 
 
 // Scene-specific editorial callouts: animated chips and comparison rails.
-const addText = (layer, from, to, x, y, label, size = 34, color = "H00FFFFFF") => {
+const addText = (layer, from, to, x, y, label, size = 44, color = "H0000D7FF") => {
   const safe = label.replace(/[{}\\]/g, "");
-  const line = `{\\\\an5\\\\pos(${x},${y})\\\\fad(220,180)\\\\bord4\\\\shad4\\\\fs${size}\\\\b1\\\\1c&${color}&\\\\3c&H00101420&\\\\fscx82\\\\fscy82\\\\t(0,360,\\\\fscx100\\\\fscy100)}${safe}`;
+  const line = `{\\an5\\pos(${x},${y})\\fad(220,180)\\bord4\\shad4\\fs${size}\\b1\\1c&${color}&\\3c&H00101420&\\fscx82\\fscy82\\t(0,360,\\fscx100\\fscy100)}${safe}`;
   events.push(event(layer, from, to, line));
 };
 const addRail = (from, to, y, label, delay = 0) => {
   const x = 250, w = 580;
-  const back = `{\\\\an7\\\\pos(${x},${y})\\\\fad(180,150)\\\\bord1\\\\shad4\\\\1c&HAA151B24&\\\\3c&H7700BFFF&\\\\p1}m 18 0 l ${w-18} 0 b ${w} 0 ${w} 58 ${w-18} 58 l 18 58 b 0 58 0 0 18 0{\\\\p0}`;
-  const fill = `{\\\\an7\\\\move(${x+w-22},${y+25},${x+18},${y+25},0,560)\\\\fad(220,150)\\\\bord0\\\\shad0\\\\blur1\\\\1c&H0000BFFF&\\\\p1}m 0 0 l ${w-40} 0 l ${w-40} 8 l 0 8{\\\\p0}`;
+  const back = `{\\an7\\pos(${x},${y})\\fad(180,150)\\bord1\\shad4\\1c&HAA151B24&\\3c&H7700BFFF&\\p1}m 18 0 l ${w-18} 0 b ${w} 0 ${w} 58 ${w-18} 58 l 18 58 b 0 58 0 0 18 0{\\p0}`;
+  const fill = `{\\an7\\move(${x+w-22},${y+25},${x+18},${y+25},0,560)\\fad(220,150)\\bord0\\shad0\\blur1\\1c&H0000BFFF&\\p1}m 0 0 l ${w-40} 0 l ${w-40} 8 l 0 8{\\p0}`;
   events.push(event(1, Math.min(to, from+delay), to, back));
   events.push(event(2, Math.min(to, from+delay+0.08), Math.min(to, from+delay+0.85), fill));
   addText(3, Math.min(to, from+delay+0.1), to, 540, y+29, label, 32);
@@ -123,11 +123,11 @@ scenes.forEach((scene) => {
   const to = Math.min(duration, Number(scene.end));
   const title = String(scene.graphic_title || "");
   if (title.includes("عيار ٢٤ أنقى")) {
-    addText(3, from+0.25, to, 540, 700, "أنقى • مناسب للسبائك والادخار", 34, "H0000D7FF");
+    addText(3, from+0.25, to, 540, 700, "أنقى • مناسب للسبائك والادخار", 46, "H0000D7FF");
   } else if (title.includes("عيار ٢١")) {
-    addText(3, from+0.25, to, 540, 700, "أصلب نسبيًا • للمشغولات", 34, "H0000D7FF");
+    addText(3, from+0.25, to, 540, 700, "أصلب نسبيًا • للمشغولات", 46, "H0000D7FF");
   } else if (title.includes("هدفك حفظ قيمة")) {
-    addText(3, from+0.2, to, 540, 660, "احسب تكلفة الشراء والبيع", 36, "H0000D7FF");
+    addText(3, from+0.2, to, 540, 660, "احسب تكلفة الشراء والبيع", 48, "H0000D7FF");
     addRail(from, to, 790, "سعر الجرام", 0.35);
     addRail(from, to, 875, "المصنعية", 0.62);
     addRail(from, to, 960, "إعادة البيع", 0.89);
@@ -136,8 +136,8 @@ scenes.forEach((scene) => {
     addRail(from, to, 805, "المصنعية", 0.38);
     addRail(from, to, 910, "سعر إعادة البيع", 0.61);
   } else if (title.includes("قبل ما تدفع")) {
-    addText(3, from+0.18, to, 540, 700, "السؤال الأهم قبل الشراء", 34);
-    const question = `{\\\\an5\\\\pos(540,860)\\\\fad(180,160)\\\\bord8\\\\shad7\\\\blur1\\\\fs66\\\\b1\\\\1c&H0000D7FF&\\\\3c&H00101420&\\\\fscx78\\\\fscy78\\\\t(0,480,\\\\fscx100\\\\fscy100)}هتبيع بكام؟`;
+    addText(3, from+0.18, to, 540, 700, "السؤال الأهم قبل الشراء", 44);
+    const question = `{\\an5\\pos(540,860)\\fad(180,160)\\bord8\\shad7\\blur1\\fs76\\b1\\1c&H0000D7FF&\\3c&H00101420&\\fscx78\\fscy78\\t(0,480,\\fscx100\\fscy100)}هتبيع بكام؟`;
     events.push(event(4, from+0.38, to, question));
   }
 });
