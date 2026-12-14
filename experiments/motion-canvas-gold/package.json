@@ -6,7 +6,8 @@
     "serve": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview:screenshots": "node scripts/capture-preview.mjs",
-    "check:exporter": "node scripts/check-exporter.mjs"
+    "check:exporter": "node scripts/check-exporter.mjs",
+    "render:mp4": "node scripts/render-mp4.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-arabic": "5.3.1",
