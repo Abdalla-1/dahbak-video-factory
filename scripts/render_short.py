@@ -203,13 +203,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         title_text = (r"{\an5\move(540,370,540,330,0,420)\fad(180,120)\bord8\shad5\blur0.7\fs72\fscx88\fscy88\t(0,420,\fscx100\fscy100)\1c&H0000D7FF&\3c&H00101420&}" + "\u200f" + title)
         lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{title_text}")
         if subtitle:
-            sub_text = (r"{\an5\move(540,445,540,410,0,420)\fad(220,120)\bord6\shad4\fs44\1c&H00FFFFFF&\3c&H00101420&}" + "\u200f" + subtitle)
+            # Mobile-first supporting line: larger type, heavier outline and no tiny decorative rule.
+            sub_text = (r"{\\an5\\move(540,455,540,435,0,360)\\fad(180,120)\\bord9\\shad5\\blur0.25\\fs60\\b1\\1c&H00FFFFFF&\\3c&H00101420&}" + "\\u200f" + subtitle)
             lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{sub_text}")
-        accent = (r"{\an7\pos(330,485)\fad(180,180)\bord0\shad0\blur0.5\1c&H0000D7FF&\p1}m 0 0 l 420 0 l 420 6 l 0 6{\p0}")
-        lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{accent}")
-        # A restrained warm glint crosses the accent area once per scene.
-        glint = (r"{\an7\move(330,490,655,490,0,1150)\fad(260,260)\bord0\shad0\blur7\1c&H66D7FF&\p1}m 0 0 l 70 0 l 70 6 l 0 6{\p0}")
-        lines.append(f"Dialogue: 4,{ass_time(a)},{ass_time(min(b, a + 1.45))},Dahbak,,0,0,0,,{glint}")
 
     # Give the branded end card enough screen time and separate positioned
     # lines so Arabic text never collapses into one tiny horizontal sentence.
