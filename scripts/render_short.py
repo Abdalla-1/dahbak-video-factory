@@ -204,7 +204,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{title_text}")
         if subtitle:
             # Mobile-first supporting line: larger type, heavier outline and no tiny decorative rule.
-            sub_text = (r"{\\an5\\move(540,455,540,435,0,360)\\fad(180,120)\\bord9\\shad5\\blur0.25\\fs60\\b1\\1c&H00FFFFFF&\\3c&H00101420&}" + "\\u200f" + subtitle)
+            sub_text = (r"{\an5\move(540,455,540,435,0,360)\fad(180,120)\bord9\shad5\blur0.25\fs60\b1\1c&H00FFFFFF&\3c&H00101420&}" + "\u200f" + subtitle)
             lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{sub_text}")
 
     # Give the branded end card enough screen time and separate positioned
