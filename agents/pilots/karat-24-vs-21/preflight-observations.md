@@ -1,6 +1,8 @@
 # Human preflight observations — 24K vs 21K Short
 
 ## Scope and evidence
+
+The approved master asset is registered in [approved-video-manifest.md](./approved-video-manifest.md). The project manifest distinguishes the GitHub artifact archive digest from the SHA-256 of the extracted MP4.
 This is a preliminary inspection by the ChatGPT assistant, **not an agent execution and not a final QA verdict**.
 
 - Exact GitHub Actions artifact downloaded: artifact `16799025648`, run `49368418763`.
