@@ -80,9 +80,20 @@ def transcribe_words(audio_path):
         # Use the approved script's exact Arabic wording, while retaining the
         # word-level timestamps detected from the approved WAV. Whisper can
         # occasionally substitute a near-sounding word (e.g. ثانية/سنة).
-        expected_words = re.findall(r"[\u0621-\u064A0-9]+", expected)
+        # Tokenize the approved text through the same Unicode normalization
+        # used by the agreement check. NFKD separates Arabic diacritics and
+        # presentation forms; strip combining marks before extracting words.
+        normalized_expected = unicodedata.normalize("NFKD", expected)
+        normalized_expected = "".join(
+            ch for ch in normalized_expected if not unicodedata.combining(ch)
+        )
+        expected_words = re.findall(r"[\u0621-\u064A0-9]+", normalized_expected)
         if len(expected_words) != len(expected_tokens) or not recognized_tokens:
-            raise SystemExit("Could not safely align approved Arabic words to audio timestamps.")
+            raise SystemExit(
+                "Could not safely align approved Arabic words to audio timestamps "
+                f"(display={len(expected_words)}, normalized={len(expected_tokens)}, "
+                f"recognized={len(recognized_tokens)})."
+            )
         aligned = []
         for index, token in enumerate(expected_words):
             source_index = min(
