@@ -393,9 +393,9 @@ def main():
         clip_path = work_dir / f"scene_{index:02}.mp4"
         seconds = end - start
         frames = max(1, int(round(seconds * FPS)))
-        # Locked-off still photography: no zoompan or camera movement.
-        # Gold source photos are validated for uniqueness before this stage.
-        # All perceived motion comes from clean transitions and animated graphics.
+        # Cinematic Ken Burns motion: a restrained progressive push-in with a
+        # slight alternating drift, plus controlled contrast, color and detail.
+        # Each source remains a distinct documentary photograph.
         if fit_mode == "contain":
             # Preserve the complete product/scale photo; use a softly blurred,
             # darkened duplicate as the vertical fill rather than harsh bars.
@@ -406,7 +406,13 @@ def main():
                 "[fg]scale=1080:1920:force_original_aspect_ratio=decrease[front];"
                 "[back][front]overlay=(W-w)/2:(H-h)/2,"
                 + ("drawbox=x=18:y=520:w=iw-36:h=880:color=0xD7A928@0.92:t=4," if add_frame else "")
-                + "setsar=1,format=yuv420p"
+                + "zoompan=z='min(max(zoom,pzoom)+0.00035,1.08)':"
+                  "x='iw/2-(iw/zoom/2)+sin(on/48)*12':"
+                  "y='ih/2-(ih/zoom/2)+cos(on/60)*10':"
+                  "d=1:s=1080x1920:fps=30,"
+                  "eq=contrast=1.06:saturation=1.10:gamma=1.01,"
+                  "vignette=PI/5,unsharp=5:5:0.35:3:3:0.0,"
+                  "setsar=1,format=yuv420p"
             )
             video_filter_option = ["-filter_complex", vf]
         else:
@@ -416,7 +422,13 @@ def main():
                 + "crop=1280:2276,"
                 + (f"eq=brightness={brightness}:contrast=1.04:saturation=1.10," if abs(brightness) > 0.001 else "")
                 + "scale=1080:1920:flags=lanczos,"
-                + "setsar=1,format=yuv420p"
+                + "zoompan=z='min(max(zoom,pzoom)+0.0005,1.12)':"
+                  "x='iw/2-(iw/zoom/2)+sin(on/42)*24':"
+                  "y='ih/2-(ih/zoom/2)+cos(on/55)*18':"
+                  "d=1:s=1080x1920:fps=30,"
+                  "eq=contrast=1.08:saturation=1.14:gamma=1.015,"
+                  "vignette=PI/5,unsharp=5:5:0.45:3:3:0.0,"
+                  "setsar=1,format=yuv420p"
             )
             video_filter_option = ["-vf", vf]
         run([
