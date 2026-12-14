@@ -31,26 +31,7 @@ const events = [];
 const total = scenes.length;
 const barX = 118, barY = 112, barW = 126, barH = 9, gap = 14;
 
-// Six-part editorial progress rail, with the active segment glowing in gold.
-scenes.forEach((scene, index) => {
-  const start = Math.max(0, Number(scene.start));
-  const end = Math.min(duration, Number(scene.end));
-  const x = barX + index * (barW + gap);
-  const active = `{\\an7\\pos(${x},${barY})\\bord0\\shad0\\blur2\\1c&H003D3020&\\p1}m 0 0 l ${barW} 0 l ${barW} ${barH} l 0 ${barH}{\\p0}`;
-  const fill = `{\\an7\\pos(${x},${barY})\\bord0\\shad0\\blur1.4\\1c&H0000CFFF&\\p1}m 0 0 l ${barW} 0 l ${barW} ${barH} l 0 ${barH}{\\p0}`;
-  events.push(event(1, start, end, active));
-  events.push(event(2, start, end, fill));
-  const shine = `{\\an7\\move(${x-22},${barY+4},${x+barW+22},${barY+4},0,1050)\\fad(180,250)\\bord0\\shad0\\blur5\\1c&H88FFFFFF&\\p1}m 0 0 l 34 0 l 34 3 l 0 3{\\p0}`;
-  events.push(event(3, start, Math.min(end, start + 1.12), shine));
-});
-
-// A restrained corner counter reinforces sequence without competing with captions.
-scenes.forEach((scene, index) => {
-  const start = Math.max(0, Number(scene.start));
-  const end = Math.min(duration, Number(scene.end));
-  const counter = `{\\an9\\pos(958,158)\\fad(150,100)\\bord3\\shad2\\fs27\\1c&H00FFFFFF&\\3c&H00101420&}${String(index+1).padStart(2,"0")} / ${String(total).padStart(2,"0")}`;
-  events.push(event(2, start, end, counter));
-});
+// Removed scene counter and top progress rail for a cleaner mobile-first frame.
 
 // Consistent, discreet Dahbak brand signature in the safe upper-left area.
 scenes.forEach((scene) => {
