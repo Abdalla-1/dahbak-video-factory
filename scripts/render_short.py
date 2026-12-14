@@ -87,7 +87,8 @@ def transcribe_words(audio_path):
         normalized_expected = "".join(
             ch for ch in normalized_expected if not unicodedata.combining(ch)
         )
-        # The normalized tokens now match the agreement tokenizer exactly.\n        expected_words = re.findall(r"[\u0621-\u064A0-9]+", normalized_expected)
+        # The normalized tokens now match the agreement tokenizer exactly.
+        expected_words = re.findall(r"[\u0621-\u064A0-9]+", normalized_expected)
         if len(expected_words) != len(expected_tokens) or not recognized_tokens:
             raise SystemExit(
                 "Could not safely align approved Arabic words to audio timestamps "
