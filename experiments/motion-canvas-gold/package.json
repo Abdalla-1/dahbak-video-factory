@@ -5,7 +5,8 @@
   "scripts": {
     "serve": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview:screenshots": "node scripts/capture-preview.mjs"
+    "preview:screenshots": "node scripts/capture-preview.mjs",
+    "check:exporter": "node scripts/check-exporter.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-arabic": "5.3.1",
