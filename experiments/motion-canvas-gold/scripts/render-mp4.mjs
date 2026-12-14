@@ -49,18 +49,19 @@ try {
   await numeric.nth(5).fill('30'); await numeric.nth(5).press('Enter');
   await page.waitForTimeout(1000);
 
-  const exporterSelect = page.locator('select').filter({has: page.locator('option')});
+  const exporterSelect = page.locator('select');
   const selectInfo = await exporterSelect.evaluateAll(nodes => nodes.map((node, index) => ({
     index, value: node.value, options: [...node.options].map(option => option.textContent.trim())
   })));
-  const exporterIndex = selectInfo.findIndex(item => item.options.some(option => /Video\\s*\\(FFmpeg\\)/i.test(option)));
+  const exporterIndex = selectInfo.findIndex(item => item.options.some(option => /Video\s*\(FFmpeg\)/i.test(option)));
   if (exporterIndex < 0) throw new Error('Video (FFmpeg) exporter option not found in Video Settings: ' + JSON.stringify(selectInfo));
   const chosenSelect = exporterSelect.nth(exporterIndex);
-  const option = (await chosenSelect.locator('option').allTextContents()).find(text => /Video\\s*\\(FFmpeg\\)/i.test(text));
+  const option = (await chosenSelect.locator('option').allTextContents()).find(text => /Video\s*\(FFmpeg\)/i.test(text));
   await chosenSelect.selectOption({label: option.trim()});
   await page.waitForTimeout(1000);
 
-  const selectedExporter = await chosenSelect.inputValue();
+  const selectedExporter = await chosenSelect.locator('option:checked').textContent();
+  if (!/Video\s*\(FFmpeg\)/i.test(selectedExporter || '')) throw new Error('FFmpeg exporter selection did not persist: ' + selectedExporter);
   const renderButton = page.getByRole('button', {name: 'RENDER', exact: true});
   if (await renderButton.count() !== 1) throw new Error('Render button not uniquely available.');
   await renderButton.click();
@@ -85,7 +86,7 @@ try {
   if (!files.length) throw new Error('Render completed but no non-empty MP4 was found.');
   const report = {
     status: 'RENDERED',
-    exporter: selectedExporter,
+    exporter: selectedExporter.trim(),
     resolution: '1080x1920',
     fps: 30,
     fonts,
