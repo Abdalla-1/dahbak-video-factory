@@ -54,6 +54,21 @@ def transcribe_words(audio_path):
     expected = ""
     if request_path.is_file():
         expected = json.loads(request_path.read_text(encoding="utf-8")).get("text", "")
+    # Cache word-level ASR timings by exact approved WAV bytes, narration,
+    # and model configuration. Visual-only revisions reuse verified timings.
+    cache_dir = ROOT / ".cache" / "whisper"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    audio_sha = hashlib.sha256(audio_path.read_bytes()).hexdigest()
+    cache_key = hashlib.sha256(
+        audio_path.read_bytes() + expected.encode("utf-8") +
+        b"faster-whisper-medium-cpu-int8-v1"
+    ).hexdigest()
+    cache_path = cache_dir / f"{cache_key}.json"
+    if cache_path.is_file():
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        if cached.get("audio_sha256") == audio_sha and cached.get("words"):
+            print(f"Reused {len(cached['words'])} cached Whisper word timings.")
+            return [(float(a), float(b), str(token)) for a, b, token in cached["words"]]
     model = WhisperModel("medium", device="cpu", compute_type="int8")
     segments, _ = model.transcribe(
         str(audio_path), language="ar", beam_size=5,
@@ -124,6 +139,11 @@ def transcribe_words(audio_path):
                 aligned[i1 + offset] = (a, max(a + 0.08, b), expected_words[i1 + offset])
         words = [item for item in aligned if item is not None]
         print("Caption wording locked to approved narration; ASR timings retained.")
+    cache_path.write_text(json.dumps({
+        "audio_sha256": audio_sha,
+        "words": words
+    }, ensure_ascii=False), encoding="utf-8")
+    print(f"Cached {len(words)} word timings for this exact approved WAV.")
     return words
 
 
