@@ -103,5 +103,57 @@ scenes.forEach((scene, index) => {
   events.push(event(2, Math.max(start, end - 0.72), end, sparkle));
 });
 
+
+// Scene-specific editorial callouts: animated chips and comparison graphics.
+const addChip = (start, end, x, y, label, delay = 0, accent = false) => {
+  const width = Math.max(190, Math.min(430, 54 + [...label].length * 29));
+  const left = x - width / 2;
+  const bg = \`{\\\\an7\\\\pos(\${left},\${y-34})\\\\fad(180,160)\\\\bord2\\\\shad5\\\\blur0.6\\\\1c&HCC151B24&\\\\3c&H0000BFFF&\\\\p1}m 22 0 l \${width-22} 0 b \${width} 0 \${width} 68 \${width-22} 68 l 22 68 b 0 68 0 0 22 0{\\\\p0}\`;
+  const txt = \`{\\\\an5\\\\pos(\${x},\${y})\\\\fad(220,150)\\\\bord3\\\\shad3\\\\fs36\\\\b1\\\\1c&\${accent ? "H0000D7FF" : "H00FFFFFF"}&\\\\3c&H00101420&\\\\fscx82\\\\fscy82\\\\t(0,360,\\\\fscx100\\\\fscy100)}\\\\u200f\${label}\`;
+  events.push(event(2, Math.min(end, start + delay), end, bg));
+  events.push(event(3, Math.min(end, start + delay), end, txt));
+};
+const addPulse = (start, end, x, y) => {
+  const ring = \`{\\\\an5\\\\pos(\${x},\${y})\\\\fad(120,220)\\\\bord5\\\\shad0\\\\blur5\\\\1a&HFF&\\\\3c&H6600D7FF&\\\\p1}m 0 -42 b 24 -42 42 -24 42 0 b 42 24 24 42 0 42 b -24 42 -42 24 -42 0 b -42 -24 -24 -42 0 -42{\\\\p0}\`;
+  events.push(event(1, start, Math.min(end, start + 1.1), ring));
+};
+scenes.forEach((scene) => {
+  const start = Math.max(0, Number(scene.start));
+  const end = Math.min(duration, Number(scene.end));
+  const title = String(scene.graphic_title || "");
+  if (title.includes("٢٤")) {
+    addChip(start, end, 540, 690, "نقاء أعلى • للسبائك والادخار", 0.24, true);
+    addPulse(start + 0.18, end, 540, 565);
+  } else if (title.includes("٢١")) {
+    addChip(start, end, 540, 690, "أصلب نسبيًا • للمشغولات", 0.22, true);
+    addPulse(start + 0.18, end, 540, 565);
+  } else if (title.includes("حفظ قيمة")) {
+    addChip(start, end, 540, 690, "هدفك يحدد اختيارك", 0.18, true);
+    addChip(start, end, 270, 815, "سعر الجرام", 0.48, false);
+    addChip(start, end, 540, 815, "المصنعية", 0.76, false);
+    addChip(start, end, 810, 815, "إعادة البيع", 1.04, false);
+  } else if (title.includes("قارن")) {
+    const rows = [
+      { y: 690, label: "سعر الجرام", w: 520 },
+      { y: 790, label: "المصنعية", w: 430 },
+      { y: 890, label: "سعر إعادة البيع", w: 560 }
+    ];
+    rows.forEach((row, i) => {
+      const x = 540 - row.w / 2;
+      const rail = \`{\\\\an7\\\\pos(\${x},\${row.y})\\\\fad(180,140)\\\\bord1\\\\shad4\\\\1c&HAA151B24&\\\\3c&H7700BFFF&\\\\p1}m 18 0 l \${row.w-18} 0 b \${row.w} 0 \${row.w} 58 \${row.w-18} 58 l 18 58 b 0 58 0 0 18 0{\\\\p0}\`;
+      const fill = \`{\\\\an7\\\\move(\${x+row.w-18},\${row.y+25},\${x+14},\${row.y+25},0,520)\\\\fad(220,160)\\\\bord0\\\\shad0\\\\blur1\\\\1c&H0000BFFF&\\\\p1}m 0 0 l \${row.w-34} 0 l \${row.w-34} 8 l 0 8{\\\\p0}\`;
+      const labelText = \`{\\\\an5\\\\pos(540,\${row.y+29})\\\\fad(240,150)\\\\bord3\\\\shad3\\\\fs34\\\\b1\\\\1c&H00FFFFFF&\\\\3c&H00101420&}\\\\u200f\${row.label}\`;
+      events.push(event(1, Math.min(end, start + 0.2 + i*0.22), end, rail));
+      events.push(event(2, Math.min(end, start + 0.28 + i*0.22), Math.min(end, start + 1.05 + i*0.22), fill));
+      events.push(event(3, Math.min(end, start + 0.25 + i*0.22), end, labelText));
+    });
+  } else if (title.includes("قبل ما تدفع")) {
+    addChip(start, end, 540, 700, "السؤال الأهم قبل الشراء", 0.16, false);
+    const question = \`{\\\\an5\\\\pos(540,850)\\\\fad(180,160)\\\\bord8\\\\shad7\\\\blur1\\\\fs66\\\\b1\\\\1c&H0000D7FF&\\\\3c&H00101420&\\\\fscx78\\\\fscy78\\\\t(0,480,\\\\fscx100\\\\fscy100)}\\\\u200fهتبيع بكام؟\`;
+    events.push(event(4, Math.min(end, start + 0.38), end, question));
+    addPulse(start + 0.35, end, 540, 850);
+  }
+});
+
 fs.writeFileSync(outputPath, events.join("\n") + "\n", "utf8");
 console.log(`Generated ${events.length} kinetic overlay events for ${total} scenes.`);
