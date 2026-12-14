@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "pilot_id": "karat-24-vs-21",
+  "status": "prepared_blocked_no_agent_runtime",
+  "repository": "Abdalla-1/dahbak-video-factory",
+  "branch": "feature/ai-studio-team",
+  "input_commit": "e7ce6d59d8eda4a2836fbbc915bb8e5844ebc0b7",
+  "issue": 5,
+  "frozen_inputs": {
+    "script": "content/shorts/karat-24-vs-21/script.json",
+    "narration": "content/shorts/karat-24-vs-21/voice.wav",
+    "scenes": [
+      "content/shorts/karat-24-vs-21/images/scene_01.png",
+      "content/shorts/karat-24-vs-21/images/scene_02.png",
+      "content/shorts/karat-24-vs-21/images/scene_03.png",
+      "content/shorts/karat-24-vs-21/images/scene_04.png",
+      "content/shorts/karat-24-vs-21/images/scene_05.png",
+      "content/shorts/karat-24-vs-21/images/scene_06.png",
+      "content/shorts/karat-24-vs-21/images/scene_07.png",
+      "content/shorts/karat-24-vs-21/images/scene_08.png",
+      "content/shorts/karat-24-vs-21/images/scene_09.png",
+      "content/shorts/karat-24-vs-21/images/scene_10.png",
+      "content/shorts/karat-24-vs-21/images/scene_11.png",
+      "content/shorts/karat-24-vs-21/images/scene_12.png"
+    ],
+    "rendered_video": {
+      "workflow_run_id": 49368418763,
+      "artifact_id": 16799025648,
+      "artifact_name": "dahbak-short-karat-24-vs-21",
+      "sha256": "6ef7e224088a8986bbdfe96dc81b9e8f5ab18640517ae6dcb91b9bed31ec6e02",
+      "expires_at": "2026-12-21T19:11:42Z"
+    }
+  },
+  "execution_policy": {
+    "repository_access": "read_only",
+    "allowed_branch_writes": false,
+    "paid_generation": false,
+    "secrets_access": false,
+    "external_account_actions": false,
+    "youtube_actions": false,
+    "merge_to_main": false,
+    "creative_claw": false,
+    "locked_script_and_wav": true,
+    "human_release_approval_required": true
+  },
+  "roles": [
+    {
+      "id": "studio-producer",
+      "input": [
+        "pilot-brief.md",
+        "Issue #5",
+        "role contracts"
+      ],
+      "output": "producer-plan.md",
+      "depends_on": []
+    },
+    {
+      "id": "gold-research-analyst",
+      "input": [
+        "script.json",
+        "captions",
+        "approved narration text"
+      ],
+      "output": "claim-ledger.md",
+      "depends_on": [
+        "studio-producer"
+      ]
+    },
+    {
+      "id": "visual-director",
+      "input": [
+        "script.json",
+        "scene_01.png..scene_12.png",
+        "rendered MP4"
+      ],
+      "output": "visual-review.md",
+      "depends_on": [
+        "studio-producer"
+      ]
+    },
+    {
+      "id": "independent-qa-reviewer",
+      "input": [
+        "rendered MP4",
+        "script.json",
+        "voice.wav",
+        "claim-ledger.md",
+        "visual-review.md"
+      ],
+      "output": "independent-qa.md",
+      "depends_on": [
+        "gold-research-analyst",
+        "visual-director"
+      ]
+    },
+    {
+      "id": "studio-producer-consolidation",
+      "input": [
+        "producer-plan.md",
+        "claim-ledger.md",
+        "visual-review.md",
+        "independent-qa.md"
+      ],
+      "output": "final-pilot-report.md",
+      "depends_on": [
+        "independent-qa-reviewer"
+      ]
+    }
+  ],
+  "completion_evidence_required": [
+    "runner_name",
+    "model",
+    "execution_id",
+    "input_commit",
+    "start_and_end_timestamps",
+    "logs",
+    "deliverable_paths",
+    "explicit_not_done_list"
+  ],
+  "stop_conditions": [
+    "no compatible cloud agent runner configured",
+    "render artifact unavailable",
+    "frozen input hash mismatch",
+    "any request for paid generation or external account action"
+  ]
+}
