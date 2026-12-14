@@ -39,9 +39,10 @@ try {
   await page.waitForTimeout(1500);
 
   const settingsAfter = await numeric.evaluateAll(nodes => nodes.map(node => node.value));
-  const playButton = page.locator('button[title^="Play"]');
-  if (await playButton.count()) await playButton.first().click();
-  await page.waitForTimeout(5500);
+  const endButton = page.locator('button[title^="End"]');
+  if (!(await endButton.count())) throw new Error('Motion Canvas End control was not found.');
+  await endButton.first().click();
+  await page.waitForTimeout(700);
 
   const canvasInfo = await page.locator('canvas').evaluateAll(nodes => nodes.map(node => ({
     width: node.width, height: node.height,
@@ -62,7 +63,7 @@ try {
     configuredNumericSettings: settingsAfter,
     expectedOutput: '1080x1920 at 30 fps',
     canvasInfo, controls, pageErrors: errors,
-    assessment: 'Automated browser preview with the editor configured to vertical output and playback started. Inspect scene-preview-vertical.png for actual visual content; screenshot alone is not MP4 export approval.',
+    assessment: 'Automated browser preview with the editor configured to vertical output and the timeline moved to its final frame. Inspect scene-preview-vertical.png; screenshot alone is not MP4 export approval.',
     note: 'No production MP4, approved script, or narration was changed.'
   };
   await writeFile(`${output}/report.json`, JSON.stringify(report, null, 2));
