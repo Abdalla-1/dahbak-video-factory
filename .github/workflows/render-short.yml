@@ -1,5 +1,6 @@
 name: Render approved YouTube Short
 # Trigger a fresh render after the Arabic word-tokenizer fix
+# Re-render updated CTA, titles, and modern digital scale
 # Re-run after Arabic caption alignment correction
 
 on:
