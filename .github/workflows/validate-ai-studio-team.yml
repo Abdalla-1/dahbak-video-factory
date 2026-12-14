@@ -1,0 +1,48 @@
+name: Validate Dahbak AI Studio agent pack
+
+on:
+  push:
+    branches:
+      - feature/ai-studio-team
+    paths:
+      - "agents/**"
+      - ".github/workflows/validate-ai-studio-team.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dahbak-agent-pack-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-agent-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate required roles and safety contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(
+            agents/README.md
+            agents/ORCHESTRATION.md
+            agents/roles/studio-producer.md
+            agents/roles/gold-research-analyst.md
+            agents/roles/arabic-script-editor.md
+            agents/roles/visual-director.md
+            agents/roles/motion-graphics-engineer.md
+            agents/roles/pipeline-devops-engineer.md
+            agents/roles/independent-qa-reviewer.md
+          )
+          for file in "${required[@]}"; do
+            test -s "$file" || { echo "::error::Missing or empty: $file"; exit 1; }
+          done
+          grep -qi "fail-closed" agents/ORCHESTRATION.md
+          grep -qi "Never use Creative Claw" agents/README.md
+          grep -qi "No YouTube upload" agents/README.md
+          grep -qi "approved script" agents/README.md
+          echo "Agent pack structure and shared safety rules passed."
