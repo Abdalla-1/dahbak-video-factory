@@ -224,6 +224,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for y, size, color, label in end_lines:
         card_text = (r"{\an5\pos(540," + str(y) + r")\fad(160,100)\bord7\shad4\fs" + str(size) + color + "}" + "\u200f" + label)
         lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(end_end)},Dahbak,,0,0,0,,{card_text}")
+    # Animated subscribe button: distinct CTA with a soft gold pulse.
+    button_shape = (r"{\\an7\\pos(370,1090)\\fad(220,180)\\bord4\\shad5\\blur1\\1c&H0000BFFF&\\3c&H00FFFFFF&\\p1}"
+                    r"m 24 0 l 316 0 b 340 0 340 72 316 72 l 24 72 b 0 72 0 0 24 0{\\p0}")
+    lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(end_end)},Dahbak,,0,0,0,,{button_shape}")
+    button_label = (r"{\\an5\\pos(540,1126)\\fad(240,180)\\bord5\\shad4\\fs54\\b1\\1c&H00101420&\\3c&H00FFFFFF&\\fscx86\\fscy86\\t(0,420,\\fscx100\\fscy100)}"
+                    + "\\u200f" + "اشترك الآن")
+    lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(end_end)},Dahbak,,0,0,0,,{button_label}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
