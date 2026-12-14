@@ -2,6 +2,8 @@ name: Validate Dahbak Motion Canvas prototype
 
 on:
   push:
+    branches:
+      - feature/ai-studio-team
     paths:
       - 'experiments/motion-canvas-gold/**'
       - '.github/workflows/motion-canvas-prototype.yml'
@@ -13,6 +15,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     defaults:
       run:
         working-directory: experiments/motion-canvas-gold
@@ -27,3 +30,15 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build prototype
         run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Capture mobile and vertical preview screenshots
+        run: npm run preview:screenshots
+      - name: Upload visual review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dahbak-motion-canvas-visual-review
+          path: experiments/motion-canvas-gold/artifacts/visual-review/
+          if-no-files-found: warn
+          retention-days: 7
