@@ -35,7 +35,7 @@ const barX = 118, barY = 112, barW = 126, barH = 9, gap = 14;
 
 // Consistent, discreet Dahbak brand signature in the safe upper-left area.
 scenes.forEach((scene) => {
-  const start = Math.max(0, Number(scene.start));
+  const start = Math.max(0, Number(scene.start) + 1.0);
   const end = Math.min(duration, Number(scene.end));
   const brandPlate = "{\\an7\\pos(72,150)\\fad(180,180)\\bord1\\shad3\\1c&H66120D08&\\3c&H7700CFFF&\\p1}m 14 0 l 118 0 b 132 0 132 42 118 42 l 14 42 b 0 42 0 0 14 0{\\p0}";
   const brandText = "{\\an5\\pos(138,171)\\fad(200,180)\\bord3\\shad3\\fs25\\b1\\1c&H0000D7FF&\\3c&H00101420&}دهبك";
