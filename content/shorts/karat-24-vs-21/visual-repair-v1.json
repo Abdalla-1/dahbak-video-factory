@@ -1,0 +1,124 @@
+{
+  "manifest_version": "1.0",
+  "short_id": "karat-24-vs-21",
+  "purpose": "Visual-only repair proposal. Does not replace approved script, narration WAV, or source MP4.",
+  "status": "PROPOSED_NOT_RENDERED",
+  "locked_inputs": {
+    "approved_narration": "content/shorts/karat-24-vs-21/voice.wav",
+    "approved_script": "content/shorts/karat-24-vs-21/script.json",
+    "source_video": "GitHub Actions artifact 16799025648",
+    "must_preserve": true
+  },
+  "global_rules": [
+    "Keep the approved narration and exact spoken wording unchanged.",
+    "Do not add generated Arabic text, labels, stamps, weights, prices, or logos inside photographic images.",
+    "No people, bodies, worn jewelry, or hands; jewelry may appear only as still-life display objects.",
+    "Every scene must use a distinct composition and relevant subject.",
+    "Arabic typography is added in post-production using the existing verified renderer/font stack.",
+    "Do not publish, merge to main, or replace the approved MP4."
+  ],
+  "replacements": [
+    {
+      "id": "VIS-01",
+      "source_scene": "scene_04.png",
+      "source_interval_seconds": [
+        10.85,
+        14.5
+      ],
+      "action": "REPLACE_TRANSITION_AND_IMAGE",
+      "asset": "images/repair/scene-04-bullion-clean.jpg",
+      "visual": "One realistic investment gold bar on a precision scale, neutral dark studio, no visible stamps or lettering, portrait 9:16, subject in lower half, clean dark negative space above.",
+      "transition": "Use a clean full-frame cut or a single-direction wipe; never leave a vertical strip of the previous shot."
+    },
+    {
+      "id": "VIS-02",
+      "source_scene": "scene_05.png",
+      "source_interval_seconds": [
+        14.5,
+        18.6
+      ],
+      "action": "REPLACE_IMAGE_ONLY",
+      "asset": "images/repair/scene-05-jewelry-still-life.jpg",
+      "visual": "Egyptian-style gold jewelry still-life display: bracelets, chains, rings and earrings arranged on a jeweler's velvet tray, photographed in a real shop display, no people or worn jewelry, portrait 9:16."
+    },
+    {
+      "id": "VIS-03",
+      "source_scene": "scene_06.png",
+      "source_interval_seconds": [
+        18.6,
+        22.7
+      ],
+      "action": "REPLACE_IMAGE_ONLY",
+      "asset": "images/repair/scene-06-jewelry-macro.jpg",
+      "visual": "Different close-up composition of gold jewelry pieces arranged on a clean display stand, macro product photography, visible metal texture, no people or worn jewelry, portrait 9:16."
+    },
+    {
+      "id": "VIS-04",
+      "source_scene": "scene_07.png",
+      "source_interval_seconds": [
+        22.7,
+        26.75
+      ],
+      "action": "REPLACE_IF_STAMP_ARTIFACTS_VISIBLE",
+      "asset": "images/repair/scene-07-value-context.jpg",
+      "visual": "Gold bar and a simple neutral savings ledger or calculator on a desk, no readable generated numbers, no logos, portrait 9:16."
+    },
+    {
+      "id": "VIS-05",
+      "source_scene": "scene_10.png",
+      "source_interval_seconds": [
+        33.65,
+        36.5
+      ],
+      "action": "REPLACE_IMAGE_ONLY",
+      "asset": "images/repair/scene-10-resale-counter.jpg",
+      "visual": "A single gold bar on a jeweler's counter beside a precision scale and a blank paper receipt, distinctly different composition from the cost scene, no people or hands, no readable prices or numbers, portrait 9:16."
+    },
+    {
+      "id": "VIS-06",
+      "source_scene": "end-card",
+      "source_interval_seconds": [
+        39.8,
+        43
+      ],
+      "action": "REBUILD_END_CARD_VISUAL_ONLY",
+      "asset": "graphics/repair/end-card-v1.ass",
+      "visual": "Dahbak branded dark charcoal and warm gold end card; large legible Arabic follow CTA, simple gold line animation and subtle light sweep; visible from the first frame of the end-card interval and held long enough to read. Keep original audio untouched; do not synthesize or extend narration."
+    }
+  ],
+  "graphics_only_changes": [
+    {
+      "id": "GFX-01",
+      "interval_seconds": [
+        0,
+        43
+      ],
+      "change": "Reduce secondary black labels to one purposeful information card per scene; increase Arabic secondary text size and padding; preserve safe margins."
+    },
+    {
+      "id": "GFX-02",
+      "interval_seconds": [
+        39.8,
+        43
+      ],
+      "change": "Show the complete follow CTA immediately at end-card entry; keep it readable through the final frame."
+    }
+  ],
+  "must_not_change": [
+    "voice.wav bytes",
+    "approved spoken script wording",
+    "original script.json",
+    "source MP4 artifact",
+    "channel publishing state"
+  ],
+  "acceptance_checks": [
+    "No mixed half-screen transition or residual strip from the previous shot.",
+    "The 21K/mashghoolat segment visually shows displayed jewelry, not bullion bars or coins.",
+    "No malformed or invented bullion stamps, weights, fineness marks, logos, or prices are visible.",
+    "The resale segment has a visibly distinct composition from the gram-price/workmanship segment.",
+    "All Arabic text renders connected, correctly shaped, high-contrast, and readable at phone size.",
+    "The complete end card is visible from 39.8 seconds through 43.0 seconds; audio remains byte-identical.",
+    "No source file is overwritten; the repaired render is a separate candidate artifact.",
+    "Run technical preflight and a complete visual review before any human approval."
+  ]
+}
