@@ -1,6 +1,6 @@
 # Motion Canvas design review — Gemini Frontend Design
 
-Status: browser preview executed; one visible typography defect was corrected. Final MP4/render QA remains pending.
+Status: browser preview inspected; title/subtitle collision corrected; Arabic font bundled. Final MP4/render QA remains pending.
 
 ## Scope
 - Reviewed `src/scenes/comparison.tsx`, `index.html`, `package.json`, and the browser-preview workflow.
@@ -14,27 +14,26 @@ Status: browser preview executed; one visible typography defect was corrected. F
 - Arabic copy and short reveal/fill animations; no camera shake.
 
 ## Browser preview findings
-The CI browser was configured to 1080×1920 at 30 fps, playback was started, and the scene canvas was captured. The preview showed:
-1. **Title/subtitle collision:** the title and subtitle overlapped visibly. Corrected in the scene source by increasing their vertical separation (title final y=-720; subtitle y=-600).
-2. **Arabic rendering:** the captured Chromium preview showed connected Arabic glyphs and readable labels at the captured scale. This is a preliminary browser observation, not a guarantee across devices or final video encoders.
-3. **Composition:** the vertical canvas measured 1080×1920 after the test set the editor's Video Settings. The default editor configuration was landscape 1920×1080, so every future review/render must explicitly set vertical dimensions.
-4. **Motion:** the first capture was taken mid-animation and showed the second card before its bar and percentage had completed. The capture script now waits through the full sequence before taking the review frame.
-5. **Font packaging:** `Noto Sans Arabic` is requested in source but not bundled in the repository. Browser fallback remains a portability risk.
+The CI browser was configured to 1080×1920 at 30 fps, the timeline was moved to its final frame, and the scene canvas was captured. The inspected preview showed:
+1. **Title/subtitle collision:** the first preview exposed overlapping title and subtitle. Corrected by increasing their vertical separation (title final y=-720; subtitle y=-600). The updated preview shows them clearly separated.
+2. **Complete final composition:** both cards, both fill bars, both purity labels, and the footer are visible in the final-frame capture.
+3. **Arabic rendering:** connected Arabic glyphs and readable labels were visible in Chromium. The project now bundles Noto Sans Arabic weights 400 and 800 and the preview script checks that both font faces load. The package is distributed under SIL Open Font License 1.1.
+4. **Composition:** the preview test sets the editor's resolution to 1080×1920 and render frame rate to 30 fps. A clean Motion Canvas editor session defaults to landscape 1920×1080, so every future review/render must explicitly set vertical dimensions.
+5. **Editor metadata warning:** one run emitted a non-fatal timeout while updating project metadata; the scene still rendered in the browser. The preview script records this specific warning separately and fails on other browser/page errors.
 
 ## Remaining acceptance checklist
-- [ ] Inspect the updated final-hold screenshot after the title spacing fix.
-- [ ] Confirm both cards, both bars, both percentages, and footer are visible at the end of the animation.
-- [ ] Bundle or explicitly provision a licensed Arabic font for deterministic rendering.
+- [x] Inspect a browser final-frame screenshot after the title spacing fix.
+- [x] Confirm both cards, both bars, both percentages, and footer are visible at the end of the animation.
+- [x] Bundle Arabic font weights and verify they load in Chromium.
 - [ ] Render a real 1080×1920, 30 fps MP4 and inspect first, middle, and final frames.
 - [ ] Check title/card/footer safe areas and readability on a real 390×844 phone.
 - [ ] Confirm the 99.9% and 87.5% labels communicate fineness/purity and are not presented as a universal guarantee for every product.
 - [ ] Keep this prototype isolated until all checks pass.
 
 ## What the CI proves
-- Dependencies install.
-- Vite production build succeeds.
-- Chromium opens the Motion Canvas editor without browser console/page errors.
-- The preview test sets the editor resolution to 1080×1920 and frame rate to 30 fps, starts playback, and stores screenshots plus a JSON diagnostic report as a GitHub Actions artifact.
+- Dependencies install and the Vite production build succeeds.
+- Chromium opens the Motion Canvas editor.
+- The preview test sets 1080×1920 at 30 fps, verifies the bundled Arabic font weights, moves to the final timeline frame, and stores screenshots plus a JSON diagnostic report as a GitHub Actions artifact.
 
 It does **not** prove a rendered MP4, cross-device font consistency, or publication readiness.
 
