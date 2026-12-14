@@ -147,5 +147,40 @@ scenes.forEach((scene) => {
   }
 });
 
+// Premium end card: a distinct 2.15-second subscribe moment after the approved narration.
+// Full-screen dark-gold plate, animated CTA button, bell glyph and controlled particles.
+{
+  const from = Math.max(0, duration - 0.04);
+  const to = duration + 2.14;
+  const dim = "{\\an7\\pos(0,0)\\fad(90,120)\\bord0\\shad0\\1a&H20&\\1c&H00060402&\\p1}m 0 0 l 1080 0 l 1080 1920 l 0 1920{\\p0}";
+  const frame = "{\\an7\\pos(78,390)\\fad(140,130)\\bord5\\shad8\\blur0.4\\1c&H00100A04&\\3c&H0000CFFF&\\p1}m 34 0 l 866 0 b 900 0 900 34 900 34 l 900 1090 b 900 1124 866 1124 866 1124 l 34 1124 b 0 1124 0 1090 0 1090 l 0 34 b 0 0 34 0 34 0{\\p0}";
+  events.push(event(8, from, to, dim));
+  events.push(event(9, from+0.05, to, frame));
+  const logoGlow = "{\\an5\\pos(540,625)\\fad(180,160)\\bord12\\shad0\\blur12\\fs104\\b1\\1c&H0000BFFF&\\3c&H0000BFFF&}دهبك";
+  const logo = "{\\an5\\pos(540,625)\\fad(180,160)\\bord5\\shad5\\fs104\\b1\\1c&H0000D7FF&\\3c&H00101420&}دهبك";
+  const sub = "{\\an5\\pos(540,790)\\fad(220,150)\\bord4\\shad4\\fs54\\b1\\1c&H00FFFFFF&\\3c&H00101420&}خليك فاهم قبل ما تشتري";
+  const button = "{\\an7\\pos(270,930)\\fad(170,140)\\bord3\\shad7\\1c&H0000BFFF&\\3c&H0000D7FF&\\p1}m 36 0 l 504 0 b 540 0 540 36 540 36 l 540 154 b 540 190 504 190 504 190 l 36 190 b 0 190 0 154 0 154 l 0 36 b 0 0 36 0 36 0{\\p0}";
+  const buttonText = "{\\an5\\pos(540,1026)\\fad(220,120)\\bord4\\shad4\\fs72\\b1\\1c&H00100A04&\\3c&H00100A04&}اشترك الآن";
+  const bell = "{\\an5\\pos(540,1215)\\fad(220,140)\\bord3\\shad4\\fs43\\b1\\1c&H00FFFFFF&\\3c&H00101420&}وفعّل الجرس 🔔";
+  const footer = "{\\an5\\pos(540,1425)\\fad(240,160)\\bord3\\shad3\\fs34\\b1\\1c&H0000D7FF&\\3c&H00101420&}معلومة صح… وقرار أذكى";
+  events.push(event(10, from+0.12, to, logoGlow));
+  events.push(event(11, from+0.12, to, logo));
+  events.push(event(10, from+0.25, to, sub));
+  events.push(event(8, from+0.34, to, button));
+  events.push(event(12, from+0.48, to, buttonText));
+  events.push(event(11, from+0.64, to, bell));
+  events.push(event(10, from+0.82, to, footer));
+  // Gold dust rises behind the CTA; deterministic positions keep every render reproducible.
+  for (let i=0; i<18; i++) {
+    const x = 115 + ((i*137) % 850);
+    const y = 1530 - ((i*83) % 820);
+    const size = 5 + (i % 4) * 2;
+    const particle = `{\\an7\\move(${x},${y},${x+((i%3)-1)*22},${y-100-(i%4)*24},0,1750)\\fad(260,260)\\bord0\\shad0\\blur2\\1c&H88D7FF&\\p1}m 0 0 l ${size} 0 l ${size} ${size} l 0 ${size}{\\p0}`;
+    events.push(event(7, from+0.08+(i%5)*0.07, to, particle));
+  }
+  const shine = "{\\an7\\move(245,925,840,925,0,1250)\\fad(240,240)\\bord0\\shad0\\blur12\\1c&H99FFFFFF&\\p1}m 0 0 l 90 0 l 90 5 l 0 5{\\p0}";
+  events.push(event(13, from+0.55, to, shine));
+}
+
 fs.writeFileSync(outputPath, events.join("\n") + "\n", "utf8");
 console.log(`Generated ${events.length} kinetic overlay events for ${total} scenes.`);
