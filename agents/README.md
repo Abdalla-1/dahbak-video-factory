@@ -16,6 +16,9 @@ Upstream source: https://github.com/google-gemini/demolab/tree/main/skills/gemin
 Upstream metadata identifies Google Gemini as author origin, version 1.0.0,
 and Apache-2.0 as the declared license.
 
+## Video QA standard
+Use [VIDEO_QA_STANDARD.md](VIDEO_QA_STANDARD.md) for the 100-point editorial scorecard, severity definitions, and timestamped evidence rules. Run the free technical preflight with `python3 scripts/video_qa_preflight.py input.mp4 --out qa-report`; it requires FFmpeg/FFprobe and does not claim to judge creative quality. Record each review in [video-qa-report.md](templates/video-qa-report.md). A green CI check is not video approval.
+
 ## How to use
 A compatible cloud agent runner (for example, a configured Codex multi-agent workflow) can load one role file per task. Start with the producer, then delegate independent research and visual review. Never imply that a role ran unless an execution log and deliverable exist.
 
