@@ -3,9 +3,12 @@
 An isolated 6–8 second vertical motion-graphics experiment. It does not alter the FFmpeg production renderer.
 
 ## Scene intent
-- 9:16 comparison: 24K (99.9% purity) versus 21K (87.5% purity).
+- 9:16 comparison: 24K (commonly marketed at 99.9% purity) versus 21K (87.5% fineness).
 - Animated fill bars, count labels, restrained card reveals, no camera movement or shake.
 - Arabic copy is authored in Arabic; validate shaping, direction, font fallback and legibility in the rendered frames before reuse.
+
+## Design review
+See [DESIGN_REVIEW.md](./DESIGN_REVIEW.md) for the Gemini Frontend Design-guided source review, identified risks, and the visual acceptance checklist. Source-level review is not a rendered-video approval.
 
 ## Local preview
 
