@@ -2,6 +2,9 @@
 
 Status: prompts and operating contracts only. These files do not launch agents.
 
+## OpenAI resource adoption
+See [OPENAI_RESOURCES_ADOPTION.md](OPENAI_RESOURCES_ADOPTION.md) for the verified OpenAI repository map, current deprecation notes, and a zero-cost adoption plan for Dahbak. The plan deliberately separates open-source code from paid API inference and hosted execution.
+
 ## Frontend design skill
 The project includes Google's Gemini Frontend Design skill at
 `.agents/skills/gemini-frontend-design/SKILL.md`. Antigravity discovers
