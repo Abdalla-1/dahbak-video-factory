@@ -56,3 +56,21 @@ Return:
 6. Explicit statement: `Human release approval: pending`.
 
 A PASS is permitted only when all required checks are actually complete and no material defects remain. Missing media or missing evidence means BLOCKED, not PASS.
+
+## Machine-readable output contract
+In addition to the readable summary, return one valid JSON object matching
+`video-qa-report.schema.json`. Do not wrap the JSON in Markdown fences.
+Use these exact top-level keys:
+`video`, `duration_seconds`, `decision`, `total_score`, `scorecard`,
+`findings`, `checks_not_performed`, and `human_release_approval`.
+Use these exact scorecard keys:
+`speech_visual_match`, `arabic_typography`, `audio_captions_timing`,
+`visual_quality_variety`, `motion_pacing`, `factual_accuracy_trust`,
+`cta_retention`, and `technical_integrity`.
+Each finding must use the exact field names defined in the schema. Set
+`human_release_approval` to `pending` unconditionally. The total score must
+equal the sum of the eight scorecard values. Never output PASS if any finding
+or unchecked review remains. Validate the JSON with
+`python3 scripts/validate_video_qa_report.py report.json` before handing it
+off. If validation fails, correct the report structure, not the underlying
+observations.
