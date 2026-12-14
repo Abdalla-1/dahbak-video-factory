@@ -27,3 +27,9 @@ Every agent returns:
 6. Explicit statement of what was not done.
 
 The Producer owns sequencing. Researcher owns factual evidence. QA is independent and may block delivery. Human approval is required for locked assets and release.
+
+## Templates
+- [Standard agent handoff](templates/agent-handoff.md)
+- [Pilot review and acceptance checklist](templates/pilot-review.md)
+
+Use the templates for real runs only. A completed template is not evidence that an agent executed; attach the runner log and actual deliverables.
