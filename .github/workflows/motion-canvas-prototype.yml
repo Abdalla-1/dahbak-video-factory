@@ -36,11 +36,16 @@ jobs:
         run: npx playwright install chromium
       - name: Capture mobile and vertical preview screenshots
         run: npm run preview:screenshots
+      - name: Render experimental vertical MP4
+        run: npm run render:mp4
       - name: Upload visual review evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: dahbak-motion-canvas-visual-review
-          path: experiments/motion-canvas-gold/artifacts/visual-review/
+          path: |
+            experiments/motion-canvas-gold/artifacts/visual-review/
+            experiments/motion-canvas-gold/artifacts/render-review/
+            experiments/motion-canvas-gold/output/**/*.mp4
           if-no-files-found: warn
           retention-days: 7
