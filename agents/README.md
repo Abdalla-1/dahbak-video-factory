@@ -2,6 +2,17 @@
 
 Status: prompts and operating contracts only. These files do not launch agents.
 
+## Frontend design skill
+The project includes Google's Gemini Frontend Design skill at
+`.agents/skills/gemini-frontend-design/SKILL.md`. Antigravity discovers
+workspace skills from this location when the repository is opened as a
+workspace. It is tailored for Dahbak's Arabic-first RTL production dashboard,
+with explicit protection for approved media and release boundaries.
+
+Upstream source: https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design
+Upstream metadata identifies Google Gemini as author origin, version 1.0.0,
+and Apache-2.0 as the declared license.
+
 ## How to use
 A compatible cloud agent runner (for example, a configured Codex multi-agent workflow) can load one role file per task. Start with the producer, then delegate independent research and visual review. Never imply that a role ran unless an execution log and deliverable exist.
 
