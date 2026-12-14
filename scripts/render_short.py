@@ -245,7 +245,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     # lines so Arabic text never collapses into one tiny horizontal sentence.
     # Keep the call-to-action on a clean, silent tail after the narration ends.
     end_start = voice_duration
-    end_end = voice_duration + 2.2
+    end_end = voice_duration + 3.2
     end_lines = [
         (760, 100, r"\1c&H0000D7FF&", "دهبك"),
         (890, 58, r"\1c&H00FFFFFF&", "اشترك وفعل جرس التنبيهات"),
@@ -464,8 +464,8 @@ def main():
     # frame for that exact amount so the approved narration remains fully covered.
     total_pad = transition_seconds * (len(clips) - 1)
     filter_parts.append(
-        f"[{previous_label}]tpad=stop_mode=clone:stop_duration={total_pad + 2.2:.3f},"
-        f"trim=duration={voice_duration + 2.2:.3f},setpts=PTS-STARTPTS[vout]"
+        f"[{previous_label}]tpad=stop_mode=clone:stop_duration={total_pad + 3.2:.3f},"
+        f"trim=duration={voice_duration + 3.2:.3f},setpts=PTS-STARTPTS[vout]"
     )
     run([
         "ffmpeg", "-y",
@@ -478,12 +478,12 @@ def main():
 
     subtitle_filter = f"ass={ass_path.as_posix()}:fontsdir=/usr/share/fonts/truetype/noto"
     sfx_path = work_dir / f"{short_id}_original_sfx.wav"
-    generate_sfx_track(sfx_path, voice_duration + 2.2, [scene[0] for scene in normalized_scenes])
+    generate_sfx_track(sfx_path, voice_duration + 3.2, [scene[0] for scene in normalized_scenes])
     run([
         "ffmpeg", "-y", "-i", str(silent_video), "-i", str(voice_path), "-i", str(sfx_path),
         "-vf", subtitle_filter, "-filter_complex",
         "[1:a]aresample=48000[voice];[2:a]volume=0.24[sfx];[voice][sfx]amix=inputs=2:duration=longest:dropout_transition=0[aout]",
-        "-map", "0:v:0", "-map", "[aout]", "-t", f"{voice_duration + 2.2:.3f}", "-r", str(FPS),
+        "-map", "0:v:0", "-map", "[aout]", "-t", f"{voice_duration + 3.2:.3f}", "-r", str(FPS),
         "-c:v", "libx264", "-preset", "medium", "-crf", "19",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-ar", "48000", "-movflags", "+faststart",
