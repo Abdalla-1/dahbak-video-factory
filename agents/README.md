@@ -27,6 +27,9 @@ python3 scripts/validate_video_qa_report.py qa-report.json
 ```
 Run the validator's built-in positive/negative tests with `python3 scripts/validate_video_qa_report.py --self-test`. It checks score totals, timestamp ranges, finding evidence, severity/decision consistency, and prevents QA from marking human release approval as complete.
 
+## Local speech transcription
+For an optional timestamped draft transcript, see [LOCAL_TRANSCRIPTION.md](LOCAL_TRANSCRIPTION.md) and run `python scripts/transcribe_video_audio.py input.mp4 --out qa-transcript --model small --language ar`. It uses local faster-whisper plus FFmpeg; no paid API or media upload is involved. Transcription is not wired into CI, and machine output does not count as verified listening or final audio QA.
+
 ## How to use
 A compatible cloud agent runner (for example, a configured Codex multi-agent workflow) can load one role file per task. Start with the producer, then delegate independent research and visual review. Never imply that a role ran unless an execution log and deliverable exist.
 
