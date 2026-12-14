@@ -47,8 +47,10 @@ jobs:
       - name: Restore verified gold photo cache
         uses: actions/cache@v4
         with:
-          path: content/shorts/karat-24-vs-21/images
-          key: dahbak-gold-photos-v1
+          path: |
+            content/shorts/karat-24-vs-21/images
+            .cache/whisper
+          key: dahbak-assets-asr-v1
       - name: Install Arabic speech recognition
         run: python -m pip install --upgrade faster-whisper
       - name: Download verified Wikimedia gold photographs
