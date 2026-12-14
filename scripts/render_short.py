@@ -288,7 +288,7 @@ def main():
             raise SystemExit(f"Scene #{index}: scene timings must be continuous; expected start near {previous_end:.2f}s.")
         graphic_title = str(scene.get("graphic_title", "")).strip()
         graphic_subtitle = str(scene.get("graphic_subtitle", "")).strip()
-        normalized_scenes.append((start, end, image_path, graphic_title, graphic_subtitle, str(scene.get("fit", "cover"))))
+        normalized_scenes.append((start, end, image_path, graphic_title, graphic_subtitle, str(scene.get("fit", "cover")), float(scene.get("brightness", 0.0)), float(scene.get("zoom", 1.0)), bool(scene.get("frame", False))))
         previous_end = end
     if abs(previous_end - voice_duration) > 0.35:
         raise SystemExit(f"Scene coverage ends at {previous_end:.2f}s but WAV is {voice_duration:.2f}s.")
@@ -321,7 +321,7 @@ def main():
         ass_file.write("\n" + motion_ass.read_text(encoding="utf-8"))
 
     clips = []
-    for index, (start, end, image_path, _, _, fit_mode) in enumerate(normalized_scenes, start=1):
+    for index, (start, end, image_path, _, _, fit_mode, brightness, zoom, add_frame) in enumerate(normalized_scenes, start=1):
         clip_path = work_dir / f"scene_{index:02}.mp4"
         seconds = end - start
         frames = max(1, int(round(seconds * FPS)))
@@ -334,18 +334,21 @@ def main():
             vf = (
                 "split[bg][fg];"
                 "[bg]scale=1080:1920:force_original_aspect_ratio=increase,"
-                "crop=1080:1920,boxblur=28:10,eq=brightness=-0.20[back];"
+                "crop=1080:1920,boxblur=28:10,eq=brightness=-0.24:saturation=1.12[back];"
                 "[fg]scale=1080:1920:force_original_aspect_ratio=decrease[front];"
                 "[back][front]overlay=(W-w)/2:(H-h)/2,"
-                "setsar=1,format=yuv420p"
+                + ("drawbox=x=18:y=520:w=iw-36:h=880:color=0xD7A928@0.92:t=4," if add_frame else "")
+                + "setsar=1,format=yuv420p"
             )
             video_filter_option = ["-filter_complex", vf]
         else:
             vf = (
                 "scale=1280:2276:force_original_aspect_ratio=increase,"
-                "crop=1280:2276,"
-                "scale=1080:1920:flags=lanczos,"
-                "setsar=1,format=yuv420p"
+                + (f"scale=iw*{zoom}:ih*{zoom}," if zoom > 1.001 else "")
+                + "crop=1280:2276,"
+                + (f"eq=brightness={brightness}:contrast=1.04:saturation=1.10," if abs(brightness) > 0.001 else "")
+                + "scale=1080:1920:flags=lanczos,"
+                + "setsar=1,format=yuv420p"
             )
             video_filter_option = ["-vf", vf]
         run([
