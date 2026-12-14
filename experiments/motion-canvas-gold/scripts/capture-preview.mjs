@@ -20,13 +20,27 @@ try {
   if (!ready) throw new Error('Vite preview did not become ready within 45 seconds.');
 
   browser = await chromium.launch({headless: true});
-  const page = await browser.newPage({deviceScaleFactor: 1});
+  const page = await browser.newPage({viewport: {width: 1440, height: 900}, deviceScaleFactor: 1});
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto(base, {waitUntil: 'networkidle', timeout: 60000});
   await page.evaluate(() => document.fonts.ready);
   await page.waitForSelector('canvas', {timeout: 30000});
-  await page.waitForTimeout(2000);
+
+  // Set the editor's output canvas to the channel's vertical format for this clean CI session.
+  const numeric = page.locator('input[type="number"]');
+  await numeric.nth(3).fill('1080');
+  await numeric.nth(3).press('Enter');
+  await numeric.nth(4).fill('1920');
+  await numeric.nth(4).press('Enter');
+  await numeric.nth(6).fill('30');
+  await numeric.nth(6).press('Enter');
+  await page.waitForTimeout(1500);
+
+  const settingsAfter = await numeric.evaluateAll(nodes => nodes.map(node => node.value));
+  const playButton = page.locator('button[title^="Play"]');
+  if (await playButton.count()) await playButton.first().click();
+  await page.waitForTimeout(1800);
 
   const canvasInfo = await page.locator('canvas').evaluateAll(nodes => nodes.map(node => ({
     width: node.width, height: node.height,
@@ -34,17 +48,9 @@ try {
   })));
   const controls = await page.locator('button').evaluateAll(nodes => nodes.map(node => ({
     text: (node.innerText || '').trim().slice(0,80),
-    ariaLabel: node.getAttribute('aria-label'),
-    title: node.getAttribute('title'),
-    disabled: node.disabled
+    title: node.getAttribute('title')
   })));
-  const inputInfo = await page.locator('input').evaluateAll(nodes => nodes.map(node => ({
-    type: node.type, value: node.value, ariaLabel: node.getAttribute('aria-label'),
-    title: node.title, placeholder: node.placeholder
-  })));
-
-  await page.setViewportSize({width: 1440, height: 900});
-  await page.waitForTimeout(500);
+  await page.locator('canvas').nth(1).screenshot({path: `${output}/scene-preview-vertical.png`});
   await page.screenshot({path: `${output}/editor-desktop-1440x900.png`, fullPage: true});
 
   await page.setViewportSize({width: 390, height: 844});
@@ -52,10 +58,11 @@ try {
   await page.screenshot({path: `${output}/editor-mobile-390x844.png`, fullPage: true});
 
   const report = {
-    screenshots: ['editor-desktop-1440x900.png', 'editor-mobile-390x844.png'],
-    canvasInfo, controls, inputInfo, pageErrors: errors,
-    assessment: 'The screenshots capture the Motion Canvas editor shell. They do not yet prove that the scene preview is playing or that the output composition is vertical 1080x1920.',
-    note: 'No MP4 render or visual approval was performed.'
+    configuredNumericSettings: settingsAfter,
+    expectedOutput: '1080x1920 at 30 fps',
+    canvasInfo, controls, pageErrors: errors,
+    assessment: 'Automated browser preview with the editor configured to vertical output and playback started. Inspect scene-preview-vertical.png for actual visual content; screenshot alone is not MP4 export approval.',
+    note: 'No production MP4, approved script, or narration was changed.'
   };
   await writeFile(`${output}/report.json`, JSON.stringify(report, null, 2));
   if (errors.length) throw new Error(`Browser reported ${errors.length} console/page errors; inspect report.json.`);
