@@ -66,4 +66,7 @@ jobs:
           python3 -m py_compile scripts/video_qa_preflight.py scripts/validate_video_qa_report.py
           python3 scripts/validate_video_qa_report.py --self-test
           python3 -m json.tool agents/templates/video-qa-report.schema.json >/dev/null
+          while IFS= read -r report; do
+            python3 scripts/validate_video_qa_report.py "$report"
+          done < <(find agents/pilots -path '*/reviews/*.json' -type f -print | sort)
           echo "Agent pack, multimodal QA, report schema, validator, and safety contracts passed."
