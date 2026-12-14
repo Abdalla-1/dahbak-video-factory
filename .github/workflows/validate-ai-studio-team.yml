@@ -38,6 +38,7 @@ jobs:
             scripts/video_qa_preflight.py
             agents/VIDEO_QA_STANDARD.md
             agents/templates/video-qa-report.md
+            agents/templates/multimodal-review-prompt.md
             agents/ORCHESTRATION.md
             agents/roles/studio-producer.md
             agents/roles/gold-research-analyst.md
@@ -58,4 +59,5 @@ jobs:
           grep -qi "Never use Creative Claw" agents/README.md
           grep -qi "No YouTube upload" agents/README.md
           grep -qi "approved script" agents/README.md
-          echo "Agent pack, Gemini frontend skill manifest, and safety contracts passed."
+          grep -qi "not_checked" agents/templates/multimodal-review-prompt.md
+          echo "Agent pack, multimodal QA prompt, frontend skill, and safety contracts passed."
