@@ -2,6 +2,9 @@
 """Render a vertical Short with moving stills and captions aligned to the approved voice."""
 import json
 import hashlib
+import math
+import struct
+import wave
 import re
 import subprocess
 import unicodedata
@@ -12,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VALID_ID = re.compile(r"^[a-zA-Z0-9_-]{1,40}$")
 FPS = 30
+CAPTION_DELAY = 1.0  # Correct the observed one-second early caption onset.
 
 
 def run(args):
@@ -193,8 +197,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         phrase = " ".join(token for _, _, token in timed_words)
         safe_phrase = phrase.replace("{", r"\{").replace("}", r"\}")
         phrase_text = r"{\fad(100,90)\be1}" + "\u200f" + safe_phrase
-        a = min(max(0.0, group_start), voice_duration)
-        b = min(max(a + 0.35, group_end), voice_duration)
+        # Delay spoken captions to the audible onset, preserving ASR timing gaps.
+        a = min(max(0.0, group_start + CAPTION_DELAY), voice_duration)
+        b = min(max(a + 0.12, group_end + CAPTION_DELAY), voice_duration)
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{phrase_text}")
 
         # Context labels are rendered once in the scene title area below.
@@ -203,8 +208,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     # Scene-matched motion graphics: compact labels, gold accent bars and a
     # soft moving light sweep. The photo/camera remains locked off.
     for scene in (scene_graphics or []):
-        a = min(max(0.0, float(scene[0])), voice_duration)
-        b = min(max(a + 0.5, float(scene[1])), voice_duration)
+        a = min(max(0.0, float(scene[0]) + CAPTION_DELAY), voice_duration)
+        b = min(max(a + 0.5, float(scene[1]) + CAPTION_DELAY), voice_duration)
         title = str(scene[3] or "").strip()
         subtitle = str(scene[4] or "").strip()
         if not title:
@@ -237,6 +242,44 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     + "\u200f" + "اشترك الآن")
     lines.append(f"Dialogue: 2,{ass_time(end_start)},{ass_time(end_end)},Dahbak,,0,0,0,,{button_label}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+
+def generate_sfx_track(path, duration, scene_starts):
+    """Create restrained, original transition swishes and warm title chimes."""
+    rate = 48000
+    total = max(1, int(round(duration * rate)))
+    samples = [0.0] * total
+
+    def add_tone(start, length, f0, f1, gain):
+        first = max(0, int(start * rate))
+        count = min(int(length * rate), total - first)
+        if count <= 0:
+            return
+        phase = 0.0
+        for k in range(count):
+            progress = k / max(1, count - 1)
+            env = min(1.0, progress / 0.16, (1.0 - progress) / 0.34)
+            env = max(0.0, env) ** 1.7
+            freq = f0 + (f1 - f0) * progress
+            phase += 2.0 * math.pi * freq / rate
+            samples[first + k] += gain * env * (
+                math.sin(phase) + 0.22 * math.sin(phase * 2.01)
+            )
+
+    add_tone(0.18, 0.42, 980, 620, 0.035)
+    for start in scene_starts[1:]:
+        add_tone(max(0.0, start - 0.16), 0.34, 520, 190, 0.045)
+        add_tone(start + 0.06, 0.38, 1320, 880, 0.028)
+    with wave.open(str(path), "wb") as wav:
+        wav.setnchannels(1)
+        wav.setsampwidth(2)
+        wav.setframerate(rate)
+        frames = bytearray()
+        for value in samples:
+            clipped = max(-0.95, min(0.95, value))
+            frames.extend(struct.pack("<h", int(clipped * 32767)))
+        wav.writeframes(frames)
 
 
 def main():
@@ -402,10 +445,13 @@ def main():
     ])
 
     subtitle_filter = f"ass={ass_path.as_posix()}:fontsdir=/usr/share/fonts/truetype/noto"
+    sfx_path = work_dir / f"{short_id}_original_sfx.wav"
+    generate_sfx_track(sfx_path, voice_duration + 2.2, [scene[0] for scene in normalized_scenes])
     run([
-        "ffmpeg", "-y", "-i", str(silent_video), "-i", str(voice_path),
-        "-vf", subtitle_filter, "-map", "0:v:0", "-map", "1:a:0",
-        "-af", "apad=pad_dur=2.2", "-t", f"{voice_duration + 2.2:.3f}", "-r", str(FPS),
+        "ffmpeg", "-y", "-i", str(silent_video), "-i", str(voice_path), "-i", str(sfx_path),
+        "-vf", subtitle_filter, "-filter_complex",
+        "[1:a]aresample=48000[voice];[2:a]volume=0.24[sfx];[voice][sfx]amix=inputs=2:duration=longest:dropout_transition=0[aout]",
+        "-map", "0:v:0", "-map", "[aout]", "-t", f"{voice_duration + 2.2:.3f}", "-r", str(FPS),
         "-c:v", "libx264", "-preset", "medium", "-crf", "19",
         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-ar", "48000", "-movflags", "+faststart",
