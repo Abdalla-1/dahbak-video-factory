@@ -40,7 +40,7 @@
       "graphic_title": "قارن قبل ما تشتري",
       "graphic_subtitle": "سعر الجرام + المصنعية",
       "fit": "contain",
-      "frame": true
+      "frame": false
     },
     {
       "start": 36.5,
