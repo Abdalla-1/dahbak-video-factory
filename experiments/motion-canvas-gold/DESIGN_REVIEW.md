@@ -1,6 +1,6 @@
 # Motion Canvas design review — Gemini Frontend Design
 
-Status: browser preview inspected; title/subtitle collision corrected; Arabic font bundled. Final MP4/render QA remains pending.
+Status: experimental MP4 rendered and inspected; title/subtitle collision corrected; Arabic font bundled. Physical-device QA and content-context review remain pending.
 
 ## Scope
 - Reviewed `src/scenes/comparison.tsx`, `index.html`, `package.json`, and the browser-preview workflow.
@@ -25,17 +25,17 @@ The CI browser was configured to 1080×1920 at 30 fps, the timeline was moved to
 - [x] Inspect a browser final-frame screenshot after the title spacing fix.
 - [x] Confirm both cards, both bars, both percentages, and footer are visible at the end of the animation.
 - [x] Bundle Arabic font weights and verify they load in Chromium.
-- [ ] Render a real 1080×1920, 30 fps MP4 and inspect first, middle, and final frames.
+- [x] Render a real 1080×1920, 30 fps MP4; inspected first, middle, and final frames from CI artifact (6.03 seconds, H.264).
 - [ ] Check title/card/footer safe areas and readability on a real 390×844 phone.
-- [ ] Confirm the 99.9% and 87.5% labels communicate fineness/purity and are not presented as a universal guarantee for every product.
-- [ ] Keep this prototype isolated until all checks pass.
+- [ ] Add/verify a small contextual qualifier that 99.9% and 87.5% are common fineness representations, not a universal guarantee for every product or hallmark.
+- [x] Keep this prototype isolated; it is not approved for production or publishing.
 
 ## What the CI proves
 - Dependencies install and the Vite production build succeeds.
 - Chromium opens the Motion Canvas editor.
 - The preview test sets 1080×1920 at 30 fps, verifies the bundled Arabic font weights, moves to the final timeline frame, and stores screenshots plus a JSON diagnostic report as a GitHub Actions artifact.
 
-It does **not** prove a rendered MP4, cross-device font consistency, or publication readiness.
+The workflow now exports a real MP4 using the Video (FFmpeg) exporter and uploads it with a render report. The inspected artifact is 1080×1920, 30 fps, H.264, 6.03 seconds. This does **not** prove cross-device font consistency, physical-phone safe areas, factual suitability for every gold product, or publication readiness.
 
 ## Explicitly not done
 - No approved script, narration WAV, or production MP4 was changed.
