@@ -40,5 +40,5 @@ export default makeScene2D(function* (view) {
   yield* all(bar24().width(690,0.9), pct24().opacity(1,0.5));
   yield* all(bar21().width(604,0.9), pct21().opacity(1,0.5));
   yield* footer().opacity(1,0.55);
-  yield* waitFor(1.0);
+  yield* waitFor(2.5);
 });
