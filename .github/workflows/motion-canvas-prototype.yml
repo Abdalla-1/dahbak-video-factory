@@ -28,6 +28,8 @@ jobs:
           cache-dependency-path: experiments/motion-canvas-gold/package.json
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Verify FFmpeg exporter wiring
+        run: npm run check:exporter
       - name: Build prototype
         run: npm run build
       - name: Install Chromium
