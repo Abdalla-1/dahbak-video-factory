@@ -116,7 +116,7 @@ const addRail = (from, to, y, label, delay = 0) => {
   const fill = `{\\an7\\move(${x+w-22},${y+25},${x+18},${y+25},0,560)\\fad(220,150)\\bord0\\shad0\\blur1\\1c&H0000BFFF&\\p1}m 0 0 l ${w-40} 0 l ${w-40} 8 l 0 8{\\p0}`;
   events.push(event(1, Math.min(to, from+delay), to, back));
   events.push(event(2, Math.min(to, from+delay+0.08), Math.min(to, from+delay+0.85), fill));
-  addText(3, Math.min(to, from+delay+0.1), to, 540, y+29, label, 32);
+  addText(3, Math.min(to, from+delay+0.1), to, 540, y+29, label, 42);
 };
 scenes.forEach((scene) => {
   const from = Math.max(0, Number(scene.start));
