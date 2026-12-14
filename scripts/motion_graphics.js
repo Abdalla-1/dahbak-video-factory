@@ -111,12 +111,11 @@ const addText = (layer, from, to, x, y, label, size = 44, color = "H0000D7FF") =
   events.push(event(layer, from, to, line));
 };
 const addRail = (from, to, y, label, delay = 0) => {
-  const x = 250, w = 580;
-  const back = `{\\an7\\pos(${x},${y})\\fad(180,150)\\bord1\\shad4\\1c&HAA151B24&\\3c&H7700BFFF&\\p1}m 18 0 l ${w-18} 0 b ${w} 0 ${w} 58 ${w-18} 58 l 18 58 b 0 58 0 0 18 0{\\p0}`;
-  const fill = `{\\an7\\move(${x+w-22},${y+25},${x+18},${y+25},0,560)\\fad(220,150)\\bord0\\shad0\\blur1\\1c&H0000BFFF&\\p1}m 0 0 l ${w-40} 0 l ${w-40} 8 l 0 8{\\p0}`;
-  events.push(event(1, Math.min(to, from+delay), to, back));
-  events.push(event(2, Math.min(to, from+delay+0.08), Math.min(to, from+delay+0.85), fill));
-  addText(3, Math.min(to, from+delay+0.1), to, 540, y+29, label, 42);
+  const x = 250, w = 580, h = 58;
+  // Opaque deep-bronze capsule with a crisp gold outline: no moving line behind text.
+  const back = \`{\\an7\\pos(\${x},\${y})\\fad(180,150)\\bord2\\shad5\\1c&H00120D08&\\3c&H0000CFFF&\\p1}m 18 0 l \${w-18} 0 b \${w} 0 \${w} \${h} \${w-18} \${h} l 18 \${h} b 0 \${h} 0 0 18 0{\\p0}\`;
+  events.push(event(1, Math.min(to,from+delay), to, back));
+  addText(3, Math.min(to,from+delay+0.1), to, 540, y+29, label, 46, "H00FFFFFF");
 };
 scenes.forEach((scene) => {
   const from = Math.max(0, Number(scene.start));
