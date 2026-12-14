@@ -2,6 +2,10 @@
 
 A manually triggered production pipeline for Arabic YouTube Shorts.
 
+## AI studio team
+
+See [docs/AI_STUDIO_TEAM.md](docs/AI_STUDIO_TEAM.md) for the proposed specialist-agent roles, handoffs, quality gates, and controlled adoption plan. This is a governance/design baseline; it does not mean autonomous agents are already running.
+
 ## Production contract
 
 - The renderer does not generate speech and does not publish or schedule videos on YouTube.
