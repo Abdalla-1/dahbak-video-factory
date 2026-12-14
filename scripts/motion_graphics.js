@@ -166,7 +166,7 @@ scenes.forEach((scene) => {
   events.push(event(10, from+0.12, to, logoGlow));
   events.push(event(11, from+0.12, to, logo));
   events.push(event(10, from+0.25, to, sub));
-  events.push(event(8, from+0.34, to, button));
+  events.push(event(10, from+0.34, to, button));
   events.push(event(12, from+0.48, to, buttonText));
   events.push(event(11, from+0.64, to, bell));
   events.push(event(10, from+0.82, to, footer));
@@ -178,7 +178,7 @@ scenes.forEach((scene) => {
     const particle = `{\\an7\\move(${x},${y},${x+((i%3)-1)*22},${y-100-(i%4)*24},0,1750)\\fad(260,260)\\bord0\\shad0\\blur2\\1c&H88D7FF&\\p1}m 0 0 l ${size} 0 l ${size} ${size} l 0 ${size}{\\p0}`;
     events.push(event(7, from+0.08+(i%5)*0.07, to, particle));
   }
-  const shine = "{\\an7\\move(245,925,840,925,0,1250)\\fad(240,240)\\bord0\\shad0\\blur12\\1c&H99FFFFFF&\\p1}m 0 0 l 90 0 l 90 5 l 0 5{\\p0}";
+  const shine = "{\\an7\\move(245,925,840,925,0,1250)\\fad(240,240)\\bord0\\shad0\\blur2\\1c&H55FFFFFF&\\p1}m 0 0 l 90 0 l 90 5 l 0 5{\\p0}";
   events.push(event(13, from+0.55, to, shine));
 }
 
