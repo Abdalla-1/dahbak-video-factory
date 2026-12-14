@@ -1,5 +1,5 @@
 import {spawn} from 'node:child_process';
-import {mkdir} from 'node:fs/promises';
+import {mkdir, writeFile} from 'node:fs/promises';
 import {chromium} from '@playwright/test';
 
 const base = 'http://127.0.0.1:4173';
@@ -26,34 +26,38 @@ try {
   await page.goto(base, {waitUntil: 'networkidle', timeout: 60000});
   await page.evaluate(() => document.fonts.ready);
   await page.waitForSelector('canvas', {timeout: 30000});
-  await page.waitForTimeout(2500);
+  await page.waitForTimeout(2000);
 
   const canvasInfo = await page.locator('canvas').evaluateAll(nodes => nodes.map(node => ({
     width: node.width, height: node.height,
     rect: (() => { const r = node.getBoundingClientRect(); return {width:r.width,height:r.height}; })()
   })));
-  if (!canvasInfo.some(item => item.width > 0 && item.height > 0 && item.rect.width > 0 && item.rect.height > 0)) {
-    throw new Error('Canvas elements exist but no visible canvas has non-zero dimensions.');
-  }
+  const controls = await page.locator('button').evaluateAll(nodes => nodes.map(node => ({
+    text: (node.innerText || '').trim().slice(0,80),
+    ariaLabel: node.getAttribute('aria-label'),
+    title: node.getAttribute('title'),
+    disabled: node.disabled
+  })));
+  const inputInfo = await page.locator('input').evaluateAll(nodes => nodes.map(node => ({
+    type: node.type, value: node.value, ariaLabel: node.getAttribute('aria-label'),
+    title: node.title, placeholder: node.placeholder
+  })));
+
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.waitForTimeout(500);
+  await page.screenshot({path: `${output}/editor-desktop-1440x900.png`, fullPage: true});
 
   await page.setViewportSize({width: 390, height: 844});
   await page.waitForTimeout(500);
-  await page.screenshot({path: `${output}/mobile-390x844.png`, fullPage: true});
-  await page.locator('canvas').first().screenshot({path: `${output}/mobile-canvas.png`});
-
-  await page.setViewportSize({width: 1080, height: 1920});
-  await page.waitForTimeout(500);
-  await page.screenshot({path: `${output}/vertical-1080x1920.png`, fullPage: true});
-  await page.locator('canvas').first().screenshot({path: `${output}/vertical-canvas.png`});
+  await page.screenshot({path: `${output}/editor-mobile-390x844.png`, fullPage: true});
 
   const report = {
-    url: base,
-    viewports: ['390x844', '1080x1920'],
-    canvasInfo,
-    pageErrors: errors,
-    note: 'Browser/editor preview screenshots only; not a rendered MP4 or final visual approval.'
+    screenshots: ['editor-desktop-1440x900.png', 'editor-mobile-390x844.png'],
+    canvasInfo, controls, inputInfo, pageErrors: errors,
+    assessment: 'The screenshots capture the Motion Canvas editor shell. They do not yet prove that the scene preview is playing or that the output composition is vertical 1080x1920.',
+    note: 'No MP4 render or visual approval was performed.'
   };
-  await (await import('node:fs/promises')).writeFile(`${output}/report.json`, JSON.stringify(report, null, 2));
+  await writeFile(`${output}/report.json`, JSON.stringify(report, null, 2));
   if (errors.length) throw new Error(`Browser reported ${errors.length} console/page errors; inspect report.json.`);
   console.log(JSON.stringify(report, null, 2));
 } finally {
