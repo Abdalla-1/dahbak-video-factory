@@ -1,5 +1,4 @@
-name: Validate Dahbak Three.js 3D prototype
-
+name: Validate and render Dahbak Three.js 3D prototype
 on:
   push:
     branches: [feature/ai-studio-team]
@@ -7,12 +6,10 @@ on:
       - 'experiments/threejs-gold/**'
       - '.github/workflows/threejs-gold-prototype.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  build:
+  build-and-render:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -22,7 +19,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install dependencies
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install project dependencies
         run: npm install --no-audit --no-fund
       - name: Build 3D prototype
         run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Render silent vertical MP4
+        run: npm run render
+      - name: Upload preview and QA frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: dahbak-threejs-gold-preview
+          path: experiments/threejs-gold/output/
+          if-no-files-found: error
+          retention-days: 7

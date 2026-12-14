@@ -1,17 +1,6 @@
 {
-  "name": "dahbak-threejs-gold-prototype",
-  "private": true,
-  "version": "0.1.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
-  },
-  "dependencies": {
-    "three": "0.170.0"
-  },
-  "devDependencies": {
-    "vite": "5.4.11"
-  }
+  "name":"dahbak-threejs-gold-prototype","private":true,"version":"0.2.0","type":"module",
+  "scripts":{"dev":"vite --host 127.0.0.1","build":"vite build","render":"node scripts/render-video.mjs"},
+  "dependencies":{"@fontsource/cairo":"5.2.6","three":"0.170.0"},
+  "devDependencies":{"playwright":"1.56.1","vite":"5.4.11"}
 }

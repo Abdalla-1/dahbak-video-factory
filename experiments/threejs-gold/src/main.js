@@ -1,4 +1,9 @@
 import * as THREE from 'three';
+import '@fontsource/cairo/500.css';
+import '@fontsource/cairo/600.css';
+import '@fontsource/cairo/700.css';
+import '@fontsource/cairo/800.css';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import './style.css';
 
 const host = document.querySelector('#stage');
@@ -15,6 +20,9 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.25;
 host.prepend(renderer.domElement);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+pmrem.dispose();
 
 scene.add(new THREE.HemisphereLight(0xffe9bd, 0x171b27, 1.2));
 const key = new THREE.DirectionalLight(0xffd77b, 5.0); key.position.set(-3, 5, 5); scene.add(key);
@@ -22,7 +30,6 @@ const rim = new THREE.PointLight(0xffa928, 38, 14); rim.position.set(4, 1.8, -2)
 const strip = new THREE.PointLight(0xfff0c2, 22, 12); strip.position.set(-4, 0.8, 1); scene.add(strip);
 
 const gold = new THREE.MeshPhysicalMaterial({ color: 0xd9a62e, metalness: 0.94, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.13 });
-const darkGold = new THREE.MeshStandardMaterial({ color: 0x7b5315, metalness: 0.9, roughness: 0.32 });
 const shape = new THREE.Shape();
 shape.moveTo(-2.15, -0.88); shape.lineTo(1.82, -0.88); shape.lineTo(2.15, 0.72); shape.lineTo(-1.82, 0.72); shape.closePath();
 const geometry = new THREE.ExtrudeGeometry(shape, { depth: 0.38, bevelEnabled: true, bevelSegments: 5, steps: 1, bevelSize: 0.12, bevelThickness: 0.12, curveSegments: 12 });
