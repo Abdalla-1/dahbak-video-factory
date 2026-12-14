@@ -30,6 +30,9 @@ jobs:
           set -euo pipefail
           required=(
             agents/README.md
+            agents/pilots/karat-24-vs-21/approved-video-manifest.md
+            agents/pilots/karat-24-vs-21/production-integration.md
+            scripts/import-approved-master.sh
             agents/ORCHESTRATION.md
             agents/roles/studio-producer.md
             agents/roles/gold-research-analyst.md
