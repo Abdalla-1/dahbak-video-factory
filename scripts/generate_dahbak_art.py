@@ -68,7 +68,12 @@ def crop_vertical(im, idx):
         im = ImageEnhance.Brightness(im).enhance(1.28)
     elif mean_luma < 122:
         im = ImageEnhance.Brightness(im).enhance(1.16)
-    im = ImageEnhance.Contrast(im).enhance(1.06)
+    elif mean_luma > 178:
+        # Protect engraved bullion detail in over-bright close-ups.
+        im = ImageEnhance.Brightness(im).enhance(0.88)
+    elif mean_luma > 158:
+        im = ImageEnhance.Brightness(im).enhance(0.94)
+    im = ImageEnhance.Contrast(im).enhance(1.10)
     # Gentle lower-third gradient keeps captions legible without covering the subject.
     from PIL import ImageDraw
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
