@@ -62,9 +62,17 @@ try {
 
   const selectedExporter = await chosenSelect.locator('option:checked').textContent();
   if (!/Video\s*\(FFmpeg\)/i.test(selectedExporter || '')) throw new Error('FFmpeg exporter selection did not persist: ' + selectedExporter);
-  const renderControl = page.getByText('RENDER', {exact: true}).first();
-  await renderControl.waitFor({state: 'visible', timeout: 15000});
-  await renderControl.click();
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(button => {
+    const rect = button.getBoundingClientRect();
+    return button.textContent.trim().replace(/\\s+/g, ' ') === 'RENDER' && rect.width > 0 && rect.height > 0;
+  }), {timeout: 30000});
+  const renderButtons = await page.locator('button').evaluateAll(nodes => nodes.map((button, index) => {
+    const rect = button.getBoundingClientRect();
+    return {index, text: button.textContent.trim().replace(/\\s+/g, ' '), visible: rect.width > 0 && rect.height > 0, disabled: button.disabled, html: button.outerHTML.slice(0, 500)};
+  }));
+  const renderButtonInfo = renderButtons.find(button => button.text === 'RENDER' && button.visible && !button.disabled);
+  if (!renderButtonInfo) throw new Error('Visible enabled RENDER button not found. Buttons: ' + JSON.stringify(renderButtons));
+  await page.locator('button').nth(renderButtonInfo.index).click();
   const deadline = Date.now() + 8 * 60 * 1000;
   let mp4Files = [];
   let completed = false;
