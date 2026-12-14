@@ -76,16 +76,25 @@ try {
   const deadline = Date.now() + 8 * 60 * 1000;
   let mp4Files = [];
   let completed = false;
+  let previousSignature = '';
+  let stablePolls = 0;
   while (Date.now() < deadline) {
     await page.waitForTimeout(2000);
     mp4Files = await findMp4Files(outputDir);
-    const buttonText = (await page.locator('button').allTextContents()).map(text => text.trim());
-    if (mp4Files.length && buttonText.some(text => text === 'RENDER')) { completed = true; break; }
+    const current = [];
+    for (const file of mp4Files) {
+      try { const info = await stat(file); if (info.size > 0) current.push({path: file, size: info.size}); } catch {}
+    }
+    const signature = JSON.stringify(current);
+    if (current.length && signature === previousSignature) stablePolls += 1;
+    else stablePolls = 0;
+    previousSignature = signature;
+    if (stablePolls >= 3) { completed = true; break; }
     if (errors.some(error => !error.includes('Connection timeout when updating metadata for project'))) {
       throw new Error('Browser error during render: ' + errors.join(' | '));
     }
   }
-  if (!completed) throw new Error('Timed out waiting for FFmpeg render output. Files found: ' + JSON.stringify(mp4Files));
+  if (!completed) throw new Error('Timed out waiting for a stable FFmpeg render output. Files found: ' + JSON.stringify(mp4Files));
   const files = [];
   for (const file of mp4Files) {
     const info = await stat(file);
