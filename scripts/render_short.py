@@ -157,7 +157,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,144,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,64,64,270,1
+Style: Dahbak,Noto Sans Arabic,156,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,64,64,270,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -234,11 +234,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         subtitle = str(scene[4] or "").strip()
         if not title:
             continue
-        title_text = (r"{\an5\move(540,370,540,330,0,420)\fad(180,120)\bord8\shad5\blur0.7\fs72\fscx88\fscy88\t(0,420,\fscx100\fscy100)\1c&H0000D7FF&\3c&H00101420&}" + "\u200f" + title)
+        title_text = (r"{\an5\move(540,370,540,330,0,420)\fad(180,120)\bord7\shad4\blur0.35\fs104\fscx82\fscy82\t(0,420,\fscx100\fscy100)\1c&H0000D7FF&\3c&H00101420&}" + "\u200f" + title)
         lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{title_text}")
         if subtitle:
             # Mobile-first supporting line: larger type, heavier outline and no tiny decorative rule.
-            sub_text = (r"{\an5\move(540,455,540,435,0,360)\fad(180,120)\bord9\shad5\blur0.25\fs60\b1\1c&H00FFFFFF&\3c&H00101420&}" + "\u200f" + subtitle)
+            sub_text = (r"{\an5\move(540,455,540,435,0,360)\fad(180,120)\bord7\shad4\blur0.2\fs78\b1\1c&H00FFFFFF&\3c&H00101420&}" + "\u200f" + subtitle)
             lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{sub_text}")
 
     # Give the branded end card enough screen time and separate positioned
