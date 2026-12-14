@@ -20,6 +20,12 @@ on:
 permissions:
   contents: read
 
+# Keep only the newest render for this branch; rapid code updates must not
+# consume multiple runners rendering obsolete commits in parallel.
+concurrency:
+  group: dahbak-render-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   render:
     runs-on: ubuntu-latest
