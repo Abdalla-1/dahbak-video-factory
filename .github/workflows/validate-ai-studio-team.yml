@@ -6,6 +6,7 @@ on:
       - feature/ai-studio-team
     paths:
       - "agents/**"
+      - ".agents/skills/**"
       - ".github/workflows/validate-ai-studio-team.yml"
   workflow_dispatch:
 
@@ -23,7 +24,7 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Validate required roles and safety contracts
+      - name: Validate required roles, skill manifest, and safety contracts
         shell: bash
         run: |
           set -euo pipefail
@@ -37,12 +38,16 @@ jobs:
             agents/roles/motion-graphics-engineer.md
             agents/roles/pipeline-devops-engineer.md
             agents/roles/independent-qa-reviewer.md
+            .agents/skills/gemini-frontend-design/SKILL.md
           )
           for file in "${required[@]}"; do
             test -s "$file" || { echo "::error::Missing or empty: $file"; exit 1; }
           done
+          grep -q '^name: gemini-frontend-design$' .agents/skills/gemini-frontend-design/SKILL.md
+          grep -q '^license: Apache-2.0$' .agents/skills/gemini-frontend-design/SKILL.md
+          grep -qi "Arabic-first RTL" .agents/skills/gemini-frontend-design/SKILL.md
           grep -qi "fail-closed" agents/ORCHESTRATION.md
           grep -qi "Never use Creative Claw" agents/README.md
           grep -qi "No YouTube upload" agents/README.md
           grep -qi "approved script" agents/README.md
-          echo "Agent pack structure and shared safety rules passed."
+          echo "Agent pack, Gemini frontend skill manifest, and safety contracts passed."
