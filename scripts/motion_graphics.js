@@ -122,9 +122,7 @@ scenes.forEach((scene) => {
   const to = Math.min(duration, Number(scene.end));
   const title = String(scene.graphic_title || "");
   if (title.includes("عيار ٢٤ أنقى")) {
-    addText(3, from+0.25, to, 540, 700, "أنقى • مناسب للسبائك والادخار", 46, "H0000D7FF");
   } else if (title.includes("عيار ٢١")) {
-    addText(3, from+0.25, to, 540, 700, "أصلب نسبيًا • للمشغولات", 46, "H0000D7FF");
   } else if (title.includes("هدفك حفظ قيمة")) {
     addText(3, from+0.2, to, 540, 660, "احسب تكلفة الشراء والبيع", 48, "H0000D7FF");
     addRail(from, to, 790, "سعر الجرام", 0.35);
