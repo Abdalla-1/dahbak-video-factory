@@ -29,12 +29,13 @@ try {
 
   // Set the editor's output canvas to the channel's vertical format for this clean CI session.
   const numeric = page.locator('input[type="number"]');
-  await numeric.nth(3).fill('1080');
+  if (await numeric.count() < 6) throw new Error('Expected six numeric settings inputs in Video Settings.');
+  await numeric.nth(2).fill('1080');
+  await numeric.nth(2).press('Enter');
+  await numeric.nth(3).fill('1920');
   await numeric.nth(3).press('Enter');
-  await numeric.nth(4).fill('1920');
-  await numeric.nth(4).press('Enter');
-  await numeric.nth(6).fill('30');
-  await numeric.nth(6).press('Enter');
+  await numeric.nth(5).fill('30');
+  await numeric.nth(5).press('Enter');
   await page.waitForTimeout(1500);
 
   const settingsAfter = await numeric.evaluateAll(nodes => nodes.map(node => node.value));
