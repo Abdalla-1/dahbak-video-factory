@@ -24,7 +24,7 @@
       "image": "images/scene_03.png",
       "graphic_title": "عيار ٢٤ أنقى",
       "graphic_subtitle": "مناسب للسبائك والادخار",
-      "brightness": -0.18
+      "brightness": 0.08
     },
     {
       "start": 10.85,
@@ -32,7 +32,7 @@
       "image": "images/scene_04.png",
       "graphic_title": "سبائك وادخار",
       "graphic_subtitle": "مناسب للسبائك والادخار",
-      "brightness": -0.18
+      "brightness": 0.04
     },
     {
       "start": 14.5,
