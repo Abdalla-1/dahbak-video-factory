@@ -95,21 +95,32 @@ def transcribe_words(audio_path):
                 f"(display={len(expected_words)}, normalized={len(expected_tokens)}, "
                 f"recognized={len(recognized_tokens)})."
             )
-        aligned = []
-        for index, token in enumerate(expected_words):
-            source_index = min(
-                len(words) - 1,
-                round(index * (len(words) - 1) / max(1, len(expected_words) - 1))
-            )
-            a, b, _ = words[source_index]
-            # Preserve each detected word's local timing; evenly divide a
-            # shared interval if the transcript has a small insertion/deletion.
-            if len(expected_words) > len(words):
-                span = max(0.08, b - a)
-                a = a + span * 0.08
-                b = max(a + 0.08, b - span * 0.08)
-            aligned.append((a, b, token))
-        words = aligned
+        # Align approved wording to Whisper's actual token sequence.
+        # Exact matches keep their own timestamps; only small mismatch blocks
+        # are interpolated locally, avoiding drift across the full narration.
+        aligned = [None] * len(expected_words)
+        matcher = SequenceMatcher(None, expected_tokens, recognized_tokens, autojunk=False)
+        for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+            if tag == "equal":
+                for offset in range(i2 - i1):
+                    a, b, _ = words[j1 + offset]
+                    aligned[i1 + offset] = (a, b, expected_words[i1 + offset])
+                continue
+            if tag == "delete":
+                continue
+            source_block = words[j1:j2]
+            if not source_block:
+                left = next((aligned[k][1] for k in range(i1 - 1, -1, -1) if aligned[k]), 0.0)
+                right = next((aligned[k][0] for k in range(i2, len(aligned)) if aligned[k]), voice_duration)
+                span = max(0.12, right - left)
+            else:
+                left, right = source_block[0][0], source_block[-1][1]
+                span = max(0.12, right - left)
+            for offset in range(i2 - i1):
+                a = left + span * offset / max(1, i2 - i1)
+                b = left + span * (offset + 1) / max(1, i2 - i1)
+                aligned[i1 + offset] = (a, max(a + 0.08, b), expected_words[i1 + offset])
+        words = [item for item in aligned if item is not None]
         print("Caption wording locked to approved narration; ASR timings retained.")
     return words
 
