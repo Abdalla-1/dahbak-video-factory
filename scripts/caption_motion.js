@@ -10,7 +10,8 @@ if (!configPath || !durationArg || !outputPath) {
   process.exit(2);
 }
 const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
-const duration = Number(durationArg);\nconst offset = Number(offsetArg || 0);
+const duration = Number(durationArg);
+const offset = Number(offsetArg || 0);
 if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(offset) || offset < 0 || !Array.isArray(config.scenes) || !config.scenes.length) {
   throw new Error("Invalid duration or scenes.");
 }
