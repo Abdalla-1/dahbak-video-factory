@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - 'scripts/render_short.py'
+      - 'scripts/motion_graphics_clean.js'
       - 'scripts/motion_graphics.js'
       - 'scripts/caption_motion.js'
       - 'scripts/prepare_visual_repair.py'
