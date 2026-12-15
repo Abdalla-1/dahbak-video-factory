@@ -70,6 +70,8 @@ jobs:
           rm -f content/shorts/karat-24-vs-21/images/scene_*.png
           python scripts/generate_dahbak_art.py
           test "$(find content/shorts/karat-24-vs-21/images -maxdepth 1 -type f -name 'scene_*.png' | wc -l)" -eq 12
+      - name: Enforce premium template quality gates
+        run: python scripts/validate_premium_template.py
       - name: Render using the approved WAV
         env:
           SHORT_ID: ${{ inputs.short_id || 'karat-24-vs-21' }}
