@@ -47,6 +47,12 @@ def main():
     if TARGET.exists():
         shutil.rmtree(TARGET)
     (TARGET / "images").mkdir(parents=True)
+    # Seed the candidate with all twelve original scene photos first; only the
+    # five selected jewelry scenes below are then replaced with repair stills.
+    for source_image in sorted((SOURCE / "images").glob("scene_*.png")):
+        shutil.copy2(source_image, TARGET / "images" / source_image.name)
+    if len(list((TARGET / "images").glob("scene_*.png"))) != 12:
+        raise RuntimeError("Expected all twelve original scene images in the repair candidate.")
     # Copy, never edit, the approved WAV and JSON into a separate candidate folder.
     shutil.copy2(SOURCE / "voice.wav", TARGET / "voice.wav")
     config = json.loads((SOURCE / "script.json").read_text(encoding="utf-8"))
