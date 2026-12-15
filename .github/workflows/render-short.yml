@@ -74,3 +74,34 @@ jobs:
           path: dist/${{ inputs.short_id || 'karat-24-vs-21' }}.mp4
           if-no-files-found: error
           retention-days: 7
+
+      - name: Prepare isolated free-stock visual repair candidate
+        if: ${{ (inputs.short_id || 'karat-24-vs-21') == 'karat-24-vs-21' }}
+        run: python scripts/prepare_visual_repair.py
+
+      - name: Verify repair candidate preserves approved narration
+        if: ${{ (inputs.short_id || 'karat-24-vs-21') == 'karat-24-vs-21' }}
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          approved = Path("content/shorts/karat-24-vs-21/voice.wav").read_bytes()
+          candidate = Path("content/shorts/karat-24-vs-21-repair-v1/voice.wav").read_bytes()
+          assert approved == candidate
+          print("Approved narration SHA256:", hashlib.sha256(approved).hexdigest())
+          PY
+
+      - name: Render separate visual repair candidate
+        if: ${{ (inputs.short_id || 'karat-24-vs-21') == 'karat-24-vs-21' }}
+        run: python scripts/render_short.py karat-24-vs-21-repair-v1
+
+      - name: Upload visual repair candidate
+        if: ${{ (inputs.short_id || 'karat-24-vs-21') == 'karat-24-vs-21' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dahbak-visual-repair-candidate-v1
+          path: |
+            dist/karat-24-vs-21-repair-v1.mp4
+            content/shorts/karat-24-vs-21-repair-v1/IMAGE_CREDITS.md
+          if-no-files-found: error
+          retention-days: 7
