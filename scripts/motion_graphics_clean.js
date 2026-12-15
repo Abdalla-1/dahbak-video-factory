@@ -12,10 +12,10 @@ const ts = v => {
   return h+":"+String(m).padStart(2,"0")+":"+String(Math.floor((n%6000)/100)).padStart(2,"0")+"."+String(n%100).padStart(2,"0");
 };
 const ev=(layer,a,b,p)=>"Dialogue: "+layer+","+ts(a)+","+ts(b)+",Dahbak,,0,0,0,,"+p;
-const GOLD="&H0000CFFF&", LIGHT="&H88D7FF&";
+const GOLD="&H0000CFFF&", LIGHT="&H88D7FF&"; // transparent amber comparison plates; avoid opaque black blocks
 const rect=(x,y,w,h,color=GOLD)=>"{\\an7\\pos("+x+","+y+")\\fad(180,180)\\bord0\\shad0\\1c"+color+"\\p1}m 0 0 l "+w+" 0 l "+w+" "+h+" l 0 "+h+"{\\p0}";
 const dot=(x,y)=>"{\\an7\\move("+x+","+y+","+(x+24)+","+(y-16)+",0,520)\\fad(180,240)\\bord0\\shad0\\blur1.4\\1c"+LIGHT+"\\p1}m 0 0 b 18 -12 30 12 12 22 b -8 30 -18 10 0 0{\\p0}";
-const pill=(x,y,w,h)=>"{\\an7\\pos("+x+","+y+")\\fad(180,180)\\bord2\\shad3\\1c&H00100B05&\\3c"+GOLD+"\\p1}m 18 0 l "+(w-18)+" 0 b "+w+" 0 "+w+" "+h+" "+(w-18)+" "+h+" l 18 "+h+" b 0 "+h+" 0 0 18 0{\\p0}";
+const pill=(x,y,w,h)=>"{\\an7\\pos("+x+","+y+")\\fad(180,180)\\bord2\\shad3\\1c&H66321A00&\\3c"+GOLD+"\\p1}m 18 0 l "+(w-18)+" 0 b "+w+" 0 "+w+" "+h+" "+(w-18)+" "+h+" l 18 "+h+" b 0 "+h+" 0 0 18 0{\\p0}";
 const line=(x,y,w,color=LIGHT)=>rect(x,y,w,5,color);
 const templates = {
   compare(a,b) {
