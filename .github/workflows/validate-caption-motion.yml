@@ -38,7 +38,7 @@ jobs:
             {"start":10.5,"end":14,"graphic_title":"هتبيع بكام؟"}
           ]}
           JSON
-          node scripts/caption_motion.js /tmp/sample-script.json 14 /tmp/caption-motion.ass
+          node scripts/caption_motion.js /tmp/sample-script.json 14 0 /tmp/caption-motion.ass
           test "$(grep -c '^Dialogue:' /tmp/caption-motion.ass)" -ge 12
           grep -q 'نقاء أعلى' /tmp/caption-motion.ass
           grep -q 'للمشغولات' /tmp/caption-motion.ass
