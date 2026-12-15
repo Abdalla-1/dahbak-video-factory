@@ -389,7 +389,7 @@ def main():
     caption_motion_ass = work_dir / f"{short_id}_caption_motion.ass"
     run([
         "node", str(ROOT / "scripts" / "caption_motion.js"),
-        str(config_path), f"{voice_duration:.3f}", str(caption_motion_ass)
+        str(config_path), f"{voice_duration:.3f}", f"{CAPTION_DELAY:.3f}", str(caption_motion_ass)
     ])
     with ass_path.open("a", encoding="utf-8") as ass_file:
         ass_file.write("\n" + motion_ass.read_text(encoding="utf-8"))
