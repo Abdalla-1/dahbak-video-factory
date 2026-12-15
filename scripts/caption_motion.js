@@ -6,7 +6,7 @@
 const fs = require("node:fs");
 const [configPath, durationArg, offsetArg, outputPath] = process.argv.slice(2);
 if (!configPath || !durationArg || !outputPath) {
-  console.error("Usage: node scripts/caption_motion.js script.json voice-duration output.ass");
+  console.error("Usage: node scripts/caption_motion.js script.json voice-duration offset-seconds output.ass");
   process.exit(2);
 }
 const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
