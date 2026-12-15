@@ -216,7 +216,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         # karaoke overrides split the bidi run and can reverse word order in libass.
         phrase = " ".join(token for _, _, token in timed_words)
         safe_phrase = phrase.replace("{", r"\{").replace("}", r"\}")
-        phrase_text = r"{\fad(100,90)\be1}" + "\u200f" + safe_phrase
+        phrase_text = r"{\fad(110,100)\be1\fscx84\fscy84\t(0,190,\fscx100\fscy100)\blur1\t(0,190,\blur0)}" + "\u200f" + safe_phrase
         # Delay spoken captions to the audible onset, preserving ASR timing gaps.
         a = min(max(0.0, group_start + CAPTION_DELAY), voice_duration)
         b = min(max(a + 0.12, group_end + CAPTION_DELAY), voice_duration)
@@ -385,8 +385,14 @@ def main():
         "node", str(ROOT / "scripts" / "motion_graphics.js"),
         str(config_path), f"{voice_duration:.3f}", str(motion_ass)
     ])
+    caption_motion_ass = work_dir / f"{short_id}_caption_motion.ass"
+    run([
+        "node", str(ROOT / "scripts" / "caption_motion.js"),
+        str(config_path), f"{voice_duration:.3f}", str(caption_motion_ass)
+    ])
     with ass_path.open("a", encoding="utf-8") as ass_file:
         ass_file.write("\n" + motion_ass.read_text(encoding="utf-8"))
+        ass_file.write("\n" + caption_motion_ass.read_text(encoding="utf-8"))
 
     clips = []
     for index, (start, end, image_path, _, _, fit_mode, brightness, zoom, add_frame) in enumerate(normalized_scenes, start=1):
