@@ -9,7 +9,10 @@ on:
       - 'scripts/render_short.py'
       - 'scripts/motion_graphics.js'
       - 'scripts/caption_motion.js'
-      - 'content/shorts/karat-24-vs-21/**'
+      - 'content/shorts/karat-24-vs-21/script.json'
+      - 'content/shorts/karat-24-vs-21/voice.wav'
+      - 'content/shorts/karat-24-vs-21/voice.request.json'
+      - 'content/shorts/karat-24-vs-21/images/scene_*.png'
       - '.github/workflows/render-short.yml'
   workflow_dispatch:
     inputs:
