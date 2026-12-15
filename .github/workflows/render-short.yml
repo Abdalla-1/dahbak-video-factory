@@ -11,6 +11,7 @@ on:
       - 'scripts/motion_graphics.js'
       - 'scripts/caption_motion.js'
       - 'scripts/prepare_visual_repair.py'
+      - 'templates/dahbak-premium-vertical-v1/**'
       - 'content/shorts/karat-24-vs-21/script.json'
       - 'content/shorts/karat-24-vs-21/voice.wav'
       - 'content/shorts/karat-24-vs-21/voice.request.json'
