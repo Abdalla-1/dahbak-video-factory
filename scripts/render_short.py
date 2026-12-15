@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VALID_ID = re.compile(r"^[a-zA-Z0-9_-]{1,40}$")
 FPS = 30
-CAPTION_DELAY = 1.0  # Correct the observed one-second early caption onset.
+CAPTION_DELAY = 0.0  # ASR word timestamps already follow the approved WAV; never add a fixed offset.
 
 
 def run(args):
@@ -217,7 +217,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         phrase = " ".join(token for _, _, token in timed_words)
         safe_phrase = phrase.replace("{", r"\{").replace("}", r"\}")
         phrase_text = r"{\fad(110,100)\be1\fscx84\fscy84\t(0,190,\fscx100\fscy100)\blur1\t(0,190,\blur0)}" + "\u200f" + safe_phrase
-        # Delay spoken captions to the audible onset, preserving ASR timing gaps.
+        # Keep the ASR timestamps unchanged; the approved WAV is the timing source of truth.
         a = min(max(0.0, group_start + CAPTION_DELAY), voice_duration)
         b = min(max(a + 0.12, group_end + CAPTION_DELAY), voice_duration)
         lines.append(f"Dialogue: 0,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{phrase_text}")
