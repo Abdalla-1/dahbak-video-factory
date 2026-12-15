@@ -378,6 +378,7 @@ def main():
             timed_captions.append((a, b, caption))
         write_ass(ass_path, timed_captions, voice_duration)
 
+    # Arabic kinetic captions pop in on the spoken beat; companion vector badges add topic cues.
     # JavaScript-driven kinetic overlays: progress rail, karat markers and glints.
     # These are graphics-only; source photography and camera framing remain locked.
     motion_ass = work_dir / f"{short_id}_motion.ass"
