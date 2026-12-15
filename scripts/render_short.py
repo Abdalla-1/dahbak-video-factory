@@ -157,7 +157,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,156,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,64,64,270,1
+Style: Dahbak,Noto Sans Arabic,156,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,64,64,380,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -203,7 +203,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Dahbak,Noto Sans Arabic,144,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,64,64,270,1
+Style: Dahbak,Noto Sans Arabic,112,&H00FFFFFF,&H0000D7FF,&H00101420,&HAA000000,-1,0,1,6,3,2,64,64,270,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -239,7 +239,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         b = min(max(a + 0.5, float(scene[1]) + CAPTION_DELAY), voice_duration)
         raw_title = str(scene[3] or "").strip()
         title = next((label for keys, label in title_rules if any(key in raw_title for key in keys)), "معلومة مهمة")
-        title_text = (r"{\\an5\\move(540,370,540,330,0,420)\\fad(180,120)\\bord7\\shad4\\blur0.35\\fs104\\fscx82\\fscy82\\t(0,420,\\fscx100\\fscy100)\\1c&H0000D7FF&\\3c&H00101420&}" + "\u200f" + title)
+        title_text = (r"{\an5\move(540,370,540,330,0,420)\\fad(180,120)\\bord7\\shad4\\blur0.35\\fs104\\fscx82\\fscy82\\t(0,420,\\fscx100\\fscy100)\\1c&H0000D7FF&\\3c&H00101420&}" + "\u200f" + title)
         lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{title_text}")
 
     # Give the branded end card enough screen time and separate positioned
