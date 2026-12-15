@@ -225,21 +225,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         # Context labels are rendered once in the scene title area below.
         # Avoid a duplicate per-caption tag that collided with the title.
  
-    # Scene-matched motion graphics: compact labels, gold accent bars and a
-    # soft moving light sweep. The photo/camera remains locked off.
+    # One short editorial title per scene; captions carry the spoken words.
+    title_rules = [
+        (("مش كل الحالات", "الاختيار حسب"), "٢٤ ولا ٢١؟"),
+        (("عيار ٢٤ أنقى", "سبائك وادخار"), "نقاء أعلى"),
+        (("عيار ٢١ الأشهر", "المشغولات المصرية"), "للمشغولات"),
+        (("هدفك حفظ قيمة", "احسب التكلفة"), "احسب التكلفة"),
+        (("قارن قبل", "سعر الجرام والمصنعية"), "قارن قبل الشراء"),
+        (("قبل ما تدفع", "هتبيع بكام"), "سعر إعادة البيع"),
+    ]
     for scene in (scene_graphics or []):
         a = min(max(0.0, float(scene[0]) + CAPTION_DELAY), voice_duration)
         b = min(max(a + 0.5, float(scene[1]) + CAPTION_DELAY), voice_duration)
-        title = str(scene[3] or "").strip()
-        subtitle = str(scene[4] or "").strip()
-        if not title:
-            continue
-        title_text = (r"{\an5\move(540,370,540,330,0,420)\fad(180,120)\bord7\shad4\blur0.35\fs104\fscx82\fscy82\t(0,420,\fscx100\fscy100)\1c&H0000D7FF&\3c&H00101420&}" + "\u200f" + title)
+        raw_title = str(scene[3] or "").strip()
+        title = next((label for keys, label in title_rules if any(key in raw_title for key in keys)), "معلومة مهمة")
+        title_text = (r"{\\an5\\move(540,370,540,330,0,420)\\fad(180,120)\\bord7\\shad4\\blur0.35\\fs104\\fscx82\\fscy82\\t(0,420,\\fscx100\\fscy100)\\1c&H0000D7FF&\\3c&H00101420&}" + "\u200f" + title)
         lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{title_text}")
-        if subtitle:
-            # Mobile-first supporting line: larger type, heavier outline and no tiny decorative rule.
-            sub_text = (r"{\an5\move(540,455,540,435,0,360)\fad(180,120)\bord7\shad4\blur0.2\fs78\b1\1c&H00FFFFFF&\3c&H00101420&}" + "\u200f" + subtitle)
-            lines.append(f"Dialogue: 3,{ass_time(a)},{ass_time(b)},Dahbak,,0,0,0,,{sub_text}")
 
     # Give the branded end card enough screen time and separate positioned
     # lines so Arabic text never collapses into one tiny horizontal sentence.
@@ -378,18 +379,11 @@ def main():
             timed_captions.append((a, b, caption))
         write_ass(ass_path, timed_captions, voice_duration)
 
-    # Arabic kinetic captions pop in on the spoken beat; companion vector badges add topic cues.
-    # JavaScript-driven kinetic overlays: progress rail, karat markers and glints.
-    # These are graphics-only; source photography and camera framing remain locked.
+    # Single clean graphics layer: no companion badge layer and no duplicate CTA.
     motion_ass = work_dir / f"{short_id}_motion.ass"
     run([
-        "node", str(ROOT / "scripts" / "motion_graphics.js"),
+        "node", str(ROOT / "scripts" / "motion_graphics_clean.js"),
         str(config_path), f"{voice_duration:.3f}", str(motion_ass)
-    ])
-    caption_motion_ass = work_dir / f"{short_id}_caption_motion.ass"
-    run([
-        "node", str(ROOT / "scripts" / "caption_motion.js"),
-        str(config_path), f"{voice_duration:.3f}", f"{CAPTION_DELAY:.3f}", str(caption_motion_ass)
     ])
     with ass_path.open("a", encoding="utf-8") as ass_file:
         ass_file.write("\n" + motion_ass.read_text(encoding="utf-8"))
