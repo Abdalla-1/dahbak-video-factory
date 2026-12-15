@@ -1,0 +1,77 @@
+{
+  "template_id": "dahbak-premium-vertical-v1",
+  "name": "دهبك — القالب الذهبي الواضح",
+  "version": 1,
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "inputs": {
+    "script": "script.json",
+    "voice": "voice.wav",
+    "images": "images/scene_XX.png"
+  },
+  "timing": {
+    "source_of_truth": "voice.wav",
+    "captions": "Arabic word-level ASR timings from the supplied WAV",
+    "reject_if_script_audio_mismatch": true
+  },
+  "typography": {
+    "headline_words_min": 2,
+    "headline_words_max": 5,
+    "headline_rule": "one short editorial headline per scene; never duplicate spoken narration",
+    "rtl": true,
+    "caption_position": "lower safe area"
+  },
+  "visual": {
+    "palette": {
+      "gold": "#D7A928",
+      "ivory": "#FFF8E8",
+      "charcoal": "#171717",
+      "warm_light": "#F4D98B"
+    },
+    "photo_rule": "one unique realistic photo per scene matched to the spoken sentence",
+    "motion": [
+      "gentle push-in",
+      "subtle parallax",
+      "animated comparison bars",
+      "animated cost breakdown",
+      "soft light sweep",
+      "clean crossfade"
+    ],
+    "avoid": [
+      "camera shake",
+      "black bars",
+      "dark full-screen overlays",
+      "duplicated subtitles",
+      "fake-looking gold",
+      "women's bodies",
+      "worn jewelry"
+    ]
+  },
+  "scene_templates": [
+    "hook",
+    "compare",
+    "purity",
+    "craft",
+    "cost",
+    "resale",
+    "takeaway"
+  ],
+  "end_card": {
+    "duration_seconds": 3.2,
+    "brand": "دهبك",
+    "cta": "اشترك الآن",
+    "support": "وفعّل جرس التنبيهات"
+  },
+  "quality_gates": {
+    "audio_video_sync": true,
+    "arabic_rtl": true,
+    "unique_images": true,
+    "headline_not_duplicate_caption": true,
+    "cta_required": true,
+    "full_playback_check": true
+  }
+}
