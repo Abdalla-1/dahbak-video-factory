@@ -4,14 +4,14 @@
  * Adds one animated editorial cue and a vector badge per scene.
  */
 const fs = require("node:fs");
-const [configPath, durationArg, outputPath] = process.argv.slice(2);
+const [configPath, durationArg, offsetArg, outputPath] = process.argv.slice(2);
 if (!configPath || !durationArg || !outputPath) {
   console.error("Usage: node scripts/caption_motion.js script.json voice-duration output.ass");
   process.exit(2);
 }
 const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
-const duration = Number(durationArg);
-if (!Number.isFinite(duration) || duration <= 0 || !Array.isArray(config.scenes) || !config.scenes.length) {
+const duration = Number(durationArg);\nconst offset = Number(offsetArg || 0);
+if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(offset) || offset < 0 || !Array.isArray(config.scenes) || !config.scenes.length) {
   throw new Error("Invalid duration or scenes.");
 }
 function assTime(value) {
