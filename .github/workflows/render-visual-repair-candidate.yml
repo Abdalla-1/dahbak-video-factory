@@ -1,0 +1,61 @@
+name: Render Dahbak visual repair candidate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dahbak-visual-repair-candidate
+  cancel-in-progress: true
+
+jobs:
+  repair-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repair branch
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fontconfig libass9 libfribidi0 libharfbuzz0b
+          fc-cache -f
+          fc-match -f '%{family} | %{file}\n' 'Noto Sans Arabic'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install local rendering dependencies
+        run: python -m pip install --upgrade pillow faster-whisper
+
+      - name: Prepare isolated visual-only repair candidate
+        run: python scripts/prepare_visual_repair.py
+
+      - name: Verify copied approved narration is unchanged
+        run: |
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          a = Path("content/shorts/karat-24-vs-21/voice.wav").read_bytes()
+          b = Path("content/shorts/karat-24-vs-21-repair-v1/voice.wav").read_bytes()
+          assert a == b, "Narration WAV changed in repair candidate"
+          print("WAV SHA256:", hashlib.sha256(a).hexdigest())
+          PY
+
+      - name: Render separate candidate using copied script and approved WAV
+        run: python scripts/render_short.py karat-24-vs-21-repair-v1
+
+      - name: Upload repair candidate and photo credits
+        uses: actions/upload-artifact@v4
+        with:
+          name: dahbak-visual-repair-candidate-v1
+          path: |
+            dist/karat-24-vs-21-repair-v1.mp4
+            content/shorts/karat-24-vs-21-repair-v1/IMAGE_CREDITS.md
+          if-no-files-found: error
+          retention-days: 7
