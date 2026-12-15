@@ -31,8 +31,8 @@ function safe(value) {
 }
 const events = [];
 for (const scene of config.scenes) {
-  const start = Math.max(0, Number(scene.start) + 0.24);
-  const end = Math.min(duration, Number(scene.end));
+  const start = Math.max(0, Number(scene.start) + offset + 0.24);
+  const end = Math.min(duration, Number(scene.end) + offset);
   if (!(end > start + 0.35)) continue;
   const title = safe(scene.graphic_title);
   let label = "معلومة مهمة";
