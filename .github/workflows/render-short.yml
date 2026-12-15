@@ -8,6 +8,7 @@ on:
     paths:
       - 'scripts/render_short.py'
       - 'scripts/motion_graphics.js'
+      - 'scripts/caption_motion.js'
       - 'content/shorts/karat-24-vs-21/**'
       - '.github/workflows/render-short.yml'
   workflow_dispatch:
