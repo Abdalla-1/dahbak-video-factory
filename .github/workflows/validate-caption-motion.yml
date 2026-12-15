@@ -1,0 +1,47 @@
+name: Validate Dahbak caption motion
+on:
+  push:
+    branches:
+      - feature/ai-studio-team
+    paths:
+      - "scripts/caption_motion.js"
+      - "scripts/render_short.py"
+      - ".github/workflows/validate-caption-motion.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dahbak-caption-motion-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate-caption-motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Syntax and deterministic output checks
+        run: |
+          set -euo pipefail
+          node --check scripts/caption_motion.js
+          python3 -m py_compile scripts/render_short.py
+          cat > /tmp/sample-script.json <<'JSON'
+          {"scenes":[
+            {"start":0,"end":3.5,"graphic_title":"عيار ٢٤ أنقى"},
+            {"start":3.5,"end":7,"graphic_title":"المشغولات المصرية"},
+            {"start":7,"end":10.5,"graphic_title":"احسب التكلفة كاملة"},
+            {"start":10.5,"end":14,"graphic_title":"هتبيع بكام؟"}
+          ]}
+          JSON
+          node scripts/caption_motion.js /tmp/sample-script.json 14 /tmp/caption-motion.ass
+          test "$(grep -c '^Dialogue:' /tmp/caption-motion.ass)" -ge 12
+          grep -q 'نقاء أعلى' /tmp/caption-motion.ass
+          grep -q 'للمشغولات' /tmp/caption-motion.ass
+          grep -q 'احسب التكلفة' /tmp/caption-motion.ass
+          grep -q 'قبل ما تشتري' /tmp/caption-motion.ass
+          echo "Caption motion syntax, cue mapping, and vector icon output passed."
