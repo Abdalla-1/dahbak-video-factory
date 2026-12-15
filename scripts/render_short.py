@@ -402,16 +402,16 @@ def main():
             vf = (
                 "split[bg][fg];"
                 "[bg]scale=1080:1920:force_original_aspect_ratio=increase,"
-                "crop=1080:1920,boxblur=28:10,eq=brightness=-0.24:saturation=1.12[back];"
+                "crop=1080:1920,boxblur=28:10,eq=brightness=-0.08:saturation=1.08[back];"
                 "[fg]scale=1080:1920:force_original_aspect_ratio=decrease[front];"
                 "[back][front]overlay=(W-w)/2:(H-h)/2,"
                 + ("drawbox=x=18:y=520:w=iw-36:h=880:color=0xD7A928@0.92:t=4," if add_frame else "")
-                + "zoompan=z='min(max(zoom,pzoom)+0.00035,1.08)':"
-                  "x='iw/2-(iw/zoom/2)+sin(on/48)*12':"
-                  "y='ih/2-(ih/zoom/2)+cos(on/60)*10':"
+                + "zoompan=z='min(max(zoom,pzoom)+0.00028,1.07)':"
+                  "x='iw/2-(iw/zoom/2)':"
+                  "y='ih/2-(ih/zoom/2)':"
                   "d=1:s=1080x1920:fps=30,"
                   "eq=contrast=1.06:saturation=1.10:gamma=1.01,"
-                  "vignette=PI/5,unsharp=5:5:0.35:3:3:0.0,"
+                  "vignette=PI/8,unsharp=5:5:0.35:3:3:0.0,"
                   "setsar=1,format=yuv420p"
             )
             video_filter_option = ["-filter_complex", vf]
@@ -422,9 +422,9 @@ def main():
                 + "crop=1280:2276,"
                 + (f"eq=brightness={brightness}:contrast=1.04:saturation=1.10," if abs(brightness) > 0.001 else "")
                 + "scale=1080:1920:flags=lanczos,"
-                + "zoompan=z='min(max(zoom,pzoom)+0.0005,1.12)':"
-                  "x='iw/2-(iw/zoom/2)+sin(on/42)*24':"
-                  "y='ih/2-(ih/zoom/2)+cos(on/55)*18':"
+                + "zoompan=z='min(max(zoom,pzoom)+0.00032,1.08)':"
+                  "x='iw/2-(iw/zoom/2)':"
+                  "y='ih/2-(ih/zoom/2)':"
                   "d=1:s=1080x1920:fps=30,"
                   "eq=contrast=1.08:saturation=1.14:gamma=1.015,"
                   "vignette=PI/5,unsharp=5:5:0.45:3:3:0.0,"
