@@ -10,6 +10,7 @@ on:
   push:
     paths:
       - "content/shorts/**/voice.request.json"
+      - ".github/workflows/generate-voice.yml"
 
 permissions:
   contents: write
@@ -32,21 +33,41 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_PATH: ${{ inputs.request_path }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
         run: |
           python - <<'PY'
-          import os, pathlib
+          import os, pathlib, subprocess
           if os.environ["EVENT_NAME"] == "workflow_dispatch":
-              raw = os.environ.get("INPUT_PATH", "")
+              candidates = [os.environ.get("INPUT_PATH", "")]
           else:
-              raw = "content/shorts/karat-24-vs-21/voice.request.json"
+              before = os.environ.get("BEFORE_SHA", "")
+              after = os.environ.get("AFTER_SHA", "")
+              zero = "0" * 40
+              if not before or before == zero:
+                  changed = subprocess.check_output(
+                      ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", after],
+                      text=True
+                  ).splitlines()
+              else:
+                  changed = subprocess.check_output(
+                      ["git", "diff", "--name-only", before, after],
+                      text=True
+                  ).splitlines()
+              candidates = [p for p in changed if p.startswith("content/shorts/") and p.endswith("/voice.request.json")]
+          candidates = list(dict.fromkeys(candidates))
+          if len(candidates) != 1:
+              raise SystemExit(f"Expected exactly one changed voice.request.json; found {len(candidates)}: {candidates}")
+          raw = candidates[0]
           p = pathlib.PurePosixPath(raw)
           if p.is_absolute() or ".." in p.parts or not raw.startswith("content/shorts/") or not raw.endswith("/voice.request.json"):
               raise SystemExit("Invalid request path.")
           if not pathlib.Path(raw).is_file():
-              raise SystemExit("Voice request file does not exist.")
+              raise SystemExit(f"Voice request file does not exist: {raw}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write("path=" + raw + "\n")
-              out.write("folder=" + str(p.parent) + "\n")
+              out.write("path=" + raw + "\\n")
+              out.write("folder=" + str(p.parent) + "\\n")
+          print(f"Using voice request: {raw}")
           PY
       - name: Generate Charon WAV (uses Gemini API quota)
         env:
