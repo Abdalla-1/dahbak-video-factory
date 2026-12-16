@@ -4,8 +4,6 @@ on:
   push:
     paths:
       - "content/shorts/**/storyboard.json"
-      - "scripts/generate_storyboard_images.py"
-      - ".github/workflows/generate-storyboard-images.yml"
   workflow_dispatch:
     inputs:
       short_id:
@@ -49,8 +47,7 @@ jobs:
                   files=subprocess.check_output(["git","diff","--name-only",before,after],text=True).splitlines()
               else:
                   files=subprocess.check_output(["git","show","--pretty=","--name-only",after],text=True).splitlines()
-              found=[p.split("/")[2] for p in files if p.startswith("content/shorts/") and p.endswith("/storyboard.json")]
-              found=sorted(set(found))
+              found=sorted(set(p.split("/")[2] for p in files if p.startswith("content/shorts/") and p.endswith("/storyboard.json")))
               if len(found)!=1:
                   raise SystemExit(f"Expected one changed storyboard; found {found}")
               short_id=found[0]
