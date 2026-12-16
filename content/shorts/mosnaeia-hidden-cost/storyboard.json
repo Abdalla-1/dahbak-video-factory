@@ -1,6 +1,6 @@
 {
   "format": "9:16",
-  "visual_style": "premium documentary product photography, real Egyptian gold retail/workshop context, warm controlled gold highlights, deep charcoal backgrounds, sharp details, realistic materials, no fake CGI look",
+  "visual_style": "premium documentary product photography, realistic Egyptian gold retail and workshop still-life context, warm controlled gold highlights, deep charcoal backgrounds, sharp details, realistic materials, no fake CGI look",
   "global_exclusions": [
     "no people",
     "no hands",
@@ -13,54 +13,13 @@
     "no shaky camera"
   ],
   "scenes": [
-    {
-      "id": 1,
-      "beat": "hook",
-      "duration_target_s": 4,
-      "visual": "macro still-life of one real gold bracelet and gold bar on a dark jeweller's counter, dramatic but natural warm side light, empty dark space in upper third for Arabic overlay",
-      "overlay": "فيه تكلفة غير سعر الجرام",
-      "motion": "slow 2D parallax and gentle highlight sweep"
-    },
-    {
-      "id": 2,
-      "beat": "definition",
-      "duration_target_s": 5,
-      "visual": "close-up still-life of traditional goldsmith bench tools and a finished gold piece, no craftsman visible, authentic metalworking textures",
-      "overlay": "المصنعية = تكلفة الشغل",
-      "motion": "subtle animated line tracing the tools; no camera shake"
-    },
-    {
-      "id": 3,
-      "beat": "variation",
-      "duration_target_s": 5,
-      "visual": "two different gold jewelry designs arranged separately on neutral dark velvet, one simple and one intricate, neither worn, no price tags",
-      "overlay": "بتختلف حسب القطعة",
-      "motion": "split-screen reveal and clean comparison brackets"
-    },
-    {
-      "id": 4,
-      "beat": "total_cost",
-      "duration_target_s": 5,
-      "visual": "calculator, blank generic invoice paper, pen and gold piece on a clean counter, invoice intentionally has no legible text",
-      "overlay": "اسأل عن الإجمالي",
-      "motion": "animated sum line and subtle counter highlight"
-    },
-    {
-      "id": 5,
-      "beat": "resale",
-      "duration_target_s": 5,
-      "visual": "gold jewelry beside a neutral buyback counter scale and blank receipt, no people, no store branding",
-      "overlay": "واسأل هتبيع بكام",
-      "motion": "two-way arrow graphic from purchase to resale, no monetary figures"
-    },
-    {
-      "id": 6,
-      "beat": "close",
-      "duration_target_s": 5,
-      "visual": "gold piece in a premium protective box beside a folded blank invoice on charcoal surface, clean centered composition",
-      "overlay": "قارن قبل ما تدفع",
-      "motion": "premium Dahbak logo/end-card reveal with subscribe and bell"
-    }
+    {"id":1,"beat":"hook","duration_target_s":4,"visual":"macro still-life of one real gold bracelet and gold bar on a dark jeweller's counter, dramatic but natural warm side light, empty dark space in upper third for Arabic overlay","overlay":"فيه تكلفة غير سعر الجرام","motion":"slow 2D parallax and gentle highlight sweep"},
+    {"id":2,"beat":"definition","duration_target_s":5,"visual":"close-up still-life of traditional goldsmith bench tools and a finished gold piece, no craftsman visible, authentic metalworking textures","overlay":"المصنعية = تكلفة الشغل","motion":"subtle animated line tracing the tools; no camera shake"},
+    {"id":3,"beat":"variation","duration_target_s":5,"visual":"two different gold jewelry designs arranged separately on neutral dark velvet, one simple and one intricate, neither worn, no price tags","overlay":"بتختلف حسب القطعة","motion":"split-screen reveal and clean comparison brackets"},
+    {"id":4,"beat":"total_cost","duration_target_s":5,"visual":"calculator, blank generic invoice paper, pen and gold piece on a clean counter, invoice intentionally has no legible text","overlay":"اسأل عن الإجمالي","motion":"animated sum line and subtle counter highlight"},
+    {"id":5,"beat":"resale","duration_target_s":5,"visual":"gold jewelry beside a neutral buyback counter scale and blank receipt, no people, no store branding","overlay":"واسأل هتبيع بكام","motion":"two-way arrow graphic from purchase to resale, no monetary figures"},
+    {"id":6,"beat":"close","duration_target_s":5,"visual":"gold piece in a premium protective box beside a folded blank invoice on charcoal surface, clean centered composition","overlay":"قارن قبل ما تدفع","motion":"premium Dahbak logo/end-card reveal with subscribe and bell"}
   ],
-  "approved_for_image_generation": true
+  "approved_for_image_generation": true,
+  "storyboard_revision": 2
 }
