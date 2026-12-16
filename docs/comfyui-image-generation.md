@@ -38,3 +38,7 @@ The prompt pack uses portrait dimensions 1024×1792 and excludes people, hands, 
 The integration uses ComfyUI's documented `POST /prompt`, `/history/{prompt_id}` and `/view` routes. See the [official API route documentation](https://github.com/Comfy-Org/docs/blob/main/development/comfyui-server/comms_routes.mdx) and [official WebSocket example](https://github.com/Comfy-Org/ComfyUI/blob/master/script_examples/websockets_api_example.py).
 
 The read-only endpoint check remains separate. Wikimedia Commons licensed photographs remain a separate fallback, not AI-generated images.
+
+## Shared library handoff
+
+After generation, the workflow registers every output in the shared library under `assets/image-library/candidates/<short_id>/`, updates `assets/image-library/index.json`, and commits those candidate files. The agent can search approved assets by Arabic or English keywords using `scripts/search_image_library.py`. Generated images remain excluded from normal search until a human approves them and changes their status to `approved`. The workflow needs repository `contents: write` permission to persist candidate files.
