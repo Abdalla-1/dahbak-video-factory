@@ -1,0 +1,77 @@
+{
+  "provider": "ComfyUI",
+  "status": "prompt_pack_ready_generation_not_run",
+  "short_id": "mosnaeia-hidden-cost",
+  "model": "not_selected",
+  "workflow_api_json": "not_configured",
+  "image_count": 6,
+  "global_note": "Prompts only. Connect a secured ComfyUI GPU endpoint and configure an exported API workflow before generation. Generated images require human visual approval.",
+  "images": [
+    {
+      "scene": 1,
+      "scene_id": 1,
+      "beat": "hook",
+      "prompt": "premium documentary product photography, realistic Egyptian gold retail and workshop still-life context, warm controlled gold highlights, deep charcoal backgrounds, sharp details, realistic materials, no fake CGI look. macro still-life of one real gold bracelet and gold bar on a dark jeweller's counter, dramatic but natural warm side light, empty dark space in upper third for Arabic overlay. Vertical 9:16 composition, premium realistic commercial still-life photography, physically plausible gold material, natural reflections, controlled cinematic lighting, crisp fine detail. No text inside the image; leave clean negative space for Arabic titles to be added later in the video editor.",
+      "negative_prompt": "no people, no hands, no body parts, no worn jewelry, no logos, no readable serial numbers, no generated Arabic text, no watermark, no shaky camera, people, person, hands, hand, body parts, faces, worn jewelry, text, letters, numbers, logos, watermarks, serial numbers, cartoon, illustration, plastic CGI, fake metallic texture, blur, low resolution, camera shake",
+      "width": 1024,
+      "height": 1792,
+      "review_required": true,
+      "output_file": "scene_01.png"
+    },
+    {
+      "scene": 2,
+      "scene_id": 2,
+      "beat": "definition",
+      "prompt": "premium documentary product photography, realistic Egyptian gold retail and workshop still-life context, warm controlled gold highlights, deep charcoal backgrounds, sharp details, realistic materials, no fake CGI look. close-up still-life of traditional goldsmith bench tools and a finished gold piece, no craftsman visible, authentic metalworking textures. Vertical 9:16 composition, premium realistic commercial still-life photography, physically plausible gold material, natural reflections, controlled cinematic lighting, crisp fine detail. No text inside the image; leave clean negative space for Arabic titles to be added later in the video editor.",
+      "negative_prompt": "no people, no hands, no body parts, no worn jewelry, no logos, no readable serial numbers, no generated Arabic text, no watermark, no shaky camera, people, person, hands, hand, body parts, faces, worn jewelry, text, letters, numbers, logos, watermarks, serial numbers, cartoon, illustration, plastic CGI, fake metallic texture, blur, low resolution, camera shake",
+      "width": 1024,
+      "height": 1792,
+      "review_required": true,
+      "output_file": "scene_02.png"
+    },
+    {
+      "scene": 3,
+      "scene_id": 3,
+      "beat": "variation",
+      "prompt": "premium documentary product photography, realistic Egyptian gold retail and workshop still-life context, warm controlled gold highlights, deep charcoal backgrounds, sharp details, realistic materials, no fake CGI look. two different gold jewelry designs arranged separately on neutral dark velvet, one simple and one intricate, neither worn, no price tags. Vertical 9:16 composition, premium realistic commercial still-life photography, physically plausible gold material, natural reflections, controlled cinematic lighting, crisp fine detail. No text inside the image; leave clean negative space for Arabic titles to be added later in the video editor.",
+      "negative_prompt": "no people, no hands, no body parts, no worn jewelry, no logos, no readable serial numbers, no generated Arabic text, no watermark, no shaky camera, people, person, hands, hand, body parts, faces, worn jewelry, text, letters, numbers, logos, watermarks, serial numbers, cartoon, illustration, plastic CGI, fake metallic texture, blur, low resolution, camera shake",
+      "width": 1024,
+      "height": 1792,
+      "review_required": true,
+      "output_file": "scene_03.png"
+    },
+    {
+      "scene": 4,
+      "scene_id": 4,
+      "beat": "total_cost",
+      "prompt": "premium documentary product photography, realistic Egyptian gold retail and workshop still-life context, warm controlled gold highlights, deep charcoal backgrounds, sharp details, realistic materials, no fake CGI look. calculator, blank generic invoice paper, pen and gold piece on a clean counter, invoice intentionally has no legible text. Vertical 9:16 composition, premium realistic commercial still-life photography, physically plausible gold material, natural reflections, controlled cinematic lighting, crisp fine detail. No text inside the image; leave clean negative space for Arabic titles to be added later in the video editor.",
+      "negative_prompt": "no people, no hands, no body parts, no worn jewelry, no logos, no readable serial numbers, no generated Arabic text, no watermark, no shaky camera, people, person, hands, hand, body parts, faces, worn jewelry, text, letters, numbers, logos, watermarks, serial numbers, cartoon, illustration, plastic CGI, fake metallic texture, blur, low resolution, camera shake",
+      "width": 1024,
+      "height": 1792,
+      "review_required": true,
+      "output_file": "scene_04.png"
+    },
+    {
+      "scene": 5,
+      "scene_id": 5,
+      "beat": "resale",
+      "prompt": "premium documentary product photography, realistic Egyptian gold retail and workshop still-life context, warm controlled gold highlights, deep charcoal backgrounds, sharp details, realistic materials, no fake CGI look. gold jewelry beside a neutral buyback counter scale and blank receipt, no people, no store branding. Vertical 9:16 composition, premium realistic commercial still-life photography, physically plausible gold material, natural reflections, controlled cinematic lighting, crisp fine detail. No text inside the image; leave clean negative space for Arabic titles to be added later in the video editor.",
+      "negative_prompt": "no people, no hands, no body parts, no worn jewelry, no logos, no readable serial numbers, no generated Arabic text, no watermark, no shaky camera, people, person, hands, hand, body parts, faces, worn jewelry, text, letters, numbers, logos, watermarks, serial numbers, cartoon, illustration, plastic CGI, fake metallic texture, blur, low resolution, camera shake",
+      "width": 1024,
+      "height": 1792,
+      "review_required": true,
+      "output_file": "scene_05.png"
+    },
+    {
+      "scene": 6,
+      "scene_id": 6,
+      "beat": "close",
+      "prompt": "premium documentary product photography, realistic Egyptian gold retail and workshop still-life context, warm controlled gold highlights, deep charcoal backgrounds, sharp details, realistic materials, no fake CGI look. gold piece in a premium protective box beside a folded blank invoice on charcoal surface, clean centered composition. Vertical 9:16 composition, premium realistic commercial still-life photography, physically plausible gold material, natural reflections, controlled cinematic lighting, crisp fine detail. No text inside the image; leave clean negative space for Arabic titles to be added later in the video editor.",
+      "negative_prompt": "no people, no hands, no body parts, no worn jewelry, no logos, no readable serial numbers, no generated Arabic text, no watermark, no shaky camera, people, person, hands, hand, body parts, faces, worn jewelry, text, letters, numbers, logos, watermarks, serial numbers, cartoon, illustration, plastic CGI, fake metallic texture, blur, low resolution, camera shake",
+      "width": 1024,
+      "height": 1792,
+      "review_required": true,
+      "output_file": "scene_06.png"
+    }
+  ]
+}
