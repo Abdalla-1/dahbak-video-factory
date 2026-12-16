@@ -40,13 +40,13 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "content/shorts/$SHORT_ID/image_candidates"
+          git add "content/shorts/$SHORT_ID/image_candidates_review_v2"
           git commit -m "Add licensed Commons photo candidates for $SHORT_ID"
           git push origin HEAD:main
       - name: Upload candidate review pack
         uses: actions/upload-artifact@v4
         with:
-          name: dahbak-commons-candidates-${{ inputs.short_id || 'mosnaeia-hidden-cost' }}-${{ github.run_id }}
-          path: content/shorts/${{ inputs.short_id || 'mosnaeia-hidden-cost' }}/image_candidates/
+          name: dahbak-commons-candidates-v2-${{ inputs.short_id || 'mosnaeia-hidden-cost' }}-${{ github.run_id }}
+          path: content/shorts/${{ inputs.short_id || 'mosnaeia-hidden-cost' }}/image_candidates_review_v2/
           if-no-files-found: error
           retention-days: 30
