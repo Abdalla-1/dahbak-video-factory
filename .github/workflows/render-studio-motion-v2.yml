@@ -1,5 +1,5 @@
 name: Render Dahbak studio motion v2
-# Trigger final headline alignment render
+# Trigger cinematic scene transitions and kinetic title upgrade
 
 on:
   push:
