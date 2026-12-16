@@ -40,6 +40,9 @@ jobs:
           PY
       - name: Install renderer system dependencies
         run: |
+          sudo find /etc/apt/sources.list.d -maxdepth 1 -type f -print0 | while IFS= read -r -d '' f; do
+            if grep -q 'packages.microsoft.com' "$f"; then sudo mv "$f" "$f.disabled"; fi
+          done
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra libass9 libfribidi0 libharfbuzz0b
       - name: Install renderer Python dependencies
