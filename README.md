@@ -47,3 +47,7 @@ See [content/shorts/README.md](content/shorts/README.md) for the asset handoff f
 - Use `--include-candidates` only for review; unapproved assets are hidden from normal search.
 - Every newly generated ComfyUI image is copied into `assets/image-library/candidates/<short_id>/` and indexed as a candidate. It is not auto-approved.
 - Library lifecycle and attribution rules: [docs/image-library.md](docs/image-library.md).
+
+## Optional free GPU image generation (Hugging Face ZeroGPU)
+
+A Gradio Space template is in [hf-zero-gpu-imagegen](hf-zero-gpu-imagegen/). It uses Segmind SSD-1B (Apache-2.0) and is called by **Generate Dahbak images with Hugging Face ZeroGPU**. It is an alternative to ComfyUI, not an active endpoint until the Space and secrets are configured. See [docs/zero-gpu-setup.md](docs/zero-gpu-setup.md).
