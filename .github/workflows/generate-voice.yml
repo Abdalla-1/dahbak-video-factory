@@ -86,7 +86,7 @@ jobs:
             echo "No WAV change to commit."
           else
             git commit -m "Generate approved Charon voice track"
-            git push
+            git push origin "HEAD:$GITHUB_REF"
           fi
       - name: Upload WAV artifact
         uses: actions/upload-artifact@v4
