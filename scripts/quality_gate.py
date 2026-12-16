@@ -2,6 +2,7 @@
 """Strict technical release gate for a rendered Dahbak YouTube Short.
 
 A technical pass is not a semantic/visual approval and never authorizes public release.
+The gate is deliberately fail-closed for incomplete production inputs.
 """
 import json
 import subprocess
