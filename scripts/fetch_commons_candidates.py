@@ -32,10 +32,10 @@ if len(scenes) < 6 or len(production_scenes) < 6:
 
 QUERIES = {
     "hook": ["gold bar", "gold bullion", "gold ingot"],
-    "definition": ["goldsmith tools", "jewellery making tools", "goldsmith workshop tools"],
+    "definition": ["jewellery tools still life", "goldsmith tools still life", "jewelry making tools"],
     "variation": ["gold coins", "gold bullion bars", "gold jewellery"],
     "total_cost": ["gold weighing scale", "jewellery scale", "gold bullion scale"],
-    "resale": ["gold weighing scale", "gold bullion", "gold coins"],
+    "resale": ["gold bullion close up", "stacked gold bars", "gold coins close up"],
     "close": ["gold bar", "gold coins", "gold jewellery box"],
 }
 API = "https://commons.wikimedia.org/w/api.php"
@@ -45,7 +45,7 @@ ALLOWED = {
     "CC0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0",
     "Public domain", "Public domain mark", "PDM",
 }
-OUT = folder / "image_candidates"
+OUT = folder / "image_candidates_review_v2"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
