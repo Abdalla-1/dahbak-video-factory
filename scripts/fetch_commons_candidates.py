@@ -5,8 +5,10 @@ import json
 import os
 import pathlib
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
+import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SHORT_ID = os.environ.get("SHORT_ID", "").strip()
@@ -37,7 +39,7 @@ QUERIES = {
     "close": ["gold bar", "gold coins", "gold jewellery box"],
 }
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "DahbakVideoFactory/1.0 (open-license image sourcing; contact via GitHub repository)"
+UA = "DahbakVideoFactory/1.1 (https://github.com/Abdalla-1/dahbak-video-factory)"
 BLOCK = re.compile(r"\b(person|people|woman|women|man|men|portrait|hand|hands|face|selfie|model)\b", re.I)
 ALLOWED = {
     "CC0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0",
@@ -47,11 +49,61 @@ OUT = folder / "image_candidates"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
+# Keep requests sequential and spaced; Wikimedia applies shared per-client limits.
+MIN_REQUEST_INTERVAL = 1.5
+MAX_RETRIES = 4
+last_request_at = 0.0
+
+
+def open_with_backoff(request, timeout):
+    global last_request_at
+    for attempt in range(MAX_RETRIES + 1):
+        elapsed = time.monotonic() - last_request_at
+        if elapsed < MIN_REQUEST_INTERVAL:
+            time.sleep(MIN_REQUEST_INTERVAL - elapsed)
+        last_request_at = time.monotonic()
+        try:
+            return urllib.request.urlopen(request, timeout=timeout)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in {429, 500, 502, 503, 504} or attempt >= MAX_RETRIES:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            try:
+                delay = max(5.0, float(retry_after)) if retry_after else 5.0 * (2 ** attempt)
+            except (TypeError, ValueError):
+                delay = 5.0 * (2 ** attempt)
+            if delay > 180:
+                raise SystemExit(
+                    f"Wikimedia returned HTTP {exc.code} with Retry-After={retry_after!r}. "
+                    "Stopping instead of retrying early; rerun after the indicated wait."
+                ) from exc
+            print(
+                f"Wikimedia HTTP {exc.code}; waiting {delay:.0f}s "
+                f"before retry {attempt + 1}/{MAX_RETRIES}."
+            )
+            time.sleep(delay)
+    raise RuntimeError("Unreachable retry state.")
+
+
 def api(params):
-    query = urllib.parse.urlencode({"format": "json", "formatversion": 2, **params})
-    request = urllib.request.Request(API + "?" + query, headers={"User-Agent": UA})
-    with urllib.request.urlopen(request, timeout=45) as response:
+    query = urllib.parse.urlencode({
+        "format": "json",
+        "formatversion": 2,
+        "maxlag": 5,
+        **params,
+    })
+    request = urllib.request.Request(
+        API + "?" + query,
+        headers={"User-Agent": UA, "Accept": "application/json"},
+    )
+    with open_with_backoff(request, timeout=45) as response:
         return json.loads(response.read().decode("utf-8"))
+
+
+def download_bytes(url):
+    request = urllib.request.Request(url, headers={"User-Agent": UA})
+    with open_with_backoff(request, timeout=90) as response:
+        return response.read()
 
 
 def clean(value):
@@ -104,9 +156,7 @@ for index, scene in enumerate(scenes, 1):
         raise SystemExit(f"No suitable distinct openly licensed Commons photo found for scene {index} ({beat}).")
 
     page, info, meta, source_url, title_digest = selected
-    request = urllib.request.Request(source_url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(request, timeout=90) as response:
-        raw = response.read()
+    raw = download_bytes(source_url)
     if len(raw) < 20000:
         raise SystemExit(f"Commons image for scene {index} is unexpectedly small.")
 
