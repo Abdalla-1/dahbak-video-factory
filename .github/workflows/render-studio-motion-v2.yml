@@ -1,5 +1,5 @@
 name: Render Dahbak studio motion v2
-# Trigger refresh after renderer hotfix 627dcb2 # refreshed 2026-12-16
+# Trigger final headline alignment render
 
 on:
   push:
@@ -72,4 +72,4 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-# Caption fit fix: measure with active font; preserve every word; rerender pass 2
+# Final scene headline changed to الخلاصة; rerender after review
