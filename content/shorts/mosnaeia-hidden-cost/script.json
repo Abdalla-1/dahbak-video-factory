@@ -1,0 +1,49 @@
+{
+  "title": "المصنعية في الدهب: تكلفة لازم تسأل عنها",
+  "description": "افهم المصنعية وقارن إجمالي الشراء واسأل عن سياسة إعادة البيع قبل ما تدفع.",
+  "transcribe_audio": true,
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 5.8,
+      "image": "images/scene_01.png",
+      "graphic_title": "فيه تكلفة غير سعر الجرام",
+      "graphic_subtitle": "المصنعية"
+    },
+    {
+      "start": 5.8,
+      "end": 12.2,
+      "image": "images/scene_02.png",
+      "graphic_title": "المصنعية = تكلفة الشغل",
+      "graphic_subtitle": "بتختلف حسب التصميم والتصنيع"
+    },
+    {
+      "start": 12.2,
+      "end": 22.0,
+      "image": "images/scene_03.png",
+      "graphic_title": "مش رقم ثابت",
+      "graphic_subtitle": "قارن إجمالي السعر مش الجرام بس"
+    },
+    {
+      "start": 22.0,
+      "end": 31.8,
+      "image": "images/scene_04.png",
+      "graphic_title": "اسأل عن الإجمالي",
+      "graphic_subtitle": "المصنعية وسياسة إعادة الشراء"
+    },
+    {
+      "start": 31.8,
+      "end": 38.0,
+      "image": "images/scene_05.png",
+      "graphic_title": "افهم طريقة البيع",
+      "graphic_subtitle": "متفترضش إن المصنعية هترجع كاملة"
+    },
+    {
+      "start": 38.0,
+      "end": 45.02,
+      "image": "images/scene_06.png",
+      "graphic_title": "احتفظ بالفاتورة",
+      "graphic_subtitle": "قارن قبل ما تدفع"
+    }
+  ]
+}
