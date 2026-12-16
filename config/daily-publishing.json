@@ -1,0 +1,15 @@
+{
+  "timezone": "Africa/Cairo",
+  "daily_video_count": 2,
+  "publish_times": ["13:00", "19:00"],
+  "format": "youtube_shorts",
+  "aspect_ratio": "9:16",
+  "initial_mode": "private_upload_review",
+  "automatic_public_scheduling_enabled": false,
+  "quality_gate_required": true,
+  "avoid_duplicate_topics_days": 30,
+  "retry_policy": {
+    "max_attempts": 3,
+    "backoff_seconds": [60, 300, 900]
+  }
+}
