@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Strict technical release gate for a rendered Dahbak YouTube Short."""
+"""Strict technical release gate for a rendered Dahbak YouTube Short.
+
+A technical pass is not a semantic/visual approval and never authorizes public release.
+"""
 import json
 import subprocess
 import sys
