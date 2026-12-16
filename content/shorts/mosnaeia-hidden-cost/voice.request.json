@@ -3,5 +3,6 @@
   "style": "Egyptian Arabic narration, natural native Egyptian pronunciation, calm, clear, warm and confident; medium pace, conversational but professional. Read the transcript verbatim without translating, rewriting, adding words or reading instructions aloud.",
   "approved_for_voice_generation": true,
   "approval_scope": "Generate narration audio only; do not publish",
-  "retry_after_workflow_fix": true
+  "retry_after_workflow_fix": true,
+  "workflow_retry": 2
 }
