@@ -18,9 +18,9 @@ def norm(value):
  value = "".join(c for c in value if not unicodedata.combining(c))
  value = re.sub(r"[أإآٱ]", "ا", value)
  value = re.sub(r"[ـًٌٍَُِّْ]", "", value)
- return re.sub(r"[^\\w]+", " ", value).strip()
+ return re.sub(r"[^\w]+", " ", value).strip()
 def terms(query):
- out = {norm(x) for x in re.split(r"[,،؛;|]+|\\s+", query) if norm(x)}
+ out = {norm(x) for x in re.split(r"[,،؛;|]+|\s+", query) if norm(x)}
  for word in list(out):
   for syn in SYNONYMS.get(word, []): out.add(norm(syn))
  return {x for x in out if x}
