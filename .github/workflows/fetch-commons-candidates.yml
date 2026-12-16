@@ -1,5 +1,11 @@
 name: Fetch openly licensed gold photo candidates
 on:
+  push:
+    branches: [main]
+    paths:
+      - "content/shorts/mosnaeia-hidden-cost/storyboard.json"
+      - "scripts/fetch_commons_candidates.py"
+      - ".github/workflows/fetch-commons-candidates.yml"
   workflow_dispatch:
     inputs:
       short_id:
@@ -25,7 +31,7 @@ jobs:
           python-version: "3.11"
       - name: Fetch and verify license metadata
         env:
-          SHORT_ID: ${{ inputs.short_id }}
+          SHORT_ID: ${{ inputs.short_id || 'mosnaeia-hidden-cost' }}
         run: python scripts/fetch_commons_candidates.py
       - name: Commit candidate photos and attribution manifest
         env:
