@@ -72,4 +72,4 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-# Caption-safe renderer refresh: ebd235a
+# Visual-review caption legibility refresh: 9381825
