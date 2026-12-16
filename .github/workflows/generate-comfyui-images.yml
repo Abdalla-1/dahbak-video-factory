@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: dahbak-comfyui-\${{ github.event.inputs.short_id }}
+  group: dahbak-comfyui-${{ github.event.inputs.short_id }}
   cancel-in-progress: false
 jobs:
   generate:
@@ -22,20 +22,20 @@ jobs:
           python-version: "3.11"
       - name: Build scene prompts
         env:
-          SHORT_ID: \${{ github.event.inputs.short_id }}
+          SHORT_ID: ${{ github.event.inputs.short_id }}
         run: python scripts/build_comfyui_prompt_pack.py
       - name: Generate images through ComfyUI API
         env:
-          SHORT_ID: \${{ github.event.inputs.short_id }}
-          COMFYUI_BASE_URL: \${{ vars.COMFYUI_BASE_URL }}
-          COMFYUI_API_TOKEN: \${{ secrets.COMFYUI_API_TOKEN }}
+          SHORT_ID: ${{ github.event.inputs.short_id }}
+          COMFYUI_BASE_URL: ${{ vars.COMFYUI_BASE_URL }}
+          COMFYUI_API_TOKEN: ${{ secrets.COMFYUI_API_TOKEN }}
         run: python scripts/generate_comfyui_images.py
       - name: Upload generated image candidates
         uses: actions/upload-artifact@v4
         with:
-          name: dahbak-generated-images-\${{ github.event.inputs.short_id }}-\${{ github.run_id }}
+          name: dahbak-generated-images-${{ github.event.inputs.short_id }}-${{ github.run_id }}
           path: |
-            content/shorts/\${{ github.event.inputs.short_id }}/comfyui/generated/*.png
-            content/shorts/\${{ github.event.inputs.short_id }}/comfyui/generated/generation-manifest.json
+            content/shorts/${{ github.event.inputs.short_id }}/comfyui/generated/*.png
+            content/shorts/${{ github.event.inputs.short_id }}/comfyui/generated/generation-manifest.json
           if-no-files-found: error
           retention-days: 14
