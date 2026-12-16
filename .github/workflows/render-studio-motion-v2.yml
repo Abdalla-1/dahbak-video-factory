@@ -72,4 +72,4 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-# Final scene headline changed to الخلاصة; rerender after review
+# Cinematic scene crossfades and animated title entrances enabled
