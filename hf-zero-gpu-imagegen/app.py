@@ -22,6 +22,9 @@ def load_pipeline():
         _pipe.enable_vae_slicing()
     return _pipe
 
+# Load weights during Space startup on CPU, before any GPU quota is consumed.
+load_pipeline()
+
 @spaces.GPU(duration=120)
 def generate(api_key, prompt, negative_prompt, width, height, steps, seed):
     if not API_KEY or not hmac.compare_digest(str(api_key or ""), API_KEY):
