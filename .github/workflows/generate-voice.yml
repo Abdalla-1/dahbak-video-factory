@@ -64,8 +64,8 @@ jobs:
           if not pathlib.Path(raw).is_file():
               raise SystemExit(f"Voice request file does not exist: {raw}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write("path=" + raw + "\\n")
-              out.write("folder=" + str(p.parent) + "\\n")
+              out.write("path=" + raw + "\n")
+              out.write("folder=" + str(p.parent) + "\n")
           print(f"Using voice request: {raw}")
           PY
       - name: Generate Charon WAV (uses Gemini API quota)
