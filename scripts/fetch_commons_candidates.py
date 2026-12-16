@@ -38,7 +38,7 @@ QUERIES = {
 }
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "DahbakVideoFactory/1.0 (open-license image sourcing; contact via GitHub repository)"
-BLOCK = re.compile(r"\\b(person|people|woman|women|man|men|portrait|hand|hands|face|selfie|model)\\b", re.I)
+BLOCK = re.compile(r"\b(person|people|woman|women|man|men|portrait|hand|hands|face|selfie|model)\b", re.I)
 ALLOWED = {
     "CC0", "CC BY 4.0", "CC BY-SA 4.0", "CC BY 3.0", "CC BY-SA 3.0",
     "Public domain", "Public domain mark", "PDM",
