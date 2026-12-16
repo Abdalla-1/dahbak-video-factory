@@ -20,14 +20,22 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
   window.renderFrame=t=>{
    const s=window.scenes.find(a=>t>=a.start&&t<a.end)||window.scenes[window.scenes.length-1],i=s.index,local=Math.max(0,Math.min(1,(t-s.start)/(s.end-s.start)));
    x.clearRect(0,0,1080,1920);x.fillStyle='#08090d';x.fillRect(0,0,1080,1920);
-   if(t<window.voiceDuration){const im=window.photos[i],z=1.025+.045*local;x.save();x.translate(540,960);x.scale(z,z);x.drawImage(im,-540,-960,1080,1920);x.restore();}
+   if(t<window.voiceDuration){
+    const im=window.photos[i],z=1.025+.045*local,fade=Math.min(1,Math.max(0,(t-s.start)/.42));
+    x.save();x.translate(540,960);x.scale(z,z);x.drawImage(im,-540,-960,1080,1920);x.restore();
+    // Soft cinematic cross-dissolve: previous still fades away during each scene entrance.
+    if(i>0&&fade<1){const prev=window.photos[i-1];x.save();x.globalAlpha=1-fade;x.drawImage(prev,0,0,1080,1920);x.restore();}
+   }
    let g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'rgba(4,6,10,.74)');g.addColorStop(.22,'rgba(4,6,10,.08)');g.addColorStop(.55,'rgba(4,6,10,.02)');g.addColorStop(.78,'rgba(4,6,10,.38)');g.addColorStop(1,'rgba(4,6,10,.94)');x.fillStyle=g;x.fillRect(0,0,1080,1920);
    // Premium top identity: one short title only.
    x.direction='rtl';x.textAlign='right';x.font='800 42px Noto Sans Arabic,sans-serif';x.fillStyle='#f4c66a';x.fillText('دهبك',990,112);
    x.fillStyle='rgba(255,255,255,.38)';x.fillRect(90,145,900,2);x.fillStyle='#e8b64d';x.fillRect(90,145,900*Math.min(1,t/window.voiceDuration),4);
-   x.textAlign='center';x.font='800 54px Noto Sans Arabic,sans-serif';x.fillStyle='#fff0ca';x.fillText(s.title||'معلومة ذهب',540,285,900);
-   // Scene marker, not a second sentence or duplicate subtitle.
-   x.fillStyle='rgba(239,184,76,.95)';round(x,420,330,240,8,4);x.fill();
+   const enter=Math.min(1,Math.max(0,(t-s.start)/.38)),ease=1-Math.pow(1-enter,3);
+   x.save();x.globalAlpha=ease;x.translate(0,(1-ease)*24);
+   x.textAlign='center';x.font='900 58px Noto Sans Arabic,sans-serif';x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18;x.fillStyle='#fff0ca';x.fillText(s.title||'معلومة ذهب',540,285,920);
+   x.restore();
+   // Animated underline draws in with each new scene.
+   x.fillStyle='rgba(239,184,76,.95)';round(x,420,330,240*ease,8,4);x.fill();
    // One and only one spoken caption area; progressive word reveal.
    const cap=window.captions.find(a=>t>=a.start&&t<a.end);
    if(cap){
@@ -63,6 +71,10 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
     const labels=['سعر الجرام','المصنعية','إعادة البيع'];x.save();
     labels.forEach((v,k)=>{const yy=650+k*125;x.fillStyle='rgba(5,8,12,.84)';round(x,190,yy,700,82,18);x.fill();x.strokeStyle='rgba(240,190,86,.72)';x.stroke();x.direction='rtl';x.textAlign='center';x.font='700 36px Noto Sans Arabic,sans-serif';x.fillStyle='#f7d88f';x.fillText(v,540,yy+53);x.fillStyle='#e9b84e';round(x,225,yy+68,630*Math.min(1,Math.max(.08,local*1.35-k*.12)),5,3);x.fill();});x.restore();
    }
+   // A small scene progress marker makes the story feel paced, without adding clutter.
+   x.save();x.fillStyle='rgba(255,255,255,.24)';round(x,90,1840,900,5,2);x.fill();
+   x.fillStyle='#e8b64d';round(x,90,1840,900*local,5,2);x.fill();
+   x.restore();
    // restrained moving light streak; stable image, no shake or particle noise
    const pos=((t*120)%1500)-220,beam=x.createLinearGradient(pos-100,0,pos+100,0);beam.addColorStop(0,'rgba(255,220,150,0)');beam.addColorStop(.5,'rgba(255,220,150,.065)');beam.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=beam;x.fillRect(0,0,1080,1920);
    if(t>=window.voiceDuration){const k=Math.min(1,(t-window.voiceDuration)/.45);x.fillStyle='rgba(3,5,9,'+(.84*k)+')';x.fillRect(0,0,1080,1920);x.direction='rtl';x.textAlign='center';x.font='900 145px Noto Sans Arabic,sans-serif';x.fillStyle='#f4cc78';x.fillText('دهبك',540,760);x.font='800 66px Noto Sans Arabic,sans-serif';x.fillStyle='#fff';x.fillText('اشترك الآن',540,925);x.font='600 42px Noto Sans Arabic,sans-serif';x.fillStyle='#f4d38d';x.fillText('وفعّل جرس التنبيهات',540,1015);}
