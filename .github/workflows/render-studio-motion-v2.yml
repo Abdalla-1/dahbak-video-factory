@@ -1,6 +1,7 @@
 # Dahbak studio motion v2
 name: Render Dahbak studio motion v2
 # Trigger cinematic scene transitions and kinetic title upgrade
+# Final review: lower spoken-caption panel removed; keep scene graphics and end card.
 
 on:
   push:
