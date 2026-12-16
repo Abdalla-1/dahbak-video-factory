@@ -40,3 +40,10 @@ See [content/shorts/README.md](content/shorts/README.md) for the asset handoff f
 - It creates one portrait prompt and negative prompt per scene, then uploads a reviewable prompt-pack artifact.
 - This prepares the factory handoff but does **not** call a hosted image model yet. Actual generation requires a reachable GPU-backed ComfyUI endpoint and a tested ComfyUI API workflow; see [docs/comfyui-image-generation.md](docs/comfyui-image-generation.md).
 - Generated images remain candidates until visually reviewed. The existing licensed-photo workflow remains available as a fallback.
+
+## Shared reusable image library
+
+- Search approved assets in Arabic or English with `python scripts/search_image_library.py "سبيكة ذهب"`.
+- Use `--include-candidates` only for review; unapproved assets are hidden from normal search.
+- Every newly generated ComfyUI image is copied into `assets/image-library/candidates/<short_id>/` and indexed as a candidate. It is not auto-approved.
+- Library lifecycle and attribution rules: [docs/image-library.md](docs/image-library.md).
