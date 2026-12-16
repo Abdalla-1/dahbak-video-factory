@@ -1,30 +1,29 @@
 # ComfyUI image-generation stage
 
-## Position in the factory
+## Factory position
 
-Storyboard approval → **ComfyUI prompt-pack preparation** → (GPU endpoint + ComfyUI API workflow configuration) → image generation → visual review → scene asset approval → render → technical quality gate.
+Storyboard approval → prompt-pack preparation → **ComfyUI endpoint health check** → API workflow/model configuration → generation → visual review → scene asset approval → render → technical quality gate.
 
-This stage is deliberately separate from Wikimedia Commons sourcing. Commons remains the real-photo fallback; generated images are not silently substituted into a final video.
+The prompt pack is built by `scripts/build_comfyui_prompt_pack.py` and stored under `content/shorts/<short_id>/comfyui/prompt-pack.json`. It contains one portrait prompt per scene and hard negative prompts for people, hands, body parts, baked-in text, logos, watermarks and unwanted CGI appearance.
 
-## What is committed
+## Endpoint check added
 
-- `scripts/build_comfyui_prompt_pack.py` converts an approved storyboard into one prompt per scene.
-- `content/shorts/<short_id>/comfyui/prompt-pack.json` stores prompts, negative prompts, portrait dimensions and review flags.
-- `.github/workflows/prepare-comfyui-prompts.yml` runs this stage manually from Actions.
+The manual GitHub Actions workflow **Check ComfyUI GPU endpoint** calls only the read-only `/system_stats` and `/models` endpoints. It does not submit a generation job.
 
-The prompt pack excludes people, hands, body parts, worn jewelry, baked-in text, logos, watermarks, fake CGI textures and camera shake. Arabic titles and numerical facts must be overlaid in the editor, not generated into the image.
+Configure these repository settings:
+- Actions variable `COMFYUI_BASE_URL`: HTTPS base URL of a reachable ComfyUI instance, with no trailing route, query string or fragment.
+- Actions secret `COMFYUI_API_TOKEN`: optional bearer token if the endpoint's reverse proxy requires it. Do not place credentials in code, workflow files, prompts or logs.
 
-## Generation is not yet connected
+The ComfyUI server must be reachable from GitHub-hosted runners. A local address on the user's laptop will not work from GitHub-hosted Actions. Use a secured GPU host/reverse proxy; never expose an unauthenticated ComfyUI instance publicly.
 
-ComfyUI is a workflow engine, not a hosted GPU service. A GitHub Actions runner cannot assume that a ComfyUI server exists. Before enabling actual generation, configure:
+## API workflow needed for actual generation
 
-1. A reachable ComfyUI server with GPU capacity (hosted endpoint or secured self-hosted runner).
-2. A tested ComfyUI API workflow exported in API format, using a selected image model/checkpoint.
-3. GitHub Actions secrets/variables for the endpoint and authentication, if required.
-4. A storage handoff for generated PNGs and a test proving the six outputs are valid, distinct and correctly named.
+ComfyUI's native API accepts an API-format workflow at `POST /prompt`, returns a prompt ID, and exposes completion/output information through `/ws`, `/history/{prompt_id}` and `/view`. See the [official API route documentation](https://github.com/Comfy-Org/docs/blob/main/development/comfyui-server/comms_routes.mdx) and [official WebSocket example](https://github.com/Comfy-Org/ComfyUI/blob/master/script_examples/websockets_api_example.py).
 
-Do not put API keys in the repository or prompt-pack file. Do not expose an unauthenticated ComfyUI server to the public internet.
+Before enabling actual generation, export an API-format workflow from the chosen ComfyUI setup and identify the exact node IDs for positive prompt, negative prompt, width, height, seed and SaveImage. Node IDs differ by workflow/model; do not guess them. Then test one image, then six images. Confirm outputs are distinct PNGs at the requested portrait dimensions and map them to scene IDs.
 
-## Approval rules
+## Safety and approval
 
-Generated images are candidates only. Review all six for subject accuracy, realism, scene-to-script relevance, artifacts and safe composition. Only manually approved images may be copied into the renderer's required scene-image paths. Never use generated images as evidence for real gold purity, hallmarks, prices, certificates or market facts.
+Generated images remain candidates only. Review all images for realism, scene relevance, unwanted artifacts and safe composition. Generated images must not be presented as proof of gold purity, hallmarks, prices, certificates or market facts. Arabic titles and numerical facts are added in the video editor, never baked into the generated image.
+
+The existing Wikimedia Commons candidate workflow remains a separate licensed-photo fallback.
