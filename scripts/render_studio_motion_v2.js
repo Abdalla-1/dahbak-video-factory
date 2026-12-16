@@ -61,16 +61,51 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
     lines.slice(0,5).forEach((line,j)=>x.fillText(line,540,firstY+j*lineGap,950));
     x.fillStyle='#e7b64f';round(x,110,1680,860*ratio,7,3);x.fill();x.restore();
    }
-   // Distinct visual modules in the middle, never competing with captions.
-   if(i===2||i===3||i===4||i===5){
-    x.save();x.fillStyle='rgba(5,8,12,.76)';round(x,170,620,740,190,26);x.fill();x.strokeStyle='rgba(240,190,86,.78)';x.lineWidth=3;x.stroke();
-    x.direction='rtl';x.textAlign='center';x.font='800 50px Noto Sans Arabic,sans-serif';x.fillStyle='#f6d58f';x.fillText(i<4?'٢٤ قيراط':'٢١ قيراط',540,700);
-    x.font='600 32px Noto Sans Arabic,sans-serif';x.fillStyle='#fff';x.fillText(i<4?'نقاء أعلى':'الأشهر للمشغولات',540,760);x.restore();
+   // Scene-specific kinetic graphic system: each beat has its own visual grammar.
+   const p=ease, gold='#f2c66d', pale='#fff0ca';
+   function panel(px,py,pw,ph,alpha=.84){x.fillStyle='rgba(5,8,12,'+alpha+')';round(x,px,py,pw,ph,24);x.fill();x.strokeStyle='rgba(240,190,86,.78)';x.lineWidth=2;x.stroke();}
+   function centerText(txt,yy,size=42,color=pale){x.direction='rtl';x.textAlign='center';x.font='800 '+size+'px Noto Sans Arabic,sans-serif';x.fillStyle=color;x.fillText(txt,540,yy,860);}
+   function chip(txt,px,py,pw){panel(px,py,pw,76,.88);x.direction='rtl';x.textAlign='center';x.font='800 34px Noto Sans Arabic,sans-serif';x.fillStyle=pale;x.fillText(txt,px+pw/2,py+49,pw-24);}
+   function drawBar(px,py,pw,progress){x.fillStyle='rgba(255,255,255,.18)';round(x,px,py,pw,12,6);x.fill();x.fillStyle=gold;round(x,px,py,pw*Math.max(.04,Math.min(1,progress)),12,6);x.fill();}
+   x.save();x.globalAlpha=p;
+   if(i===0){
+    panel(145,610,790,250,.88);centerText('مش كل الحالات',690,40,'#ffffff');centerText('٢٤ قيراط ≠ الاختيار الوحيد',790,49,gold);
+    chip('افهم الفرق قبل الشراء',280,900,520);
+   } else if(i===1){
+    panel(115,600,390,300,.9);panel(575,600,390,300,.9);
+    centerText('٢٤ قيراط',705,48,gold);centerText('ادخار وسبائك',785,33);
+    centerText('٢١ قيراط',705,48,gold);centerText('مشغولات',785,33);
+    drawBar(175,835,270,.9);drawBar(635,835,270,.72);
+   } else if(i===2){
+    panel(190,620,700,250,.88);centerText('نقاء أعلى',700,50,gold);centerText('ذهب خالص بنسبة أكبر',785,36);
+    x.beginPath();x.arc(540,945,52,0,Math.PI*2);x.strokeStyle=gold;x.lineWidth=10;x.stroke();centerText('٢٤',960,34,'#ffffff');
+   } else if(i===3){
+    panel(180,625,720,220,.88);centerText('السبائك',710,52,gold);centerText('اختيار شائع للادخار',790,36);
+    chip('راجع الوزن والدمغة والفاتورة',205,900,670);
+   } else if(i===4){
+    panel(170,620,740,240,.88);centerText('عيار ٢١',710,54,gold);centerText('الأكثر انتشارًا في المشغولات',790,34);
+    chip('مناسب للحُلي والاستخدام',225,900,630);
+   } else if(i===5){
+    panel(165,620,750,250,.88);centerText('أصلب نسبيًا',710,50,gold);centerText('مناسب أكثر للاستخدام اليومي',790,34);
+    drawBar(250,835,580,.78);
+   } else if(i===6){
+    panel(160,620,760,250,.9);centerText('هدفك الادخار؟',710,52,gold);centerText('متبصش للعيار لوحده',790,38);
+    chip('احسب تكلفة الدخول والخروج',205,900,670);
+   } else if(i===7){
+    panel(155,590,770,330,.9);
+    ['سعر الجرام','المصنعية','إجمالي الشراء'].forEach((v,k)=>{const yy=660+k*88;x.direction='rtl';x.textAlign='center';x.font='700 36px Noto Sans Arabic,sans-serif';x.fillStyle=k===2?gold:'#ffffff';x.fillText(v,540,yy);drawBar(280,yy+18,520,Math.min(1,(local*1.8)-k*.24));});
+   } else if(i===8){
+    panel(140,620,800,270,.9);centerText('احسبها كده',700,48,gold);centerText('سعر الجرام + المصنعية',790,38);centerText('= تكلفة الشراء',855,34,'#ffffff');
+   } else if(i===9){
+    panel(155,620,770,260,.9);centerText('قبل ما تشتري',700,46,'#ffffff');centerText('اسأل عن سعر إعادة البيع',790,42,gold);
+    x.strokeStyle=gold;x.lineWidth=8;x.beginPath();x.moveTo(300,850);x.lineTo(780,850);x.stroke();x.beginPath();x.moveTo(750,820);x.lineTo(785,850);x.lineTo(750,880);x.stroke();
+   } else if(i===10){
+    panel(145,620,790,280,.92);centerText('السؤال الأهم',700,46,'#ffffff');centerText('هتبيع بكام؟',815,66,gold);
+    x.shadowColor='rgba(242,198,109,.65)';x.shadowBlur=24;x.strokeStyle=gold;x.lineWidth=4;x.beginPath();x.arc(540,785,115,0,Math.PI*2);x.stroke();x.shadowBlur=0;
+   } else {
+    panel(130,610,820,300,.92);centerText('الخلاصة',700,48,'#ffffff');centerText('اختار حسب هدفك',790,54,gold);centerText('وقارن تكلفة البيع والشراء',860,34);
    }
-   if(i>=6&&i<=9){
-    const labels=['سعر الجرام','المصنعية','إعادة البيع'];x.save();
-    labels.forEach((v,k)=>{const yy=650+k*125;x.fillStyle='rgba(5,8,12,.84)';round(x,190,yy,700,82,18);x.fill();x.strokeStyle='rgba(240,190,86,.72)';x.stroke();x.direction='rtl';x.textAlign='center';x.font='700 36px Noto Sans Arabic,sans-serif';x.fillStyle='#f7d88f';x.fillText(v,540,yy+53);x.fillStyle='#e9b84e';round(x,225,yy+68,630*Math.min(1,Math.max(.08,local*1.35-k*.12)),5,3);x.fill();});x.restore();
-   }
+   x.restore();
    // A small scene progress marker makes the story feel paced, without adding clutter.
    x.save();x.fillStyle='rgba(255,255,255,.24)';round(x,90,1840,900,5,2);x.fill();
    x.fillStyle='#e8b64d';round(x,90,1840,900*local,5,2);x.fill();
