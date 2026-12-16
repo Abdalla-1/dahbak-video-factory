@@ -1,0 +1,99 @@
+name: Render and quality-check an approved Dahbak Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      short_id:
+        description: "Existing folder under content/shorts with approved script, WAV, images and sources.md"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dahbak-release-check-${{ inputs.short_id }}
+  cancel-in-progress: false
+
+jobs:
+  render-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate short folder name
+        env:
+          SHORT_ID: ${{ inputs.short_id }}
+        run: |
+          python - <<'PY'
+          import os, re
+          value = os.environ["SHORT_ID"]
+          if not re.fullmatch(r"[A-Za-z0-9_-]{1,40}", value):
+              raise SystemExit("Invalid short_id.")
+          print("Validated:", value)
+          PY
+
+      - name: Install FFmpeg and Arabic fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra fontconfig libass9 libfribidi0 libharfbuzz0b
+          fc-cache -f
+          fc-match "Noto Sans Arabic"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Restore exact-audio Arabic timing cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/whisper
+          key: dahbak-whisper-medium-int8-v1
+
+      - name: Install renderer dependencies
+        run: python -m pip install --upgrade faster-whisper pillow
+
+      - name: Confirm all approved production inputs exist
+        env:
+          SHORT_ID: ${{ inputs.short_id }}
+        run: |
+          set -euo pipefail
+          folder="content/shorts/$SHORT_ID"
+          test -s "$folder/script.json"
+          test -s "$folder/voice.wav"
+          test -s "$folder/sources.md"
+          python - "$folder/script.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1],encoding="utf-8"))
+          if d.get("transcribe_audio") is not True:
+              raise SystemExit("Set transcribe_audio=true to derive captions from the final WAV.")
+          scenes=d.get("scenes",[])
+          if len(scenes)<6:
+              raise SystemExit("At least six scene records are required.")
+          for i,s in enumerate(scenes,1):
+              if not s.get("image"):
+                  raise SystemExit(f"Scene {i} has no image.")
+          print(f"Input check passed: {len(scenes)} scenes.")
+          PY
+
+      - name: Render with captions timed from the final WAV
+        env:
+          SHORT_ID: ${{ inputs.short_id }}
+        run: python scripts/render_short.py "$SHORT_ID"
+
+      - name: Enforce technical release gate
+        env:
+          SHORT_ID: ${{ inputs.short_id }}
+        run: python scripts/quality_gate.py "$SHORT_ID"
+
+      - name: Upload only quality-gated MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: dahbak-quality-passed-${{ inputs.short_id }}-${{ github.run_id }}
+          path: dist/${{ inputs.short_id }}.mp4
+          if-no-files-found: error
+          retention-days: 14
