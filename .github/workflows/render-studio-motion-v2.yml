@@ -1,4 +1,5 @@
-name: Render Dahbak studio motion v2 # refreshed 2026-12-16
+name: Render Dahbak studio motion v2
+# Trigger refresh after renderer hotfix 627dcb2 # refreshed 2026-12-16
 
 on:
   push:
