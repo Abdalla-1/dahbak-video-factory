@@ -71,3 +71,5 @@ jobs:
           path: dist/*-studio-motion-v2.mp4
           if-no-files-found: error
           retention-days: 14
+
+# Caption-safe renderer refresh: ebd235a
