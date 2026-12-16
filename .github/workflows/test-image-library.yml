@@ -1,0 +1,33 @@
+name: Test Dahbak image library
+on:
+  push:
+    paths:
+      - "assets/image-library/**"
+      - "scripts/search_image_library.py"
+      - "scripts/register_generated_image_candidates.py"
+      - ".github/workflows/test-image-library.yml"
+  pull_request:
+    paths:
+      - "assets/image-library/**"
+      - "scripts/search_image_library.py"
+      - "scripts/register_generated_image_candidates.py"
+      - ".github/workflows/test-image-library.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate index JSON
+        run: python -m json.tool assets/image-library/index.json > /dev/null
+      - name: Compile library scripts
+        run: python -m py_compile scripts/search_image_library.py scripts/register_generated_image_candidates.py
+      - name: Test Arabic candidate search
+        run: |
+          python scripts/search_image_library.py "سبيكة ذهب" --include-candidates > /tmp/search.json
+          python -c "import json; d=json.load(open('/tmp/search.json', encoding='utf-8')); assert d['matches'], 'Expected at least one gold-bar candidate'; print('Matches:', len(d['matches']))"
