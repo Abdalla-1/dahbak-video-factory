@@ -33,3 +33,10 @@ Use source images only when the file page confirms a license that permits the in
 - No workflow publishes or schedules content on YouTube.
 
 See [content/shorts/README.md](content/shorts/README.md) for the asset handoff format.
+
+## AI image generation stage (ComfyUI)
+
+- **Prepare ComfyUI image prompts** is manually triggered from GitHub Actions for an approved storyboard.
+- It creates one portrait prompt and negative prompt per scene, then uploads a reviewable prompt-pack artifact.
+- This prepares the factory handoff but does **not** call a hosted image model yet. Actual generation requires a reachable GPU-backed ComfyUI endpoint and a tested ComfyUI API workflow; see [docs/comfyui-image-generation.md](docs/comfyui-image-generation.md).
+- Generated images remain candidates until visually reviewed. The existing licensed-photo workflow remains available as a fallback.
