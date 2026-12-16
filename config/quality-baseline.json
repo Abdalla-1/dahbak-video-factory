@@ -1,0 +1,62 @@
+{
+  "baseline_name": "Dahbak approved studio-motion-v2 reference",
+  "reference_video": "karat-24-vs-21-studio-motion-v2.mp4",
+  "reference_status": "user_approved",
+  "reference_specs": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_seconds": 42.6
+  },
+  "rule": "All future videos must meet or exceed this approved reference. Do not downgrade visual design, motion quality, Arabic typography, sound quality, or finish.",
+  "required_invariants": [
+    "1080x1920 vertical 9:16 output at 30fps",
+    "premium realistic gold photography; no cheap-looking generic AI imagery",
+    "visuals must directly match the spoken sentence and topic",
+    "Egyptian Arabic narration with clear pacing and natural pronunciation",
+    "Arabic RTL captions accurately synchronized to the final WAV at word level",
+    "large readable kinetic typography and purposeful motion graphics",
+    "stable camera and stable compositions; no jitter or distracting shake",
+    "controlled gold highlights and lighting accents",
+    "clean title placement and consistent brand styling",
+    "one-second Dahbak end card with subscribe and bell prompt",
+    "no women’s bodies; avoid people/hands unless explicitly approved for a specific brief",
+    "no watermark, baked-in text, unrelated props, or repeated scene imagery"
+  ],
+  "automatic_review_passes": [
+    {
+      "name": "technical",
+      "checks": [
+        "resolution",
+        "fps",
+        "duration",
+        "audio_stream",
+        "file_integrity",
+        "scene_count",
+        "unique_images"
+      ]
+    },
+    {
+      "name": "speech_and_caption",
+      "checks": [
+        "Arabic transcript matches approved script",
+        "word-level caption timing against final WAV",
+        "no missing or duplicated spoken words",
+        "caption readability and RTL"
+      ]
+    },
+    {
+      "name": "visual_and_brand",
+      "checks": [
+        "scene relevance to narration",
+        "photographic realism",
+        "lighting and composition",
+        "motion stability",
+        "typography placement",
+        "end card and brand consistency"
+      ]
+    }
+  ],
+  "failure_policy": "If any required check fails, repair and rerender automatically up to the configured retry limit. If still failing, hold the video and notify; never lower the baseline or publish to fill a slot.",
+  "owner_review": "The owner reviews the YouTube scheduled queue after automated QA; no manual per-video production handoff."
+}
