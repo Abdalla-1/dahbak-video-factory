@@ -10,10 +10,11 @@
 - Existing render workflows consume pre-existing scripts, voice WAVs, scene images and timed script JSON; they do not yet implement a complete topic-to-published-video pipeline.
 - The connected YouTube channel `@دهبك` is active and reports publishing permission through vidIQ.
 - The repository README and queue explicitly say there is no unattended daily pipeline and no YouTube upload/scheduling workflow.
-- The voice-generation workflow has recently failed in its request-path validation step; no successful WAV generation has been verified for the current workmanship-cost Short.
+- The voice-generation workflow is now verified: it generated and committed a 39.43-second Charon WAV for the workmanship-cost Short, and uploaded a successful workflow artifact.
+- The approved studio-motion-v2 video is the permanent quality baseline, recorded in `config/quality-baseline.json`. New videos must meet or exceed it; a failed QA result means repair/rerender or hold, never downgrade.
 - No video should be published until the first unattended pipeline passes an end-to-end test and the channel owner approves switching the publishing gate to automatic.
 
-## Required pipeline
+## Operating principle\nThe owner does not produce or hand off each video manually. The factory owns topic selection, script, assets, narration, rendering, repeated automated QA, repair, upload, and scheduling. The owner only inspects the YouTube scheduled queue at the end and reports defects in the factory. The approved studio-motion-v2 video is the non-negotiable visual and technical reference.\n\n## Required pipeline
 1. At a scheduled run, acquire two distinct topic briefs from a maintained topic queue; avoid repeating recent topics.
 2. Research factual claims and store source URLs, access dates, and image licenses in each Short's `sources.md`.
 3. Produce Egyptian Arabic narration text, validate it, and generate the WAV.
