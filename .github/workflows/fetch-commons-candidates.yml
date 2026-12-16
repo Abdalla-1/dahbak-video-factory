@@ -15,7 +15,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: dahbak-commons-${{ inputs.short_id }}
+  group: dahbak-commons-${{ inputs.short_id || 'mosnaeia-hidden-cost' }}
   cancel-in-progress: false
 jobs:
   fetch-commons:
@@ -46,7 +46,7 @@ jobs:
       - name: Upload candidate review pack
         uses: actions/upload-artifact@v4
         with:
-          name: dahbak-commons-candidates-${{ inputs.short_id }}-${{ github.run_id }}
-          path: content/shorts/${{ inputs.short_id }}/image_candidates/
+          name: dahbak-commons-candidates-${{ inputs.short_id || 'mosnaeia-hidden-cost' }}-${{ github.run_id }}
+          path: content/shorts/${{ inputs.short_id || 'mosnaeia-hidden-cost' }}/image_candidates/
           if-no-files-found: error
           retention-days: 30
