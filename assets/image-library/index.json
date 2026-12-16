@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "library": "Dahbak reusable visual library",
+  "policy": {
+    "default_search_status": [
+      "approved"
+    ],
+    "candidate_search_requires_flag": true,
+    "never_auto_approve": true,
+    "exclude_people_hands_body_parts": true
+  },
+  "assets": [
+    {
+      "id": "commons-gold-bar-001",
+      "status": "candidate",
+      "category": "gold_bars",
+      "tags": [
+        "سبيكة ذهب",
+        "سبائك ذهب",
+        "gold bar",
+        "gold bullion",
+        "bullion"
+      ],
+      "description": "صورة مرشحة لسبيكة ذهب كبيرة؛ تحتاج مراجعة بصرية قبل الاستخدام.",
+      "path": "content/shorts/mosnaeia-hidden-cost/image_candidates/scene_01.jpg",
+      "source": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AToi_250kg_gold_bar.jpg",
+      "license": "CC BY-SA 3.0",
+      "creator": "PHGCOM",
+      "attribution": "PHGCOM; CC BY-SA 3.0"
+    },
+    {
+      "id": "commons-goldsmith-tools-002",
+      "status": "candidate",
+      "category": "gold_workshop",
+      "tags": [
+        "ورشة ذهب",
+        "أدوات صياغة",
+        "صياغة الذهب",
+        "goldsmith tools",
+        "jewelry workshop"
+      ],
+      "description": "صورة مرشحة لأدوات ورشة؛ لم يتم التأكد بصريًا من ملاءمتها للمشهد.",
+      "path": "content/shorts/mosnaeia-hidden-cost/image_candidates/scene_02.jpg",
+      "source": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ADrawBench.jpg",
+      "license": "CC BY-SA 3.0",
+      "creator": "Audrius Meskauskas (Audriusa)",
+      "attribution": "Audrius Meskauskas; CC BY-SA 3.0"
+    },
+    {
+      "id": "commons-gold-coins-003",
+      "status": "candidate",
+      "category": "gold_coins",
+      "tags": [
+        "جنيهات ذهب",
+        "عملات ذهبية",
+        "عملات",
+        "gold coins",
+        "gold coin"
+      ],
+      "description": "صورة مرشحة لعملتين ذهبيتين؛ تحتاج مراجعة بصرية.",
+      "path": "content/shorts/mosnaeia-hidden-cost/image_candidates/scene_03.jpg",
+      "source": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ATwo_20kr_gold_coins.jpg",
+      "license": "CC0",
+      "creator": "Anonimski",
+      "attribution": "CC0; Anonimski"
+    },
+    {
+      "id": "commons-scale-004",
+      "status": "candidate",
+      "category": "gold_scales",
+      "tags": [
+        "ميزان ذهب",
+        "ميزان",
+        "وزن الذهب",
+        "gold scale",
+        "weighing scale"
+      ],
+      "description": "صورة مرشحة لميزان؛ لم يتم التأكد أنه ميزان ذهب مناسب.",
+      "path": "content/shorts/mosnaeia-hidden-cost/image_candidates/scene_04.jpg",
+      "source": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AScales_%28Patriarchal_residence%29.jpg",
+      "license": "CC BY-SA 3.0",
+      "creator": "shakko",
+      "attribution": "shakko; CC BY-SA 3.0"
+    },
+    {
+      "id": "commons-vintage-gold-coins-005",
+      "status": "candidate",
+      "category": "gold_coins",
+      "tags": [
+        "عملات ذهبية قديمة",
+        "جنيهات ذهب",
+        "gold coins",
+        "vintage gold coins"
+      ],
+      "description": "صورة تاريخية لعملات ذهبية؛ قد لا تناسب محتوى السوق الحالي.",
+      "path": "content/shorts/mosnaeia-hidden-cost/image_candidates/scene_05.jpg",
+      "source": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AThree_Gold_Coins_%281920%29_-_Ad_1.jpg",
+      "license": "Public domain",
+      "creator": "Fox Film Corporation",
+      "attribution": "Public domain; Fox Film Corporation"
+    },
+    {
+      "id": "commons-bullion-006",
+      "status": "candidate",
+      "category": "gold_bars",
+      "tags": [
+        "سبائك ذهب",
+        "سبيكة ذهب",
+        "gold bullion",
+        "gold bar"
+      ],
+      "description": "صورة مرشحة لسبائك ذهب؛ تحتاج مراجعة بصرية.",
+      "path": "content/shorts/mosnaeia-hidden-cost/image_candidates/scene_06.jpg",
+      "source": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AGold_bullion_1.jpg",
+      "license": "Public domain",
+      "creator": "Szaaman",
+      "attribution": "Public domain; Szaaman"
+    }
+  ]
+}\n
