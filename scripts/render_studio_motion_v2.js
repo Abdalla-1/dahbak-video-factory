@@ -36,31 +36,6 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
    x.restore();
    // Animated underline draws in with each new scene.
    x.fillStyle='rgba(239,184,76,.95)';round(x,420,330,240*ease,8,4);x.fill();
-   // One and only one spoken caption area; progressive word reveal.
-   const cap=window.captions.find(a=>t>=a.start&&t<a.end);
-   if(cap){
-    const words=cap.text.trim().split(/\s+/),elapsed=Math.max(0,t-cap.start),ratio=Math.min(1,elapsed/Math.max(.2,cap.end-cap.start)),n=Math.max(1,Math.ceil(words.length*ratio));
-    const shown=words.slice(0,n).join(' ');
-    x.save();x.fillStyle='rgba(5,7,11,.91)';round(x,50,1360,980,360,30);x.fill();x.strokeStyle='rgba(241,190,83,.9)';x.lineWidth=3;x.stroke();
-    x.direction='rtl';x.textAlign='center';x.fillStyle='#fff';
-    // Measure with the exact font being tested; never silently drop caption words.
-    let fontSize=50,lines=[];
-    do {
-     x.font='800 '+fontSize+'px Noto Sans Arabic,sans-serif';
-     lines=wrapWords(shown,930);
-     if(lines.length<=4)break;
-     fontSize-=2;
-    } while(fontSize>=30);
-    // Very long captions may need five lines; fit them inside the panel instead of truncating.
-    if(lines.length>5){
-     fontSize=30;x.font='800 '+fontSize+'px Noto Sans Arabic,sans-serif';
-     lines=wrapWords(shown,950);
-    }
-    const visibleLines=Math.min(5,lines.length),lineGap=visibleLines===5?48:60;
-    const firstY=1540-((visibleLines-1)*lineGap)/2;
-    lines.slice(0,5).forEach((line,j)=>x.fillText(line,540,firstY+j*lineGap,950));
-    x.fillStyle='#e7b64f';round(x,110,1680,860*ratio,7,3);x.fill();x.restore();
-   }
    // Scene-specific kinetic graphic system: each beat has its own visual grammar.
    const p=ease, gold='#f2c66d', pale='#fff0ca';
    function panel(px,py,pw,ph,alpha=.84){x.fillStyle='rgba(5,8,12,'+alpha+')';round(x,px,py,pw,ph,24);x.fill();x.strokeStyle='rgba(240,190,86,.78)';x.lineWidth=2;x.stroke();}
