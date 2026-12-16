@@ -1,0 +1,9 @@
+{
+  "_comment": "Replace with a real API-format workflow exported from ComfyUI. Placeholder only; do not run generation.",
+  "REPLACE_NODE_ID": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "dahbak"
+    }
+  }
+}
