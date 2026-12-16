@@ -72,4 +72,4 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-# Visual-review caption legibility refresh: 9381825
+# Caption fit fix: measure with active font; preserve every word; rerender pass 2
