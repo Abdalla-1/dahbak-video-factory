@@ -1,29 +1,40 @@
 # ComfyUI image-generation stage
 
-## Factory position
+## Current integration
 
-Storyboard approval → prompt-pack preparation → **ComfyUI endpoint health check** → API workflow/model configuration → generation → visual review → scene asset approval → render → technical quality gate.
+The repository now includes a ComfyUI generation client at `scripts/generate_comfyui_images.py` and a manual GitHub Actions workflow named **Generate Dahbak scene images with ComfyUI**.
 
-The prompt pack is built by `scripts/build_comfyui_prompt_pack.py` and stored under `content/shorts/<short_id>/comfyui/prompt-pack.json`. It contains one portrait prompt per scene and hard negative prompts for people, hands, body parts, baked-in text, logos, watermarks and unwanted CGI appearance.
+The workflow:
+1. Builds portrait prompts from the approved storyboard.
+2. Submits one API-format workflow per scene to ComfyUI's `POST /prompt`.
+3. Polls `/history/{prompt_id}` until image outputs exist.
+4. Downloads PNGs from `/view`.
+5. Uploads the scene images and generation manifest as a review artifact.
 
-## Endpoint check added
+## Required one-time setup
 
-The manual GitHub Actions workflow **Check ComfyUI GPU endpoint** calls only the read-only `/system_stats` and `/models` endpoints. It does not submit a generation job.
+Actual image generation is not active until a reachable GPU-backed ComfyUI server, an installed image model, and its API workflow are configured.
 
-Configure these repository settings:
-- Actions variable `COMFYUI_BASE_URL`: HTTPS base URL of a reachable ComfyUI instance, with no trailing route, query string or fragment.
-- Actions secret `COMFYUI_API_TOKEN`: optional bearer token if the endpoint's reverse proxy requires it. Do not place credentials in code, workflow files, prompts or logs.
+1. Run ComfyUI on a GPU host reachable from GitHub-hosted runners. A laptop's `localhost` or private LAN address cannot be reached by GitHub Actions.
+2. Put it behind HTTPS and authentication. Never expose an unauthenticated ComfyUI server to the public internet.
+3. In repository Settings → Secrets and variables → Actions, add:
+   - Variable `COMFYUI_BASE_URL`: HTTPS base URL only, without trailing route, query or fragment.
+   - Secret `COMFYUI_API_TOKEN`: optional bearer token if the secured proxy requires it.
+4. In ComfyUI, install/select a compatible image model and build a workflow that outputs PNG images.
+5. Export that workflow in **API format** and save it as `content/shorts/<short_id>/comfyui/workflow_api.json`.
+6. Copy `node-map.example.json` to `node-map.json`. Replace every placeholder with the exact node IDs and input names in the exported workflow. The SaveImage node IDs must match nodes whose output contains images.
+7. Run Actions → **Generate Dahbak scene images with ComfyUI**, supplying `mosnaeia-hidden-cost` as the short ID.
 
-The ComfyUI server must be reachable from GitHub-hosted runners. A local address on the user's laptop will not work from GitHub-hosted Actions. Use a secured GPU host/reverse proxy; never expose an unauthenticated ComfyUI instance publicly.
+Node IDs and inputs differ by model/workflow, so the repository deliberately does not invent a supposedly working model graph. The example JSON is a template only and must not be used for generation.
 
-## API workflow needed for actual generation
+## Output and quality gate
 
-ComfyUI's native API accepts an API-format workflow at `POST /prompt`, returns a prompt ID, and exposes completion/output information through `/ws`, `/history/{prompt_id}` and `/view`. See the [official API route documentation](https://github.com/Comfy-Org/docs/blob/main/development/comfyui-server/comms_routes.mdx) and [official WebSocket example](https://github.com/Comfy-Org/ComfyUI/blob/master/script_examples/websockets_api_example.py).
+PNG candidates are written under `content/shorts/<short_id>/comfyui/generated/` and uploaded as a 14-day Actions artifact. The manifest marks them `generated_pending_visual_review`. They are not approved for the video until checked for realism, scene relevance, artifacts and composition.
 
-Before enabling actual generation, export an API-format workflow from the chosen ComfyUI setup and identify the exact node IDs for positive prompt, negative prompt, width, height, seed and SaveImage. Node IDs differ by workflow/model; do not guess them. Then test one image, then six images. Confirm outputs are distinct PNGs at the requested portrait dimensions and map them to scene IDs.
+The prompt pack uses portrait dimensions 1024×1792 and excludes people, hands, body parts, worn jewelry, baked-in text, logos and watermarks. Arabic captions are added later by the video renderer, not generated inside images.
 
-## Safety and approval
+## API references
 
-Generated images remain candidates only. Review all images for realism, scene relevance, unwanted artifacts and safe composition. Generated images must not be presented as proof of gold purity, hallmarks, prices, certificates or market facts. Arabic titles and numerical facts are added in the video editor, never baked into the generated image.
+The integration uses ComfyUI's documented `POST /prompt`, `/history/{prompt_id}` and `/view` routes. See the [official API route documentation](https://github.com/Comfy-Org/docs/blob/main/development/comfyui-server/comms_routes.mdx) and [official WebSocket example](https://github.com/Comfy-Org/ComfyUI/blob/master/script_examples/websockets_api_example.py).
 
-The existing Wikimedia Commons candidate workflow remains a separate licensed-photo fallback.
+The read-only endpoint check remains separate. Wikimedia Commons licensed photographs remain a separate fallback, not AI-generated images.
