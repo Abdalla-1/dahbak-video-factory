@@ -1,0 +1,57 @@
+name: Generate Dahbak images with Hugging Face ZeroGPU
+on:
+  workflow_dispatch:
+    inputs:
+      short_id:
+        description: "Approved storyboard folder under content/shorts"
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: dahbak-hf-images-${{ github.event.inputs.short_id }}
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Prepare scene prompts
+        env:
+          SHORT_ID: ${{ github.event.inputs.short_id }}
+        run: python scripts/build_comfyui_prompt_pack.py
+      - name: Install Gradio API client
+        run: python -m pip install --upgrade gradio_client
+      - name: Generate image candidates
+        env:
+          SHORT_ID: ${{ github.event.inputs.short_id }}
+          HF_SPACE_ID: ${{ vars.HF_SPACE_ID }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          DAHBAK_IMAGE_API_KEY: ${{ secrets.DAHBAK_IMAGE_API_KEY }}
+        run: python scripts/generate_hf_zero_gpu_images.py
+      - name: Register generated images in shared library
+        env:
+          SHORT_ID: ${{ github.event.inputs.short_id }}
+        run: python scripts/register_generated_image_candidates.py
+      - name: Persist candidate images and library index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/image-library/index.json assets/image-library/candidates
+          if ! git diff --cached --quiet; then
+            git commit -m "Add generated image candidates to shared library"
+            git push
+          fi
+      - name: Upload generated image review pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: dahbak-hf-generated-${{ github.event.inputs.short_id }}-${{ github.run_id }}
+          path: |
+            content/shorts/${{ github.event.inputs.short_id }}/comfyui/generated/*.png
+            content/shorts/${{ github.event.inputs.short_id }}/comfyui/generated/generation-manifest.json
+          if-no-files-found: error
+          retention-days: 14
