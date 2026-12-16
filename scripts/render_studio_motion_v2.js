@@ -64,7 +64,7 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
    // Scene-specific kinetic graphic system: each beat has its own visual grammar.
    const p=ease, gold='#f2c66d', pale='#fff0ca';
    function panel(px,py,pw,ph,alpha=.84){x.fillStyle='rgba(5,8,12,'+alpha+')';round(x,px,py,pw,ph,24);x.fill();x.strokeStyle='rgba(240,190,86,.78)';x.lineWidth=2;x.stroke();}
-   function centerText(txt,yy,size=42,color=pale){x.direction='rtl';x.textAlign='center';x.font='800 '+size+'px Noto Sans Arabic,sans-serif';x.fillStyle=color;x.fillText(txt,540,yy,860);}
+   function centerText(txt,yy,size=42,color=pale,cx=540,maxWidth=860){x.direction='rtl';x.textAlign='center';x.font='800 '+size+'px Noto Sans Arabic,sans-serif';x.fillStyle=color;x.fillText(txt,cx,yy,maxWidth);}
    function chip(txt,px,py,pw){panel(px,py,pw,76,.88);x.direction='rtl';x.textAlign='center';x.font='800 34px Noto Sans Arabic,sans-serif';x.fillStyle=pale;x.fillText(txt,px+pw/2,py+49,pw-24);}
    function drawBar(px,py,pw,progress){x.fillStyle='rgba(255,255,255,.18)';round(x,px,py,pw,12,6);x.fill();x.fillStyle=gold;round(x,px,py,pw*Math.max(.04,Math.min(1,progress)),12,6);x.fill();}
    x.save();x.globalAlpha=p;
@@ -73,8 +73,8 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
     chip('افهم الفرق قبل الشراء',280,900,520);
    } else if(i===1){
     panel(115,600,390,300,.9);panel(575,600,390,300,.9);
-    centerText('٢٤ قيراط',705,48,gold);centerText('ادخار وسبائك',785,33);
-    centerText('٢١ قيراط',705,48,gold);centerText('مشغولات',785,33);
+    centerText('٢٤ قيراط',705,42,gold,310,340);centerText('ادخار وسبائك',785,30,pale,310,340);
+    centerText('٢١ قيراط',705,42,gold,770,340);centerText('مشغولات',785,30,pale,770,340);
     drawBar(175,835,270,.9);drawBar(635,835,270,.72);
    } else if(i===2){
     panel(190,620,700,250,.88);centerText('نقاء أعلى',700,50,gold);centerText('ذهب خالص بنسبة أكبر',785,36);
@@ -112,7 +112,7 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
    x.restore();
    // restrained moving light streak; stable image, no shake or particle noise
    const pos=((t*120)%1500)-220,beam=x.createLinearGradient(pos-100,0,pos+100,0);beam.addColorStop(0,'rgba(255,220,150,0)');beam.addColorStop(.5,'rgba(255,220,150,.065)');beam.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=beam;x.fillRect(0,0,1080,1920);
-   if(t>=window.voiceDuration){const k=Math.min(1,(t-window.voiceDuration)/.45);x.fillStyle='rgba(3,5,9,'+(.84*k)+')';x.fillRect(0,0,1080,1920);x.direction='rtl';x.textAlign='center';x.font='900 145px Noto Sans Arabic,sans-serif';x.fillStyle='#f4cc78';x.fillText('دهبك',540,760);x.font='800 66px Noto Sans Arabic,sans-serif';x.fillStyle='#fff';x.fillText('اشترك الآن',540,925);x.font='600 42px Noto Sans Arabic,sans-serif';x.fillStyle='#f4d38d';x.fillText('وفعّل جرس التنبيهات',540,1015);}
+   if(t>=window.voiceDuration){const k=Math.min(1,(t-window.voiceDuration)/.45);x.fillStyle='#05070b';x.fillRect(0,0,1080,1920);x.globalAlpha=k;x.fillStyle='rgba(242,198,109,.16)';x.fillRect(0,0,1080,1920);x.globalAlpha=1;x.direction='rtl';x.textAlign='center';x.font='900 145px Noto Sans Arabic,sans-serif';x.fillStyle='#f4cc78';x.fillText('دهبك',540,760);x.font='800 66px Noto Sans Arabic,sans-serif';x.fillStyle='#fff';x.fillText('اشترك الآن',540,925);x.font='600 42px Noto Sans Arabic,sans-serif';x.fillStyle='#f4d38d';x.fillText('وفعّل جرس التنبيهات',540,1015);}
   };
   function round(c,a,b,w,h,r){c.beginPath();c.moveTo(a+r,b);c.arcTo(a+w,b,a+w,b+h,r);c.arcTo(a+w,b+h,a,b+h,r);c.arcTo(a,b+h,a,b,r);c.arcTo(a,b,a+w,b,r);c.closePath()}
   function wrapWords(t,max){const words=t.split(/\s+/),lines=[];let line='';for(const w of words){const test=line?line+' '+w:w;if(x.measureText(test).width>max&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);return lines}
