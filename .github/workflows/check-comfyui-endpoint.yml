@@ -1,0 +1,19 @@
+name: Check ComfyUI GPU endpoint
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-endpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check ComfyUI endpoint and available model folders
+        env:
+          COMFYUI_BASE_URL: ${{ vars.COMFYUI_BASE_URL }}
+          COMFYUI_API_TOKEN: ${{ secrets.COMFYUI_API_TOKEN }}
+        run: python scripts/check_comfyui_connection.py
