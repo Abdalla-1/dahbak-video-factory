@@ -34,7 +34,8 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
     const words=cap.text.trim().split(/\s+/),elapsed=Math.max(0,t-cap.start),ratio=Math.min(1,elapsed/Math.max(.2,cap.end-cap.start)),n=Math.max(1,Math.ceil(words.length*ratio));
     const shown=words.slice(0,n).join(' ');
     x.save();x.fillStyle='rgba(5,7,11,.88)';round(x,76,1450,928,230,30);x.fill();x.strokeStyle='rgba(241,190,83,.85)';x.lineWidth=3;x.stroke();
-    x.direction='rtl';x.textAlign='center';x.font='800 60px Noto Sans Arabic,sans-serif';x.fillStyle='#fff';fit(shown,540,1585,850,60);
+    x.direction='rtl';x.textAlign='center';x.font='800 52px Noto Sans Arabic,sans-serif';x.fillStyle='#fff';
+    const lines=wrapWords(shown,850);if(lines.length===1)x.fillText(lines[0],540,1585);else{ x.fillText(lines[0],540,1550);x.fillText(lines.slice(1).join(' '),540,1620); }
     x.fillStyle='#e7b64f';round(x,125,1632,830*ratio,6,3);x.fill();x.restore();
    }
    // Distinct visual modules in the middle, never competing with captions.
@@ -52,7 +53,7 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
    if(t>=window.voiceDuration){const k=Math.min(1,(t-window.voiceDuration)/.45);x.fillStyle='rgba(3,5,9,'+(.84*k)+')';x.fillRect(0,0,1080,1920);x.direction='rtl';x.textAlign='center';x.font='900 145px Noto Sans Arabic,sans-serif';x.fillStyle='#f4cc78';x.fillText('دهبك',540,760);x.font='800 66px Noto Sans Arabic,sans-serif';x.fillStyle='#fff';x.fillText('اشترك الآن',540,925);x.font='600 42px Noto Sans Arabic,sans-serif';x.fillStyle='#f4d38d';x.fillText('وفعّل جرس التنبيهات',540,1015);}
   };
   function round(c,a,b,w,h,r){c.beginPath();c.moveTo(a+r,b);c.arcTo(a+w,b,a+w,b+h,r);c.arcTo(a+w,b+h,a,b+h,r);c.arcTo(a,b+h,a,b,r);c.arcTo(a,b,a+w,b,r);c.closePath()}
-  function fit(t,a,b,m,z){x.font='800 '+z+'px Noto Sans Arabic,sans-serif';while(x.measureText(t).width>m&&z>34){z-=2;x.font='800 '+z+'px Noto Sans Arabic,sans-serif'}x.fillText(t,a,b)}
+  function wrapWords(t,max){const words=t.split(/\\s+/),lines=[];let line='';for(const w of words){const test=line?line+' '+w:w;if(x.measureText(test).width>max&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);return lines}
  },{src,caps:cfg.captions});
  await page.evaluate(d=>window.voiceDuration=d,duration);
  const canvas=page.locator('#c');
