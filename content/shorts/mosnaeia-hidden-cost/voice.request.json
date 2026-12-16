@@ -2,5 +2,6 @@
   "text": "قبل ما تشتري دهب، فيه رقم مهم غير سعر الجرام: المصنعية. المصنعية هي تكلفة شغل وتصنيع القطعة، ومش رقم ثابت؛ بتختلف حسب التصميم وطريقة الشغل والمحل. وعشان كده، متقارنش محلين بسعر الجرام لوحده. اسأل: هادفع كام إجمالي؟ المصنعية كام؟ وفي حالة البيع، المحل بيحسبلك القطعة إزاي؟ خلي بالك: متفترضش إنك هتسترد المصنعية كاملة وقت البيع؛ طريقة الحساب والخصومات بتختلف، فلازم تسأل قبل الشراء. واطلب فاتورة واضحة فيها بيانات القطعة والوزن والسعر، واحتفظ بيها. الخلاصة: قارن إجمالي الشراء، وافهم طريقة إعادة البيع قبل ما تدفع. تابع دهبك عشان تشتري وأنت فاهم.",
   "style": "Egyptian Arabic narration, natural native Egyptian pronunciation, calm, clear, warm and confident; medium pace, conversational but professional. Read the transcript verbatim without translating, rewriting, adding words or reading instructions aloud.",
   "approved_for_voice_generation": true,
-  "approval_scope": "Generate narration audio only; do not publish"
+  "approval_scope": "Generate narration audio only; do not publish",
+  "retry_after_workflow_fix": true
 }
