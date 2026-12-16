@@ -92,7 +92,7 @@ jobs:
           SHORT_ID: ${{ steps.short.outputs.short_id }}
         uses: actions/upload-artifact@v4
         with:
-          name: dahbak-images-${{ inputs.short_id || 'storyboard' }}-${{ github.run_id }}
-          path: content/shorts/${{ inputs.short_id || 'storyboard' }}/images/
+          name: dahbak-images-${{ steps.short.outputs.short_id }}-${{ github.run_id }}
+          path: content/shorts/${{ steps.short.outputs.short_id }}/images/
           if-no-files-found: error
           retention-days: 14
