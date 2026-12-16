@@ -31,9 +31,9 @@ for item in manifest.get("images",[]):
       "id":asset_id,"status":"candidate","category":"gold_general",
       "tags":["ذهب","gold","gold photography",beat],
       "description":f"AI-generated candidate for {short_id}, scene {scene}: {beat}. Prompt: {item.get('prompt','')}",
-      "path":str(target.relative_to(ROOT)),"source":"AI-generated via ComfyUI",
+      "path":str(target.relative_to(ROOT)),"source":f"AI-generated via {manifest.get('provider', 'image generator')}",
       "model":manifest.get("model","not_recorded"),
-      "workflow":"ComfyUI API workflow; see the Short's comfyui folder",
+      "workflow":f"See content/shorts/{short_id}/comfyui/generation-manifest.json",
       "license":"Check the selected model/checkpoint license before publication",
       "sha256":digest,"review_required":True
     })
