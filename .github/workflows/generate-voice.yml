@@ -10,7 +10,6 @@ on:
   push:
     paths:
       - "content/shorts/**/voice.request.json"
-      - ".github/workflows/generate-voice.yml"
 
 permissions:
   contents: write
