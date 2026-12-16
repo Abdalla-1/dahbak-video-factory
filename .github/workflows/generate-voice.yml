@@ -17,11 +17,12 @@ permissions:
 jobs:
   generate-voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Check out repository
+      - name: Check out the exact event commit
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.after || github.sha }}
           fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -33,7 +34,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_PATH: ${{ inputs.request_path }}
           BEFORE_SHA: ${{ github.event.before }}
-          AFTER_SHA: ${{ github.sha }}
+          AFTER_SHA: ${{ github.event.after || github.sha }}
         run: |
           python - <<'PY'
           import os, pathlib, subprocess
