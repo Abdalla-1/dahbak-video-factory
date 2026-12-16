@@ -1,0 +1,48 @@
+name: Validate Dahbak production code
+
+on:
+  push:
+    paths:
+      - "scripts/*.py"
+      - "scripts/**/*.py"
+      - "config/*.json"
+      - "content/shorts/*/script.json"
+      - "content/shorts/*/storyboard.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dahbak-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile every production Python script
+        run: python -m compileall -q scripts
+      - name: Validate repository JSON configuration
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files=list(Path("config").rglob("*.json"))+list(Path("content/shorts").rglob("*.json"))
+          for p in files:
+              json.loads(p.read_text(encoding="utf-8"))
+              print("JSON OK:",p)
+          PY
+      - name: Install renderer system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra libass9 libfribidi0 libharfbuzz0b
+      - name: Install renderer Python dependencies
+        run: python -m pip install --upgrade pillow
+      - name: Run offline renderer smoke test
+        run: python scripts/test_renderer.py
