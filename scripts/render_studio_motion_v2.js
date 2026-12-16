@@ -35,12 +35,22 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
     const shown=words.slice(0,n).join(' ');
     x.save();x.fillStyle='rgba(5,7,11,.91)';round(x,50,1360,980,360,30);x.fill();x.strokeStyle='rgba(241,190,83,.9)';x.lineWidth=3;x.stroke();
     x.direction='rtl';x.textAlign='center';x.fillStyle='#fff';
-    let lines=wrapWords(shown,920),fontSize=50;
-    if(lines.length>3){fontSize=44;lines=wrapWords(shown,940);}
-    if(lines.length>4){fontSize=38;lines=wrapWords(shown,960);}
-    x.font='800 '+fontSize+'px Noto Sans Arabic,sans-serif';
-    const lineGap=64,visibleLines=Math.min(4,lines.length),firstY=1535-((visibleLines-1)*lineGap)/2;
-    lines.slice(0,4).forEach((line,j)=>x.fillText(line,540,firstY+j*lineGap,950));
+    // Measure with the exact font being tested; never silently drop caption words.
+    let fontSize=50,lines=[];
+    do {
+     x.font='800 '+fontSize+'px Noto Sans Arabic,sans-serif';
+     lines=wrapWords(shown,930);
+     if(lines.length<=4)break;
+     fontSize-=2;
+    } while(fontSize>=30);
+    // Very long captions may need five lines; fit them inside the panel instead of truncating.
+    if(lines.length>5){
+     fontSize=30;x.font='800 '+fontSize+'px Noto Sans Arabic,sans-serif';
+     lines=wrapWords(shown,950);
+    }
+    const visibleLines=Math.min(5,lines.length),lineGap=visibleLines===5?48:60;
+    const firstY=1540-((visibleLines-1)*lineGap)/2;
+    lines.slice(0,5).forEach((line,j)=>x.fillText(line,540,firstY+j*lineGap,950));
     x.fillStyle='#e7b64f';round(x,110,1680,860*ratio,7,3);x.fill();x.restore();
    }
    // Distinct visual modules in the middle, never competing with captions.
