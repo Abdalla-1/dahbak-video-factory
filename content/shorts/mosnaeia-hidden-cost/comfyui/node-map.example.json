@@ -1,0 +1,26 @@
+{
+  "positive_prompt": {
+    "node_id": "REPLACE_WITH_NODE_ID",
+    "input": "text"
+  },
+  "negative_prompt": {
+    "node_id": "REPLACE_WITH_NODE_ID",
+    "input": "text"
+  },
+  "width": {
+    "node_id": "REPLACE_WITH_NODE_ID",
+    "input": "width"
+  },
+  "height": {
+    "node_id": "REPLACE_WITH_NODE_ID",
+    "input": "height"
+  },
+  "seed": {
+    "node_id": "REPLACE_WITH_NODE_ID",
+    "input": "seed"
+  },
+  "seed_value": 41000,
+  "save_image_nodes": [
+    "REPLACE_WITH_SAVEIMAGE_NODE_ID"
+  ]
+}
