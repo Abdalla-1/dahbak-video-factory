@@ -81,6 +81,22 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
     panel(130,610,820,300,.92);centerText('الخلاصة',700,48,'#ffffff');centerText('اختار حسب هدفك',790,54,gold);centerText('وقارن تكلفة البيع والشراء',860,34);
    }
    x.restore();
+   // Phrase-level Arabic caption layer: use the approved script timings, never guessed word timings.
+   const activeCaption=window.captions.find(c=>t>=c.start&&t<c.end);
+   if(activeCaption&&t<window.voiceDuration){
+    const capIn=Math.min(1,Math.max(0,(t-activeCaption.start)/.18));
+    const capOut=Math.min(1,Math.max(0,(activeCaption.end-t)/.18));
+    x.save();x.globalAlpha=Math.min(capIn,capOut);
+    x.fillStyle='rgba(4,7,11,.88)';round(x,82,1430,916,260,28);x.fill();
+    x.strokeStyle='rgba(232,182,77,.72)';x.lineWidth=2;round(x,82,1430,916,260,28);x.stroke();
+    const capLines=wrapWords(activeCaption.text,820).slice(0,3);
+    x.direction='rtl';x.textAlign='center';x.font='700 43px Noto Sans Arabic,sans-serif';
+    x.fillStyle='#fff8e9';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=8;
+    const lineHeight=62,firstY=1530+Math.max(0,(3-capLines.length))*25;
+    capLines.forEach((line,k)=>x.fillText(line,540,firstY+k*lineHeight,820));
+    x.shadowBlur=0;x.fillStyle='#e8b64d';round(x,420,1660,240,5,2);x.fill();
+    x.restore();
+   }
    // A small scene progress marker makes the story feel paced, without adding clutter.
    x.save();x.fillStyle='rgba(255,255,255,.24)';round(x,90,1840,900,5,2);x.fill();
    x.fillStyle='#e8b64d';round(x,90,1840,900*local,5,2);x.fill();
