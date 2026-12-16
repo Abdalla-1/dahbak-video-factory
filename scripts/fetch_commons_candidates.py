@@ -21,12 +21,12 @@ if len(scenes) < 6 or len(production.get("scenes", [])) < 6:
 
 # Search concepts stay focused on physical gold objects and workshop still-life photos.
 QUERIES = {
-    "hook": "gold bullion bar gold bar close up",
-    "definition": "goldsmith tools jewellery workshop tools",
-    "variation": "gold coins bullion gold bars comparison",
-    "total_cost": "gold bullion scale calculator invoice",
-    "resale": "gold bullion weighing scale",
-    "close": "gold bars coins presentation box",
+    "hook": ["gold bar", "gold bullion", "gold ingot"],
+    "definition": ["goldsmith tools", "jewellery making tools", "goldsmith workshop tools"],
+    "variation": ["gold coins", "gold bullion bars", "gold jewellery"],
+    "total_cost": ["gold weighing scale", "jewellery scale", "gold bullion scale"],
+    "resale": ["gold weighing scale", "gold bullion", "gold coins"],
+    "close": ["gold bar", "gold coins", "gold jewellery box"],
 }
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "DahbakVideoFactory/1.0 (open-license image sourcing; contact via GitHub repository)"
@@ -45,41 +45,48 @@ def api(params):
 def clean(value):
     return re.sub(r"<[^>]+>", " ", str(value or "")).strip()
 
-used = set()
-manifest = []
-for index, scene in enumerate(scenes, 1):
-    beat = str(scene.get("beat", "")).lower()
-    query = QUERIES.get(beat, "gold bullion coins bars")
-    data = api({
-        "action":"query", "generator":"search", "gsrsearch":query,
-        "gsrnamespace":6, "gsrlimit":30,
-        "prop":"imageinfo", "iiprop":"url|size|extmetadata",
-        "iiurlwidth":1800
-    })
-    pages = data.get("query", {}).get("pages", [])
+use    query_options = QUERIES.get(beat, ["gold bullion", "gold bar", "gold coins"])
     selected = None
-    for page in pages:
-        title = page.get("title", "")
-        if BLOCK.search(title):
-            continue
-        info = (page.get("imageinfo") or [{}])[0]
-        meta = info.get("extmetadata", {})
-        license_name = clean(meta.get("LicenseShortName", {}).get("value", ""))
-        if license_name not in ALLOWED:
-            continue
-        source_url = info.get("thumburl") or info.get("url")
-        if not source_url or not source_url.startswith("https://"):
-            continue
-        if int(info.get("width", 0)) < 720 or int(info.get("height", 0)) < 500:
-            continue
-        digest = hashlib.sha256(title.encode("utf-8")).hexdigest()
-        if digest in used:
+    query_used = None
+    # Try short, broad search terms independently; combined terms can be too restrictive.
+    for query in query_options:
+        data = api({
+            "action":"query", "generator":"search", "gsrsearch":query,
+            "gsrnamespace":6, "gsrlimit":50,
+            "prop":"imageinfo", "iiprop":"url|size|extmetadata",
+            "iiurlwidth":1800
+        })
+        pages = data.get("query", {}).get("pages", [])
+        for page in pages:
+            title = page.get("title", "")
+            if BLOCK.search(title):
+                continue
+            info = (page.get("imageinfo") or [{}])[0]
+            meta = info.get("extmetadata", {})
+            license_name = clean(meta.get("LicenseShortName", {}).get("value", ""))
+            if license_name not in ALLOWED:
+                continue
+            source_url = info.get("thumburl") or info.get("url")
+            if not source_url or not source_url.startswith("https://"):
+                continue
+            if int(info.get("width", 0)) < 720 or int(info.get("height", 0)) < 500:
+                continue
+            digest = hashlib.sha256(title.encode("utf-8")).hexdigest()
+            if digest in used:
+                continue
+            selected = (page, info, meta, source_url, digest)
+            query_used = query
+            break
+        if selected:
+            break
+if digest in used:
             continue
         selected = (page, info, meta, source_url, digest)
         break
     if not selected:
         raise SystemExit(f"No suitable openly licensed Commons photo found for scene {index} ({query}).")
     page, info, meta, url, digest = selected
+    query = query_used
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=90) as res:
         raw = res.read()
