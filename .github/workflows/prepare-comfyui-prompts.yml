@@ -1,5 +1,11 @@
 name: Prepare ComfyUI image prompts
 on:
+  push:
+    branches: [main]
+    paths:
+      - "content/shorts/mosnaeia-hidden-cost/storyboard.json"
+      - "scripts/build_comfyui_prompt_pack.py"
+      - ".github/workflows/prepare-comfyui-prompts.yml"
   workflow_dispatch:
     inputs:
       short_id:
@@ -9,7 +15,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: dahbak-comfyui-prompts-${{ inputs.short_id }}
+  group: dahbak-comfyui-prompts-${{ github.event.inputs.short_id || 'mosnaeia-hidden-cost' }}
   cancel-in-progress: false
 jobs:
   prepare-prompts:
@@ -22,12 +28,12 @@ jobs:
           python-version: "3.11"
       - name: Build ComfyUI prompt pack
         env:
-          SHORT_ID: ${{ inputs.short_id }}
+          SHORT_ID: ${{ github.event.inputs.short_id || 'mosnaeia-hidden-cost' }}
         run: python scripts/build_comfyui_prompt_pack.py
       - name: Upload prompt pack for review
         uses: actions/upload-artifact@v4
         with:
-          name: dahbak-comfyui-prompts-${{ inputs.short_id }}-${{ github.run_id }}
-          path: content/shorts/${{ inputs.short_id }}/comfyui/prompt-pack.json
+          name: dahbak-comfyui-prompts-${{ github.event.inputs.short_id || 'mosnaeia-hidden-cost' }}-${{ github.run_id }}
+          path: content/shorts/${{ github.event.inputs.short_id || 'mosnaeia-hidden-cost' }}/comfyui/prompt-pack.json
           if-no-files-found: error
           retention-days: 14
