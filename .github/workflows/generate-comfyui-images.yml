@@ -7,7 +7,7 @@ on:
         required: true
         type: string
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: dahbak-comfyui-${{ github.event.inputs.short_id }}
   cancel-in-progress: false
@@ -30,6 +30,19 @@ jobs:
           COMFYUI_BASE_URL: ${{ vars.COMFYUI_BASE_URL }}
           COMFYUI_API_TOKEN: ${{ secrets.COMFYUI_API_TOKEN }}
         run: python scripts/generate_comfyui_images.py
+      - name: Register generated images in the shared library as candidates
+        env:
+          SHORT_ID: ${{ github.event.inputs.short_id }}
+        run: python scripts/register_generated_image_candidates.py
+      - name: Persist candidate images and library index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/image-library/index.json assets/image-library/candidates
+          if ! git diff --cached --quiet; then
+            git commit -m "Add generated image candidates to shared library"
+            git push
+          fi
       - name: Upload generated image candidates
         uses: actions/upload-artifact@v4
         with:
