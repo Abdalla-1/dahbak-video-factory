@@ -25,7 +25,7 @@ const duration=Number(run('ffprobe',['-v','error','-show_entries','format=durati
    // Premium top identity: one short title only.
    x.direction='rtl';x.textAlign='right';x.font='800 42px Noto Sans Arabic,sans-serif';x.fillStyle='#f4c66a';x.fillText('دهبك',990,112);
    x.fillStyle='rgba(255,255,255,.38)';x.fillRect(90,145,900,2);x.fillStyle='#e8b64d';x.fillRect(90,145,900*Math.min(1,t/window.voiceDuration),4);
-   x.textAlign='center';x.font='800 54px Noto Sans Arabic,sans-serif';x.fillStyle='#fff0ca';fit(s.title||'معلومة ذهب',540,285,900,54);
+   x.textAlign='center';x.font='800 54px Noto Sans Arabic,sans-serif';x.fillStyle='#fff0ca';x.fillText(s.title||'معلومة ذهب',540,285,900);
    // Scene marker, not a second sentence or duplicate subtitle.
    x.fillStyle='rgba(239,184,76,.95)';round(x,420,330,240,8,4);x.fill();
    // One and only one spoken caption area; progressive word reveal.
