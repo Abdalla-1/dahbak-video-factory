@@ -20,3 +20,7 @@ Never promote an image automatically. Each asset needs a stable ID, useful Arabi
 
 ## Current contents
 The six Commons photographs from `mosnaeia-hidden-cost` are indexed as candidates only. They are not approved and therefore will not appear in the default search until visually reviewed.
+
+## Image generation provider
+
+The repository includes a protected Hugging Face ZeroGPU Gradio Space template and a GitHub Actions client. Generated outputs are copied to the shared library as candidates, with provider/model/prompt metadata. This path requires the user to create/deploy the Space and configure the repository secrets; it is not live until those steps are completed.
