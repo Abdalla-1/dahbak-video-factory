@@ -51,3 +51,7 @@ See [content/shorts/README.md](content/shorts/README.md) for the asset handoff f
 ## Optional free GPU image generation (Hugging Face ZeroGPU)
 
 A Gradio Space template is in [hf-zero-gpu-imagegen](hf-zero-gpu-imagegen/). It uses Segmind SSD-1B (Apache-2.0) and is called by **Generate Dahbak images with Hugging Face ZeroGPU**. It is an alternative to ComfyUI, not an active endpoint until the Space and secrets are configured. See [docs/zero-gpu-setup.md](docs/zero-gpu-setup.md).
+
+## Image-generation tools catalog
+
+See [docs/image-generation-tools.md](docs/image-generation-tools.md) for the reviewed GitHub image tools, current integration status, license notes, and why ComfyUI remains the primary pipeline.
