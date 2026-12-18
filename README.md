@@ -55,3 +55,7 @@ A Gradio Space template is in [hf-zero-gpu-imagegen](hf-zero-gpu-imagegen/). It 
 ## Image-generation tools catalog
 
 See [docs/image-generation-tools.md](docs/image-generation-tools.md) for the reviewed GitHub image tools, current integration status, license notes, and why ComfyUI remains the primary pipeline.
+
+## Faceless YouTube studio tooling review
+
+See [docs/faceless-studio-tooling-review.md](docs/faceless-studio-tooling-review.md) for the evaluation of 11 open-source projects, recommended integration phases, licensing/cost cautions, and Dahbak-specific acceptance checks. The current Python/FFmpeg renderer and human review gate remain authoritative while candidates are tested.
